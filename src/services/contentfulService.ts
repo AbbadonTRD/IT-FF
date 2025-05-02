@@ -10,14 +10,18 @@ const client = createClient({
 });
 
 // Transform Contentful content sections to our expected format
-const transformContentSections = (contentSections: ContentSection[] = []) => {
+const transformContentSections = (contentSections: ContentSection[] = []): any[] => {
   return contentSections.map(section => {
+    if (!section?.sys?.contentType?.sys?.id) {
+      return {};
+    }
+    
     const contentType = section.sys.contentType.sys.id;
     return {
       type: contentType,
-      text: section.fields.text,
-      items: section.fields.items,
-      author: section.fields.author
+      text: section.fields?.text || '',
+      items: section.fields?.items || [],
+      author: section.fields?.author || ''
     };
   });
 };
@@ -28,19 +32,19 @@ const transformBlogPostEntry = (entry: BlogPostEntry): BlogPost => {
   
   return {
     id: entry.sys.id,
-    title: fields.title,
-    slug: fields.slug,
-    excerpt: fields.excerpt,
-    date: fields.date,
-    readTime: fields.readTime,
-    author: fields.author,
-    category: fields.category,
+    title: fields.title || '',
+    slug: fields.slug || '',
+    excerpt: fields.excerpt || '',
+    date: fields.date || '',
+    readTime: fields.readTime || '',
+    author: fields.author || '',
+    category: fields.category || '',
     imageSrc: fields.featuredImage?.fields?.file?.url 
       ? `https:${fields.featuredImage.fields.file.url}` 
       : 'https://via.placeholder.com/800x400',
     featured: Boolean(fields.featured),
-    relatedPosts: fields.relatedPosts ? fields.relatedPosts : [],
-    content: fields.content ? transformContentSections(fields.content) : [],
+    relatedPosts: Array.isArray(fields.relatedPosts) ? fields.relatedPosts : [],
+    content: Array.isArray(fields.content) ? transformContentSections(fields.content) : [],
   };
 };
 
@@ -49,7 +53,7 @@ export const getAllBlogPosts = async (): Promise<BlogPost[]> => {
   try {
     const response = await client.getEntries<BlogPostSkeleton>({
       content_type: 'blogPost',
-      order: '-fields.date',
+      order: ['-fields.date'],
     });
     
     return response.items.map(transformBlogPostEntry);

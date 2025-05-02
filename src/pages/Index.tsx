@@ -1,4 +1,3 @@
-
 import React, { useEffect } from "react";
 import HeroSection from "@/components/HeroSection";
 import ServiceCard from "@/components/ServiceCard";
@@ -78,7 +77,7 @@ const Index = () => {
       </section>
       
       {/* Section Divider - Only before the Services Types section */}
-      <SectionDivider position="top" className="text-[#232c3d]" />
+      <SectionDivider position="top" />
       
       {/* Service Types Section - With fixed background color */}
       <section className="py-20 px-6 md:px-12" style={{ backgroundColor: "#232c3d" }}>
@@ -128,7 +127,7 @@ const Index = () => {
       </section>
       
       {/* Section Divider - After Service Types Section */}
-      <SectionDivider position="bottom" className="text-[#232c3d]" />
+      <SectionDivider position="bottom" />
       
       {/* CTA Section */}
       <section className="py-20 px-6 md:px-12 relative overflow-hidden">

@@ -1,4 +1,3 @@
-
 import React, { useEffect } from "react";
 import { Monitor, Shield, Cpu, Laptop, Server, Code, Wrench, HardDrive, MoveRight } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -117,7 +116,7 @@ const Services = () => {
       </section>
 
       {/* Section Divider */}
-      <SectionDivider position="bottom" fillColor="#f1f5f9" className="text-secondary/50" />
+      <SectionDivider position="bottom" className="text-secondary/50" />
 
       {/* Main Services */}
       <section className="py-20 px-6 md:px-12">
@@ -177,7 +176,7 @@ const Services = () => {
       </section>
       
       {/* Section Divider - Top of Additional Services */}
-      <SectionDivider position="top" fillColor="#f1f5f9" className="text-secondary/50" />
+      <SectionDivider position="top" className="text-secondary/50" />
       
       {/* Additional Services */}
       <section className="py-20 px-6 md:px-12 bg-secondary/50">
@@ -208,7 +207,7 @@ const Services = () => {
       </section>
       
       {/* Section Divider - Bottom of Additional Services */}
-      <SectionDivider position="bottom" fillColor="#f1f5f9" className="text-secondary/50" />
+      <SectionDivider position="bottom" className="text-secondary/50" />
       
       {/* CTA Section */}
       <section className="py-20 px-6 md:px-12 relative overflow-hidden">

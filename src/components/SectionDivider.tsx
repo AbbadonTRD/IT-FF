@@ -6,16 +6,15 @@ interface SectionDividerProps {
   position: 'top' | 'bottom';
   className?: string;
   invertColors?: boolean;
+  fillColor?: string; // Added fillColor prop to fix TypeScript errors
 }
 
 const SectionDivider = ({
   position,
   className,
-  invertColors = false
+  invertColors = false,
+  fillColor = "#232c3d" // Default color
 }: SectionDividerProps) => {
-  // Fixed color value as requested
-  const dividerColor = "#232c3d";
-  
   return (
     <div 
       className={cn(
@@ -25,6 +24,7 @@ const SectionDivider = ({
       )}
     >
       {position === 'top' ? (
+        // Updated top divider with a smooth wave design
         <svg 
           viewBox="0 0 1200 120" 
           preserveAspectRatio="none" 
@@ -32,12 +32,13 @@ const SectionDivider = ({
           style={{ transform: invertColors ? 'rotate(180deg)' : 'none' }}
         >
           <path 
-            d="M1200 120L0 16.48V0h1200v120z" 
-            fill={dividerColor}
+            d="M0,0 C150,90 350,0 500,50 C650,100 700,10 900,50 C1050,80 1150,20 1200,0 V120 H0 Z" 
+            fill={fillColor}
             className="transition-colors duration-500"
           ></path>
         </svg>
       ) : (
+        // Updated bottom divider with a smooth wave design (inverted)
         <svg 
           viewBox="0 0 1200 120" 
           preserveAspectRatio="none" 
@@ -45,8 +46,8 @@ const SectionDivider = ({
           style={{ transform: invertColors ? 'rotate(180deg)' : 'none' }}
         >
           <path 
-            d="M1200 0L0 103.52V120h1200V0z" 
-            fill={dividerColor}
+            d="M0,120 C150,30 350,120 500,70 C650,20 700,110 900,70 C1050,40 1150,100 1200,120 V0 H0 Z" 
+            fill={fillColor}
             className="transition-colors duration-500"
           ></path>
         </svg>
