@@ -1,7 +1,8 @@
 
 import React, { useEffect } from "react";
 import BookingCalendar from "@/components/BookingCalendar";
-import { Clock, CheckCircle, Headphones, MoveRight, Mail, Phone } from "lucide-react";
+import RemoteSupportOptions from "@/components/booking/RemoteSupportOptions";
+import { Clock, CheckCircle, Headphones, MoveRight, Mail, Phone, Calendar, MessageSquare } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const Booking = () => {
@@ -78,6 +79,13 @@ const Booking = () => {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Remote Support Options */}
+      <section className="py-16 px-6 md:px-12">
+        <div className="max-w-7xl mx-auto">
+          <RemoteSupportOptions />
         </div>
       </section>
       
@@ -158,17 +166,17 @@ const Booking = () => {
                 
                 <div className="space-y-4">
                   <div className="flex items-center space-x-3">
-                    <Phone className="h-5 w-5 text-blue-600 dark:text-blue-400" />
-                    <span className="text-foreground">+41 123 456 7890</span>
+                    <Phone className="h-5 w-5 text-blue-600 dark:text-blue-400 mr-2" />
+                    <span className="text-foreground">+41 123 456 789</span>
                   </div>
                   
                   <div className="flex items-center space-x-3">
-                    <Mail className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+                    <Mail className="h-5 w-5 text-blue-600 dark:text-blue-400 mr-2" />
                     <span className="text-foreground">info@it-support-frauenfeld.ch</span>
                   </div>
                   
                   <div className="flex items-center space-x-3">
-                    <Clock className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+                    <Clock className="h-5 w-5 text-blue-600 dark:text-blue-400 mr-2" />
                     <span className="text-foreground">Mo-Fr: 9-18 Uhr | Sa: 10-14 Uhr</span>
                   </div>
                 </div>
@@ -212,43 +220,5 @@ const Booking = () => {
     </div>
   );
 };
-
-// Add Calendar and MessageSquare components for the icons
-const Calendar = ({ className }: { className?: string }) => (
-  <svg 
-    xmlns="http://www.w3.org/2000/svg" 
-    width="24" 
-    height="24" 
-    viewBox="0 0 24 24" 
-    fill="none" 
-    stroke="currentColor" 
-    strokeWidth="2" 
-    strokeLinecap="round" 
-    strokeLinejoin="round" 
-    className={className}
-  >
-    <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
-    <line x1="16" x2="16" y1="2" y2="6" />
-    <line x1="8" x2="8" y1="2" y2="6" />
-    <line x1="3" x2="21" y1="10" y2="10" />
-  </svg>
-);
-
-const MessageSquare = ({ className }: { className?: string }) => (
-  <svg 
-    xmlns="http://www.w3.org/2000/svg" 
-    width="24" 
-    height="24" 
-    viewBox="0 0 24 24" 
-    fill="none" 
-    stroke="currentColor" 
-    strokeWidth="2" 
-    strokeLinecap="round" 
-    strokeLinejoin="round" 
-    className={className}
-  >
-    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-  </svg>
-);
 
 export default Booking;
