@@ -42,23 +42,25 @@ const transformBlogPostEntry = (entry: BlogPostEntry): BlogPost => {
   const author = typeof fields.author === 'string' ? fields.author : '';
   const category = typeof fields.category === 'string' ? fields.category : '';
   
-  // Handle image URL safely
+  // Handle image URL safely with proper type checking
   let imageSrc = 'https://via.placeholder.com/800x400';
   
-  // Safely access featuredImage properties
+  // Safely access the featuredImage nested properties
   if (fields.featuredImage && 
-      typeof fields.featuredImage === 'object' && 
+      typeof fields.featuredImage === 'object' &&
       'fields' in fields.featuredImage &&
-      fields.featuredImage.fields &&
-      typeof fields.featuredImage.fields === 'object' &&
-      'file' in fields.featuredImage.fields &&
-      fields.featuredImage.fields.file &&
-      typeof fields.featuredImage.fields.file === 'object' &&
-      'url' in fields.featuredImage.fields.file) {
+      fields.featuredImage.fields) {
     
-    const fileUrl = fields.featuredImage.fields.file.url;
-    if (typeof fileUrl === 'string') {
-      imageSrc = `https:${fileUrl}`;
+    const imageFields = fields.featuredImage.fields;
+    
+    if (typeof imageFields === 'object' &&
+        'file' in imageFields && 
+        imageFields.file && 
+        typeof imageFields.file === 'object' &&
+        'url' in imageFields.file && 
+        typeof imageFields.file.url === 'string') {
+      
+      imageSrc = `https:${imageFields.file.url}`;
     }
   }
   
@@ -96,7 +98,7 @@ export const getAllBlogPosts = async (): Promise<BlogPost[]> => {
 // Get blog post by slug
 export const getBlogPostBySlug = async (slug: string): Promise<BlogPost | null> => {
   try {
-    // Use the correct field filtering format
+    // Fix the query parameter format
     const response = await client.getEntries<BlogPostSkeleton>({
       content_type: 'blogPost',
       'fields.slug': slug,
