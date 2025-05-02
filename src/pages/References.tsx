@@ -13,50 +13,50 @@ const References = () => {
 
   const testimonials = [
     {
-      name: "Sarah Johnson",
-      position: "Event Coordinator",
-      company: "Eventify",
-      testimonial: "The Psycotik Crew delivered an exceptional experience for our corporate event. The sound quality was impeccable and the lighting effects created exactly the atmosphere we wanted. The team was professional from start to finish, handling setup and teardown with minimal disruption.",
+      name: "Sarah Müller",
+      position: "IT-Managerin",
+      company: "Müller GmbH",
+      testimonial: "Das TechSOS Team hat unsere IT-Probleme schnell und effizient gelöst. Die Servicequalität war ausgezeichnet und die Kommunikation immer professionell. Wir können ihre Dienstleistungen nur empfehlen.",
       rating: 5,
       imageSrc: "https://randomuser.me/api/portraits/women/32.jpg"
     },
     {
-      name: "Mark Williams",
-      position: "Wedding Planner",
-      company: "Perfect Day Weddings",
-      testimonial: "We've worked with many sound and light providers, but Psycotik Crew stands out for their professionalism and attention to detail. Our clients always rave about their service. They understand the importance of creating the right mood for different parts of the wedding celebration.",
+      name: "Markus Weber",
+      position: "Geschäftsführer",
+      company: "Weber & Partner",
+      testimonial: "Wir arbeiten seit Jahren mit TechSOS zusammen und sind immer wieder begeistert von ihrer Kompetenz und Zuverlässigkeit. Egal ob Hardware-Probleme oder Netzwerkoptimierung, das Team findet stets die richtige Lösung.",
       rating: 5,
       imageSrc: "https://randomuser.me/api/portraits/men/57.jpg"
     },
     {
-      name: "Emily Turner",
-      position: "Festival Director",
-      company: "Urban Music Festival",
-      testimonial: "For three years in a row, Psycotik Crew has been our go-to for festival sound and lighting. Their team handles everything from setup to teardown with amazing efficiency. They always have backup plans for outdoor conditions and have never let us down.",
+      name: "Emma Schmidt",
+      position: "Büroleiterin",
+      company: "Schmidt Consulting",
+      testimonial: "Nachdem unser alter IT-Dienstleister uns im Stich gelassen hatte, kam TechSOS zur Rettung. Sie haben nicht nur die akuten Probleme behoben, sondern auch langfristige Lösungen implementiert, die unsere IT-Infrastruktur deutlich verbessert haben.",
       rating: 4,
       imageSrc: "https://randomuser.me/api/portraits/women/45.jpg"
     },
     {
-      name: "James Rodriguez",
-      position: "Club Owner",
-      company: "Pulse Nightclub",
-      testimonial: "We upgraded our entire sound and lighting system with Psycotik Crew's help. Their expertise in selecting the right equipment for our space was invaluable. Our customers immediately noticed the improvement in sound quality and immersive lighting effects.",
+      name: "Jan Becker",
+      position: "Inhaber",
+      company: "Becker Elektronik",
+      testimonial: "Die Umstellung auf ein neues Netzwerksystem war dank TechSOS völlig problemlos. Die Beratung war kompetent und die Umsetzung erfolgte schnell und ohne Unterbrechung unseres Tagesgeschäfts.",
       rating: 5,
       imageSrc: "https://randomuser.me/api/portraits/men/23.jpg"
     },
     {
       name: "Lisa Chen",
-      position: "Marketing Director",
-      company: "TechCorp Solutions",
-      testimonial: "Our annual company gala needed a special touch, and Psycotik Crew delivered beyond our expectations. They incorporated our brand colors into the lighting design and ensured perfect audio for our presentations and live band performance.",
+      position: "Marketing Direktorin",
+      company: "Chen Solutions GmbH",
+      testimonial: "Unser jährliches Firmenevent benötigte eine besondere technische Unterstützung, und TechSOS hat unsere Erwartungen übertroffen. Die Präsentationstechnik funktionierte einwandfrei und das Team stand für Fragen jederzeit zur Verfügung.",
       rating: 5,
       imageSrc: "https://randomuser.me/api/portraits/women/69.jpg"
     },
     {
-      name: "David Thompson",
-      position: "Band Manager",
-      company: "The Resonators",
-      testimonial: "Working with Psycotik Crew on our European tour was a great experience. Their team's technical knowledge ensured consistent sound quality across diverse venues, and they were incredibly responsive to our band's specific requirements.",
+      name: "David Hoffmann",
+      position: "IT-Koordinator",
+      company: "Hoffmann Logistik",
+      testimonial: "Die regelmäßige Wartung unserer IT-Systeme durch TechSOS hat die Anzahl der Ausfälle drastisch reduziert. Der Support ist schnell erreichbar und kompetent - genau das, was wir brauchen.",
       rating: 4,
       imageSrc: "https://randomuser.me/api/portraits/men/72.jpg"
     }
@@ -64,28 +64,28 @@ const References = () => {
   
   const clientLogos = [
     {
-      name: "TechCorp Solutions",
-      logo: "https://via.placeholder.com/150x80/1E1E1E/10B981?text=TechCorp"
+      name: "Müller GmbH",
+      logo: "https://via.placeholder.com/150x80/1E1E1E/10B981?text=Müller"
     },
     {
-      name: "Urban Music Festival",
-      logo: "https://via.placeholder.com/150x80/1E1E1E/10B981?text=UMF"
+      name: "Weber & Partner",
+      logo: "https://via.placeholder.com/150x80/1E1E1E/10B981?text=Weber"
     },
     {
-      name: "Perfect Day Weddings",
-      logo: "https://via.placeholder.com/150x80/1E1E1E/10B981?text=PDW"
+      name: "Schmidt Consulting",
+      logo: "https://via.placeholder.com/150x80/1E1E1E/10B981?text=Schmidt"
     },
     {
-      name: "Pulse Nightclub",
-      logo: "https://via.placeholder.com/150x80/1E1E1E/10B981?text=Pulse"
+      name: "Becker Elektronik",
+      logo: "https://via.placeholder.com/150x80/1E1E1E/10B981?text=Becker"
     },
     {
-      name: "Eventify",
-      logo: "https://via.placeholder.com/150x80/1E1E1E/10B981?text=Eventify"
+      name: "Chen Solutions GmbH",
+      logo: "https://via.placeholder.com/150x80/1E1E1E/10B981?text=Chen"
     },
     {
-      name: "City Concert Hall",
-      logo: "https://via.placeholder.com/150x80/1E1E1E/10B981?text=CCH"
+      name: "Hoffmann Logistik",
+      logo: "https://via.placeholder.com/150x80/1E1E1E/10B981?text=Hoffmann"
     }
   ];
   
@@ -93,45 +93,45 @@ const References = () => {
     {
       icon: <CheckCircle size={32} />,
       value: "500+",
-      label: "Events Serviced"
+      label: "Abgeschlossene Projekte"
     },
     {
       icon: <Users size={32} />,
       value: "98%",
-      label: "Client Satisfaction"
+      label: "Kundenzufriedenheit"
     },
     {
       icon: <Building size={32} />,
       value: "50+",
-      label: "Venue Partnerships"
+      label: "Firmenkunden"
     },
     {
       icon: <Award size={32} />,
       value: "12",
-      label: "Industry Awards"
+      label: "Jahre Erfahrung"
     }
   ];
 
   const caseStudies = [
     {
-      title: "Monegros Festival 2024 - Industry City PA",
-      description: "Delivered and operated a massive soundsystem setup for the Industry City stage at Monegros Festival, featuring custom stacks of speakers to handle the demanding desert conditions.",
-      image: "/lovable-uploads/b842764a-da80-4bba-a5ef-9411f04f3de6.png",
-      tags: ["Festival", "Outdoor", "High Power"],
+      title: "Netzwerkmodernisierung für mittelständisches Unternehmen",
+      description: "Komplette Überarbeitung der Netzwerkinfrastruktur mit sicherer VPN-Lösung und optimiertem WLAN für 50+ Mitarbeiter.",
+      image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80",
+      tags: ["Netzwerk", "Sicherheit", "WLAN"],
       readMoreLink: "#"
     },
     {
-      title: "Techno Revolution Club Installation",
-      description: "Designed and installed a permanent club sound system focused on precise low-end reproduction and immersive spatial audio for a premier underground venue.",
-      image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&q=80",
-      tags: ["Club", "Installation", "Custom Design"],
+      title: "Cloud-Migration für Steuerkanzlei",
+      description: "Sichere Migration aller Daten und Anwendungen in die Cloud mit besonderem Fokus auf Datenschutz und Verfügbarkeit.",
+      image: "https://images.unsplash.com/photo-1544890225-2f3faec4cd60?auto=format&fit=crop&q=80",
+      tags: ["Cloud", "Datenschutz", "Migration"],
       readMoreLink: "#"
     },
     {
-      title: "Corporate Summit 2023",
-      description: "Provided complete audio-visual solutions for a 3-day corporate event with multiple rooms requiring synchronized systems and perfect speech intelligibility.",
-      image: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&q=80",
-      tags: ["Corporate", "Multi-Room", "Conference"],
+      title: "IT-Support für Einzelhandelsgruppe",
+      description: "Fortlaufende IT-Betreuung von 12 Filialen mit zentraler Verwaltung, Kassensystemen und Warenwirtschaft.",
+      image: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&q=80",
+      tags: ["Support", "Handel", "Kassensysteme"],
       readMoreLink: "#"
     }
   ];
@@ -142,9 +142,9 @@ const References = () => {
       <section className="bg-psyco-black-light py-16 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 animate-fade-in">Our References</h1>
+            <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 animate-fade-in">Unsere Referenzen</h1>
             <p className="text-xl text-gray-300 mb-8 animate-fade-in animation-delay-100">
-              See what our clients have to say about our sound and lighting services. We're proud to have worked with a diverse range of clients across many different industries and events.
+              Entdecken Sie, was unsere Kunden über unsere IT-Dienstleistungen sagen. Wir sind stolz darauf, mit Unternehmen verschiedener Größen und Branchen zusammenzuarbeiten.
             </p>
           </div>
         </div>
@@ -175,13 +175,13 @@ const References = () => {
         </div>
       </section>
       
-      {/* Case Studies Section - NEW */}
+      {/* Case Studies Section */}
       <section className="py-16 px-6 md:px-12 bg-psyco-black-light">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-white mb-2">Featured Projects</h2>
+            <h2 className="text-3xl font-bold text-white mb-2">Ausgewählte Projekte</h2>
             <p className="text-gray-400 max-w-2xl mx-auto">
-              Explore some of our most impressive sound and lighting installations
+              Beispiele unserer erfolgreichen IT-Lösungen und Implementierungen
             </p>
           </div>
           
@@ -216,7 +216,7 @@ const References = () => {
                     href={caseStudy.readMoreLink} 
                     className="inline-flex items-center text-psyco-green-DEFAULT hover:text-psyco-green-light transition-colors mt-auto"
                   >
-                    Read more
+                    Mehr erfahren
                     <ExternalLink className="ml-1 h-4 w-4" />
                   </a>
                 </div>
@@ -230,9 +230,9 @@ const References = () => {
       <section className="py-16 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-white mb-2">Client Testimonials</h2>
+            <h2 className="text-3xl font-bold text-white mb-2">Kundenbewertungen</h2>
             <p className="text-gray-400 max-w-2xl mx-auto">
-              Don't just take our word for it - here's what our clients have to say
+              Überzeugen Sie sich selbst von der Qualität unserer Arbeit
             </p>
           </div>
           
@@ -253,9 +253,9 @@ const References = () => {
       <section className="py-16 px-6 md:px-12 bg-psyco-black-light">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-white mb-2">Trusted By</h2>
+            <h2 className="text-3xl font-bold text-white mb-2">Unsere Kunden</h2>
             <p className="text-gray-400 max-w-2xl mx-auto">
-              We're proud to work with these amazing clients
+              Wir sind stolz auf das Vertrauen dieser Unternehmen
             </p>
           </div>
           
@@ -273,67 +273,19 @@ const References = () => {
         </div>
       </section>
       
-      {/* Featured Project */}
-      <section className="py-16 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-white mb-2">Featured Projects</h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">
-              Some of our most memorable sound and lighting installations
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="glassmorphism p-1 h-full animate-fade-in">
-              <div className="relative h-full w-full overflow-hidden rounded-xl">
-                <img
-                  src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&q=80"
-                  alt="Summer Music Festival"
-                  className="object-cover h-full w-full transition-transform duration-10000 hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-psyco-black-DEFAULT to-transparent flex flex-col justify-end p-6">
-                  <div className="bg-psyco-green-DEFAULT inline-block px-3 py-1 text-xs font-medium text-white rounded-full mb-2 self-start">
-                    Festival
-                  </div>
-                  <h3 className="text-2xl font-semibold text-white mb-2">Summer Music Festival 2023</h3>
-                  <p className="text-gray-300 mb-4">Complete sound system and dynamic lighting setup for the main stage, serving an audience of 15,000 people.</p>
-                </div>
-              </div>
-            </div>
-            
-            <div className="glassmorphism p-1 h-full animate-fade-in animation-delay-100">
-              <div className="relative h-full w-full overflow-hidden rounded-xl">
-                <img
-                  src="https://images.unsplash.com/photo-1478147427282-58a87a120781?auto=format&fit=crop&q=80"
-                  alt="Corporate Gala"
-                  className="object-cover h-full w-full transition-transform duration-10000 hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-psyco-black-DEFAULT to-transparent flex flex-col justify-end p-6">
-                  <div className="bg-psyco-green-DEFAULT inline-block px-3 py-1 text-xs font-medium text-white rounded-full mb-2 self-start">
-                    Corporate
-                  </div>
-                  <h3 className="text-2xl font-semibold text-white mb-2">TechCorp Annual Gala</h3>
-                  <p className="text-gray-300 mb-4">Custom lighting design incorporating brand colors and theme elements, with pristine audio for presentations and live music.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      
       {/* CTA Section */}
       <section className="py-16 px-6 md:px-12 bg-psyco-black-light">
         <div className="max-w-7xl mx-auto">
           <div className="glassmorphism p-8 md:p-12 text-center">
-            <h2 className="text-3xl font-bold text-white mb-4">Ready to Create Your Success Story?</h2>
+            <h2 className="text-3xl font-bold text-white mb-4">Bereit für professionelle IT-Unterstützung?</h2>
             <p className="text-gray-300 max-w-2xl mx-auto mb-8">
-              Join our growing list of satisfied clients. Let's discuss how we can make your next event exceptional.
+              Werden Sie Teil unserer zufriedenen Kundschaft. Lassen Sie uns besprechen, wie wir Ihre IT-Anforderungen optimal erfüllen können.
             </p>
             <Link
               to="/booking"
               className="inline-flex items-center bg-psyco-green-DEFAULT hover:bg-psyco-green-dark text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 btn-glow"
             >
-              Book a Consultation
+              Beratungstermin vereinbaren
               <MoveRight className="ml-2 h-5 w-5" />
             </Link>
           </div>

@@ -64,7 +64,7 @@ const TestimonialCard = ({
         </div>
       </div>
       
-      <p className="text-gray-300 relative z-10">"{testimonial}"</p>
+      <p className="text-gray-300 relative z-10">„{testimonial}"</p>
     </div>
   );
 };
