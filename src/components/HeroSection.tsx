@@ -1,6 +1,6 @@
 
 import React, { useEffect, useRef } from 'react';
-import { MoveRight, Sparkles, Laptop, Shield } from 'lucide-react';
+import { MoveRight, Sparkles, Laptop, Shield, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { FadeIn, SlideIn } from './ui/animated-element';
 import { motion } from 'framer-motion';
