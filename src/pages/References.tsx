@@ -4,6 +4,7 @@ import TestimonialCard from "@/components/TestimonialCard";
 import { Star, Award, Building, Users, CheckCircle, MoveRight, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import SectionDivider from "@/components/SectionDivider";
 
 const References = () => {
   // Scroll to top on page load
@@ -175,6 +176,9 @@ const References = () => {
         </div>
       </section>
       
+      {/* Add Section Divider before Case Studies */}
+      <SectionDivider position="top" />
+      
       {/* Case Studies Section */}
       <section className="py-16 px-6 md:px-12 bg-secondary/50">
         <div className="max-w-7xl mx-auto">
@@ -226,6 +230,9 @@ const References = () => {
         </div>
       </section>
       
+      {/* Add Section Divider after Case Studies */}
+      <SectionDivider position="bottom" />
+      
       {/* Testimonials Section */}
       <section className="py-16 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
@@ -248,6 +255,9 @@ const References = () => {
           </div>
         </div>
       </section>
+      
+      {/* Add Section Divider before Clients Section */}
+      <SectionDivider position="top" />
       
       {/* Clients Section */}
       <section className="py-16 px-6 md:px-12 bg-secondary/50">
@@ -273,8 +283,11 @@ const References = () => {
         </div>
       </section>
       
+      {/* Add Section Divider before CTA Section */}
+      <SectionDivider position="bottom" />
+      
       {/* CTA Section */}
-      <section className="py-16 px-6 md:px-12 bg-secondary/50">
+      <section className="py-16 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="glassmorphism p-8 md:p-12 text-center">
             <h2 className="text-3xl font-bold text-foreground mb-4">Bereit für professionelle IT-Unterstützung?</h2>

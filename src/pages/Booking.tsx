@@ -3,6 +3,7 @@ import React, { useEffect } from "react";
 import BookingCalendar from "@/components/BookingCalendar";
 import { Clock, CheckCircle, Headphones, MoveRight, Mail, Phone, Calendar, MessageSquare } from "lucide-react";
 import { Link } from "react-router-dom";
+import SectionDivider from "@/components/SectionDivider";
 
 const Booking = () => {
   // Scroll to top on page load
@@ -81,8 +82,11 @@ const Booking = () => {
         </div>
       </section>
       
+      {/* Add Section Divider before Booking Calendar */}
+      <SectionDivider position="top" />
+      
       {/* Booking Calendar */}
-      <section className="py-16 px-6 md:px-12">
+      <section className="py-16 px-6 md:px-12 bg-secondary/50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-foreground mb-2">Service-Typ & Termin wählen</h2>
@@ -95,8 +99,11 @@ const Booking = () => {
         </div>
       </section>
       
+      {/* Add Section Divider after Booking Calendar */}
+      <SectionDivider position="bottom" />
+      
       {/* FAQ Section */}
-      <section className="py-16 px-6 md:px-12 bg-secondary/50">
+      <section className="py-16 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-foreground mb-2">Häufig gestellte Fragen</h2>
@@ -145,8 +152,11 @@ const Booking = () => {
         </div>
       </section>
       
+      {/* Add Section Divider before Contact Section */}
+      <SectionDivider position="top" />
+      
       {/* Direct Contact */}
-      <section className="py-16 px-6 md:px-12">
+      <section className="py-16 px-6 md:px-12 bg-secondary/50">
         <div className="max-w-7xl mx-auto">
           <div className="glassmorphism p-8 md:p-12">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
