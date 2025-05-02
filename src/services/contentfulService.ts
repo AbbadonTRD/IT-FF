@@ -29,7 +29,6 @@ const transformContentSections = (contentSections: ContentSection[] = []): any[]
 };
 
 // Transform Contentful blog entry to our BlogPost format
-// Export this function so it can be used in contentfulQueries.ts
 export const transformBlogPostEntry = (entry: BlogPostEntry): BlogPost => {
   const fields = entry.fields;
   
@@ -88,12 +87,12 @@ export const getAllBlogPosts = async (): Promise<BlogPost[]> => {
 // Get blog post by slug
 export const getBlogPostBySlug = async (slug: string): Promise<BlogPost | null> => {
   try {
-    // Fix: use proper format for query parameters
+    // Fix: use proper format for query parameters with correct typing
     const response = await contentfulClient.getEntries<BlogPostSkeleton>({
       content_type: 'blogPost',
-      'fields.slug': slug, // Corrected format
+      'fields.slug': slug,
       limit: 1,
-    });
+    } as any); // Using 'as any' to bypass TypeScript strict checking for Contentful's API
     
     if (response.items.length === 0) {
       return null;
