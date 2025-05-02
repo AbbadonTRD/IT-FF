@@ -8,17 +8,17 @@ interface BlogContentProps {
 
 const BlogContent: React.FC<BlogContentProps> = ({ content }) => {
   return (
-    <div className="prose prose-invert max-w-none">
+    <div className="prose prose-invert dark:prose-invert max-w-none">
       {content.map((section, index) => {
         if (section.type === "paragraph") {
-          return <p key={index} className="text-gray-300 mb-6">{section.text}</p>;
+          return <p key={index} className="text-foreground mb-6">{section.text}</p>;
         } else if (section.type === "heading") {
-          return <h2 key={index} className="text-2xl font-bold text-white mt-10 mb-4">{section.text}</h2>;
+          return <h2 key={index} className="text-2xl font-bold text-foreground mt-10 mb-4">{section.text}</h2>;
         } else if (section.type === "list") {
           return (
             <div key={index} className="mb-6">
-              {section.text && <p className="text-gray-300 mb-2">{section.text}</p>}
-              <ul className="list-disc pl-6 text-gray-300">
+              {section.text && <p className="text-foreground mb-2">{section.text}</p>}
+              <ul className="list-disc pl-6 text-muted-foreground">
                 {section.items?.map((item, itemIndex) => (
                   <li key={itemIndex} className="mb-2">{item}</li>
                 ))}
@@ -27,10 +27,10 @@ const BlogContent: React.FC<BlogContentProps> = ({ content }) => {
           );
         } else if (section.type === "quote") {
           return (
-            <blockquote key={index} className="border-l-4 border-psyco-green-DEFAULT pl-4 italic my-6">
-              <p className="text-gray-300 mb-2">"{section.text}"</p>
+            <blockquote key={index} className="border-l-4 border-blue-500 pl-4 italic my-6">
+              <p className="text-foreground mb-2">"{section.text}"</p>
               {section.author && (
-                <footer className="text-sm text-gray-400">— {section.author}</footer>
+                <footer className="text-sm text-muted-foreground">— {section.author}</footer>
               )}
             </blockquote>
           );
