@@ -1,5 +1,6 @@
+
 import React, { useEffect } from "react";
-import { Volume2, Lightbulb, Music2, Speaker, Mic, MonitorSpeaker, Wrench, Video, Film, MoveRight } from "lucide-react";
+import { Monitor, Shield, Cpu, Laptop, Server, Code, Wrench, HardDrive, MoveRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const Services = () => {
@@ -10,103 +11,104 @@ const Services = () => {
 
   const mainServices = [
     {
-      id: "sound",
-      icon: <Volume2 size={32} />,
-      title: "Sound System",
-      description: "Professional sound setups tailored to your venue and event size. From intimate gatherings to large festival spaces, we provide crystal-clear audio with expert setup and operation.",
-      image: "/lovable-uploads/708f9e32-840d-46a4-aaa4-75ad2689e16f.png",
+      id: "it-support",
+      icon: <Monitor size={32} />,
+      title: "IT Support",
+      description: "Comprehensive IT support for both businesses and individuals. We handle hardware issues, software problems, and general troubleshooting to keep your technology running smoothly.",
+      image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80",
       features: [
-        "6x Funktion One Res E4",
-        "4x Martin Audio Bass Bin 215",
-        "8x KWS Pi-Horn sub",
-        "powered by 5x Labgruppen PLM 20000Q",
-        "complete cabling and power management"
+        "Hardware diagnostics and repair",
+        "Software troubleshooting",
+        "System optimization",
+        "Data recovery",
+        "Virus and malware removal",
+        "Remote support options available"
       ]
     },
     {
-      id: "lighting",
-      icon: <Lightbulb size={32} />,
-      title: "Lighting Equipment",
-      description: "Create the perfect atmosphere with our state-of-the-art lighting equipment. From subtle ambient lighting to dynamic stage shows, we design and operate custom lighting solutions.",
-      image: "/lovable-uploads/becfc2e3-b59f-4f86-afca-b9f6fc7b7c14.png",
+      id: "networking",
+      icon: <Shield size={32} />,
+      title: "Network Solutions",
+      description: "Setup, maintenance, and troubleshooting of home and business networks. From simple Wi-Fi optimization to complex corporate networks, we ensure reliable and secure connectivity.",
+      image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80",
       features: [
-        "Moving head fixtures",
-        "LED wash lights",
-        "Beam effects",
-        "Stage spotlights",
-        "Laser systems",
-        "DMX controllers and programming"
+        "Wi-Fi installation and optimization",
+        "Network security assessment",
+        "Router and switch configuration",
+        "VPN setup",
+        "Network troubleshooting",
+        "Structured cabling solutions"
       ]
     },
     {
-      id: "dj",
-      icon: <Music2 size={32} />,
-      title: "DJ Services",
-      description: "Our professional DJs bring the right energy to your event with perfect music selection and mixing. We work with you to create custom playlists that match your event's vibe and audience.",
-      image: "https://images.unsplash.com/photo-1516873240891-4bf014728d44?auto=format&fit=crop&q=80",
+      id: "pc-building",
+      icon: <Cpu size={32} />,
+      title: "Custom PC Building",
+      description: "Custom-built computers tailored to your specific needs. Whether you need a high-end gaming PC, a workstation for professional applications, or a reliable office computer, we build it to your specifications.",
+      image: "https://images.unsplash.com/photo-1587202372616-b43abea06c2a?auto=format&fit=crop&q=80",
       features: [
-        "Experienced professional DJs",
-        "High-quality controllers and equipment",
-        "Extensive music library",
-        "Custom playlist creation",
-        "Seamless mixing",
-        "MC services available"
+        "Custom builds for any purpose",
+        "Component selection guidance",
+        "Performance optimization",
+        "Cooling solutions",
+        "Overclocking services",
+        "Ongoing support and maintenance"
       ]
     }
   ];
 
   const additionalServices = [
     {
-      icon: <Speaker size={24} />,
-      title: "PA Rental",
-      description: "Complete PA systems for events of any size."
+      icon: <Server size={24} />,
+      title: "Server Management",
+      description: "Setup and maintenance of business servers."
     },
     {
-      icon: <Mic size={24} />,
-      title: "Microphone Systems",
-      description: "Professional-grade wired and wireless microphones."
+      icon: <Code size={24} />,
+      title: "Software Development",
+      description: "Custom software solutions for business needs."
     },
     {
-      icon: <MonitorSpeaker size={24} />,
-      title: "Studio Monitoring",
-      description: "High-quality monitoring for recording sessions."
+      icon: <HardDrive size={24} />,
+      title: "Data Backup & Recovery",
+      description: "Secure backup systems and data recovery services."
     },
     {
       icon: <Wrench size={24} />,
-      title: "Technical Support",
-      description: "On-site technicians to ensure everything runs smoothly."
+      title: "Technical Consulting",
+      description: "Expert advice on technology decisions."
     },
     {
-      icon: <Video size={24} />,
-      title: "Visual Equipment",
-      description: "Projectors, LED screens, and visual mapping solutions."
+      icon: <Laptop size={24} />,
+      title: "Business IT Solutions",
+      description: "Comprehensive IT management for businesses."
     },
     {
-      icon: <Film size={24} />,
-      title: "Special Effects",
-      description: "Fog machines, CO2 jets, and other special effects."
+      icon: <Shield size={24} />,
+      title: "Cybersecurity",
+      description: "Protection against digital threats and vulnerabilities."
     }
   ];
 
   return (
     <div className="pt-20">
       {/* Hero Section */}
-      <section className="bg-psyco-black-light py-20 px-6 md:px-12 relative overflow-hidden">
+      <section className="bg-secondary/50 py-20 px-6 md:px-12 relative overflow-hidden">
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute w-96 h-96 bg-psyco-green-DEFAULT/10 rounded-full blur-3xl top-1/2 right-0 transform translate-x-1/2 -translate-y-1/2"></div>
+          <div className="absolute w-96 h-96 bg-blue-500/10 rounded-full blur-3xl top-1/2 right-0 transform translate-x-1/2 -translate-y-1/2"></div>
         </div>
         
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 animate-fade-in">Our Services</h1>
-            <p className="text-xl text-gray-300 mb-8 animate-fade-in animation-delay-100">
-              Professional sound and lighting solutions for events of all sizes. From intimate gatherings to large-scale productions, we have the expertise and equipment to make your event exceptional.
+            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 animate-fade-in">Our Services</h1>
+            <p className="text-xl text-muted-foreground mb-8 animate-fade-in animation-delay-100">
+              Professional IT support and services for businesses and individuals. From technical support to custom PC building, network solutions, and more.
             </p>
             <Link
               to="/booking"
-              className="inline-flex items-center bg-psyco-green-DEFAULT hover:bg-psyco-green-dark text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 btn-glow animate-fade-in animation-delay-200"
+              className="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 btn-glow animate-fade-in animation-delay-200"
             >
-              Book a Service
+              Get Support
               <MoveRight className="ml-2 h-5 w-5" />
             </Link>
           </div>
@@ -117,9 +119,9 @@ const Services = () => {
       <section className="py-20 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-white mb-2">What We Offer</h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">
-              Comprehensive sound and lighting solutions for any event
+            <h2 className="text-3xl font-bold text-foreground mb-2">What We Offer</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Comprehensive IT solutions for all your technology needs
             </p>
           </div>
           
@@ -143,23 +145,23 @@ const Services = () => {
               </div>
               
               <div className="w-full lg:w-1/2 flex flex-col justify-center">
-                <div className="text-psyco-green-DEFAULT mb-4">
+                <div className="text-blue-600 dark:text-blue-400 mb-4">
                   {service.icon}
                 </div>
-                <h3 className="text-2xl font-semibold text-white mb-4">{service.title}</h3>
-                <p className="text-gray-300 mb-6">{service.description}</p>
+                <h3 className="text-2xl font-semibold text-foreground mb-4">{service.title}</h3>
+                <p className="text-muted-foreground mb-6">{service.description}</p>
                 
-                <div className="bg-psyco-black-light rounded-xl p-6">
-                  <h4 className="text-lg font-medium text-white mb-4">{service.id === 'sound' ? 'Our Equipment:' : 'What\'s Included:'}</h4>
+                <div className="bg-secondary/50 rounded-xl p-6">
+                  <h4 className="text-lg font-medium text-foreground mb-4">What's Included:</h4>
                   <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {service.features.map((feature, idx) => (
                       <li key={idx} className="flex items-start">
-                        <div className="text-psyco-green-DEFAULT mt-1 mr-2">
+                        <div className="text-blue-600 dark:text-blue-400 mt-1 mr-2">
                           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M6.66675 10.1148L12.7947 3.98608L13.7381 4.92875L6.66675 12.0001L2.42675 7.76008L3.36941 6.81741L6.66675 10.1148Z" fill="currentColor" />
                           </svg>
                         </div>
-                        <span className="text-gray-300">{feature}</span>
+                        <span className="text-muted-foreground">{feature}</span>
                       </li>
                     ))}
                   </ul>
@@ -171,12 +173,12 @@ const Services = () => {
       </section>
       
       {/* Additional Services */}
-      <section className="py-20 px-6 md:px-12 bg-psyco-black-light">
+      <section className="py-20 px-6 md:px-12 bg-secondary/50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-white mb-2">Additional Services</h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">
-              Specialized equipment and services to enhance your event
+            <h2 className="text-3xl font-bold text-foreground mb-2">Additional Services</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Specialized IT solutions to meet your specific needs
             </p>
           </div>
           
@@ -187,11 +189,11 @@ const Services = () => {
                 className="glassmorphism p-6 card-hover animate-fade-in"
                 style={{ animationDelay: `${index * 50}ms` }}
               >
-                <div className="text-psyco-green-DEFAULT mb-4">
+                <div className="text-blue-600 dark:text-blue-400 mb-4">
                   {service.icon}
                 </div>
-                <h3 className="text-xl font-medium text-white mb-2">{service.title}</h3>
-                <p className="text-gray-300">{service.description}</p>
+                <h3 className="text-xl font-medium text-foreground mb-2">{service.title}</h3>
+                <p className="text-muted-foreground">{service.description}</p>
               </div>
             ))}
           </div>
@@ -201,26 +203,26 @@ const Services = () => {
       {/* CTA Section */}
       <section className="py-20 px-6 md:px-12 relative overflow-hidden">
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute w-96 h-96 bg-psyco-green-DEFAULT/10 rounded-full blur-3xl top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
+          <div className="absolute w-96 h-96 bg-blue-500/10 rounded-full blur-3xl top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
         </div>
         
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="glassmorphism p-8 md:p-12 text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Ready to Make Your Event Exceptional?</h2>
-            <p className="text-gray-300 max-w-2xl mx-auto mb-8">
-              Our team of experts is ready to help you plan and execute the perfect audio-visual experience for your event.
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Need Technical Help?</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto mb-8">
+              Our team of experienced IT professionals is ready to solve your technology problems quickly and efficiently.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 to="/booking"
-                className="bg-psyco-green-DEFAULT hover:bg-psyco-green-dark text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 flex items-center justify-center btn-glow"
+                className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 flex items-center justify-center btn-glow"
               >
-                Book Now
+                Contact Us
                 <MoveRight className="ml-2 h-5 w-5" />
               </Link>
               <Link
                 to="/references"
-                className="bg-transparent border border-psyco-green-DEFAULT text-psyco-green-DEFAULT hover:bg-psyco-green-DEFAULT/10 font-medium py-3 px-8 rounded-lg transition-all duration-300 flex items-center justify-center"
+                className="bg-transparent border border-blue-600 text-blue-600 dark:text-blue-400 hover:bg-blue-500/10 font-medium py-3 px-8 rounded-lg transition-all duration-300 flex items-center justify-center"
               >
                 View Our References
               </Link>

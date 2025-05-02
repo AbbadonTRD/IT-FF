@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import ThemeToggle from '@/components/ThemeToggle';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -43,13 +44,7 @@ const Navbar = () => {
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <NavLink to="/" className="flex items-center">
-          <div className="h-20 w-auto md:h-28 md:w-auto relative">
-            <img 
-              src="/lovable-uploads/5964f950-36a7-430c-a887-4eea91ad4973.png" 
-              alt="PSK Services Logo" 
-              className="h-full w-auto object-contain" 
-            />
-          </div>
+          <span className="text-2xl font-bold text-blue-600 dark:text-blue-400">Tech<span className="text-black dark:text-white">SOS</span></span>
         </NavLink>
 
         {/* Desktop Navigation */}
@@ -60,23 +55,27 @@ const Navbar = () => {
               to={link.path}
               className={({ isActive }) =>
                 cn(
-                  'text-white hover:text-green-400 transition-colors duration-300 link-hover text-sm font-medium tracking-wide',
-                  isActive && 'text-green-500 after:w-full'
+                  'text-foreground hover:text-blue-400 transition-colors duration-300 link-hover text-sm font-medium tracking-wide',
+                  isActive && 'text-blue-500 after:w-full'
                 )
               }
             >
               {link.name}
             </NavLink>
           ))}
+          <ThemeToggle />
         </div>
 
         {/* Mobile Navigation Toggle */}
-        <button
-          className="md:hidden text-white hover:text-green-400 transition-colors"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        <div className="flex items-center gap-4 md:hidden">
+          <ThemeToggle />
+          <button
+            className="text-foreground hover:text-blue-400 transition-colors"
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            {isOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Navigation Menu */}
@@ -93,8 +92,8 @@ const Navbar = () => {
               to={link.path}
               className={({ isActive }) =>
                 cn(
-                  'text-white hover:text-green-400 py-2 text-xl transition-colors duration-300',
-                  isActive && 'text-green-500'
+                  'text-foreground hover:text-blue-400 py-2 text-xl transition-colors duration-300',
+                  isActive && 'text-blue-500'
                 )
               }
             >
