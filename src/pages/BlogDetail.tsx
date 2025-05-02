@@ -2,36 +2,91 @@
 import React, { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { getBlogPostById } from "@/utils/blogUtils";
 import BlogHeader from "@/components/blog/BlogHeader";
 import BlogContent from "@/components/blog/BlogContent";
 import RelatedPosts from "@/components/blog/RelatedPosts";
 import ShareSection from "@/components/blog/ShareSection";
 import FeaturedImage from "@/components/blog/FeaturedImage";
+import { useQuery } from "@tanstack/react-query";
+import { getBlogPostBySlug, getAllBlogPosts } from "@/services/contentfulService";
+import { Skeleton } from "@/components/ui/skeleton";
+import { toast } from "sonner";
 
 const BlogDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
-  const post = id ? getBlogPostById(id) : undefined;
+  
+  const { data: post, isLoading: isLoadingPost, error: postError } = useQuery({
+    queryKey: ['blogPost', id],
+    queryFn: () => getBlogPostBySlug(id || ''),
+    enabled: !!id,
+  });
   
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [id]);
   
+  useEffect(() => {
+    if (postError) {
+      toast.error("Fehler beim Laden des Blog-Beitrags");
+    }
+  }, [postError]);
+
+  const { data: allPosts } = useQuery({
+    queryKey: ['blogPosts'],
+    queryFn: getAllBlogPosts,
+    enabled: !!post?.relatedPosts && post.relatedPosts.length > 0
+  });
+
+  const relatedPosts = post?.relatedPosts && allPosts 
+    ? post.relatedPosts
+      .map(relId => allPosts.find(p => p.id === relId))
+      .filter(p => p !== undefined)
+    : [];
+
+  if (isLoadingPost) {
+    return (
+      <div className="pt-32 pb-16 px-6 md:px-12">
+        <div className="max-w-4xl mx-auto">
+          <Link 
+            to="/blog" 
+            className="inline-flex items-center text-psyco-green-DEFAULT hover:text-psyco-green-light transition-colors mb-8"
+          >
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            Back to all articles
+          </Link>
+          
+          <div className="mb-8">
+            <Skeleton className="h-6 w-24 mb-4" />
+            <Skeleton className="h-12 w-full mb-6" />
+            <div className="flex flex-wrap gap-4">
+              <Skeleton className="h-4 w-32" />
+              <Skeleton className="h-4 w-32" />
+              <Skeleton className="h-4 w-32" />
+            </div>
+          </div>
+          
+          <Skeleton className="h-64 w-full rounded-lg mb-10" />
+          
+          <div className="space-y-6">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <Skeleton key={i} className="h-24 w-full" />
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (!post) {
     return (
       <div className="pt-32 pb-16 px-6 md:px-12 text-center">
-        <h1 className="text-2xl font-bold text-white mb-4">Blog post not found</h1>
+        <h1 className="text-2xl font-bold text-foreground mb-4">Blog post not found</h1>
         <Link to="/blog" className="text-psyco-green-DEFAULT hover:text-psyco-green-light">
           Return to blog
         </Link>
       </div>
     );
   }
-
-  // Get related posts data
-  const relatedPosts = post.relatedPosts
-    .map(relId => getBlogPostById(relId))
-    .filter(p => p !== undefined) as any[];
 
   return (
     <div className="pt-32 pb-16">
@@ -62,7 +117,7 @@ const BlogDetail: React.FC = () => {
         
         <ShareSection />
         
-        {post.relatedPosts && post.relatedPosts.length > 0 && (
+        {post.relatedPosts && post.relatedPosts.length > 0 && relatedPosts.length > 0 && (
           <RelatedPosts posts={relatedPosts} ids={post.relatedPosts} />
         )}
       </article>
