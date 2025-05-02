@@ -48,12 +48,12 @@ const transformBlogPostEntry = (entry: BlogPostEntry): BlogPost => {
   // Safely access the featuredImage nested properties
   if (fields.featuredImage && 
       typeof fields.featuredImage === 'object' &&
-      'fields' in fields.featuredImage &&
-      fields.featuredImage.fields) {
+      'fields' in fields.featuredImage) {
     
     const imageFields = fields.featuredImage.fields;
     
-    if (typeof imageFields === 'object' &&
+    if (imageFields && 
+        typeof imageFields === 'object' &&
         'file' in imageFields && 
         imageFields.file && 
         typeof imageFields.file === 'object' &&
@@ -98,10 +98,9 @@ export const getAllBlogPosts = async (): Promise<BlogPost[]> => {
 // Get blog post by slug
 export const getBlogPostBySlug = async (slug: string): Promise<BlogPost | null> => {
   try {
-    // Fix the query parameter format
     const response = await client.getEntries<BlogPostSkeleton>({
       content_type: 'blogPost',
-      'fields.slug': slug,
+      'fields.slug[match]': slug, // Fixed query parameter format
       limit: 1,
     });
     
