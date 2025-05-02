@@ -1,7 +1,19 @@
 
 import React from "react";
 import { Link } from "react-router-dom";
-import { BlogPost } from "@/utils/blogUtils";
+
+interface BlogPost {
+  id: string;
+  title: string;
+  slug?: string;
+  excerpt?: string;
+  date: string;
+  readTime: string;
+  author: string;
+  category: string;
+  imageSrc: string;
+  featured?: boolean;
+}
 
 interface RelatedPostsProps {
   posts: BlogPost[];

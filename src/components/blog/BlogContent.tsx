@@ -1,9 +1,15 @@
 
 import React from "react";
-import { BlogPostContent } from "@/utils/blogUtils";
+
+interface BlogPostContentItem {
+  type: "paragraph" | "heading" | "list" | "quote";
+  text?: string;
+  items?: string[];
+  author?: string;
+}
 
 interface BlogContentProps {
-  content: BlogPostContent[];
+  content: BlogPostContentItem[];
 }
 
 const BlogContent: React.FC<BlogContentProps> = ({ content }) => {
