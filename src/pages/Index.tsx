@@ -2,7 +2,6 @@
 import React, { useEffect } from "react";
 import HeroSection from "@/components/HeroSection";
 import ServiceCard from "@/components/ServiceCard";
-import RemoteSupport from "@/components/RemoteSupport";
 import { Link } from "react-router-dom";
 import { Monitor, Shield, Cpu, Laptop, MoveRight, CalendarDays } from "lucide-react";
 import { FadeIn, ScaleIn } from "@/components/ui/animated-element";
@@ -76,9 +75,6 @@ const Index = () => {
           </div>
         </div>
       </section>
-      
-      {/* Remote Support Section */}
-      <RemoteSupport />
       
       {/* Service Types Section */}
       <section className="py-20 px-6 md:px-12 bg-secondary/50">

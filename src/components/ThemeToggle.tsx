@@ -17,13 +17,13 @@ const ThemeToggle: React.FC<ThemeToggleProps> = ({ className }) => {
       variant="ghost"
       size="icon"
       onClick={toggleTheme}
-      className={cn("rounded-full", className)}
-      aria-label="Toggle theme"
+      className={cn("rounded-full transition-all duration-300", className)}
+      aria-label="Theme wechseln"
     >
       {theme === 'dark' ? (
-        <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all text-yellow-500" />
+        <Sun className="h-[1.2rem] w-[1.2rem] text-yellow-500 transition-all duration-300" />
       ) : (
-        <Moon className="h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100 text-blue-500" />
+        <Moon className="h-[1.2rem] w-[1.2rem] text-blue-500 transition-all duration-300" />
       )}
     </Button>
   );

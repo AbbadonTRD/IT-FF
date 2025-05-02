@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, Phone } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import ThemeToggle from '@/components/ThemeToggle';
 import { motion } from 'framer-motion';
@@ -47,12 +47,6 @@ const Navbar = () => {
         <NavLink to="/" className="flex items-center">
           <span className="text-2xl font-bold text-blue-600 dark:text-blue-400">Tech<span className="text-black dark:text-white">SOS</span></span>
         </NavLink>
-
-        {/* Contact Phone */}
-        <div className="hidden lg:flex items-center bg-blue-600/10 dark:bg-blue-600/20 px-3 py-1.5 rounded-full">
-          <Phone className="h-4 w-4 text-blue-600 dark:text-blue-400 mr-2" />
-          <span className="text-sm font-medium text-blue-600 dark:text-blue-400">+41 123 456 789</span>
-        </div>
 
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center space-x-8">
@@ -114,13 +108,6 @@ const Navbar = () => {
               {link.name}
             </NavLink>
           ))}
-          
-          <div className="py-3 mt-4 border-t border-blue-200/10 flex items-center">
-            <Phone className="h-5 w-5 text-blue-500 mr-3" />
-            <a href="tel:+41123456789" className="text-lg font-medium">
-              +41 123 456 789
-            </a>
-          </div>
         </div>
       </motion.div>
     </nav>
