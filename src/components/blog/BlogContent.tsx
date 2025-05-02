@@ -16,11 +16,14 @@ const BlogContent: React.FC<BlogContentProps> = ({ content }) => {
           return <h2 key={index} className="text-2xl font-bold text-white mt-10 mb-4">{section.text}</h2>;
         } else if (section.type === "list") {
           return (
-            <ul key={index} className="list-disc pl-6 mb-6 text-gray-300">
-              {section.items?.map((item, itemIndex) => (
-                <li key={itemIndex} className="mb-2">{item}</li>
-              ))}
-            </ul>
+            <div key={index} className="mb-6">
+              {section.text && <p className="text-gray-300 mb-2">{section.text}</p>}
+              <ul className="list-disc pl-6 text-gray-300">
+                {section.items?.map((item, itemIndex) => (
+                  <li key={itemIndex} className="mb-2">{item}</li>
+                ))}
+              </ul>
+            </div>
           );
         } else if (section.type === "quote") {
           return (
