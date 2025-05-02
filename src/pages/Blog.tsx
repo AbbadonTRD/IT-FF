@@ -8,7 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getAllBlogPosts } from "@/services/contentfulService";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
-import { BlogPost } from "@/components/blog/blogData";
+import SectionDivider from "@/components/SectionDivider";
 
 const Blog = () => {
   // Scroll to top on page load
@@ -52,6 +52,9 @@ const Blog = () => {
         setActiveCategory={setActiveCategory}
       />
       
+      {/* Section Divider */}
+      <SectionDivider position="bottom" fillColor="#f1f5f9" className="text-secondary/50" />
+      
       {/* Loading State */}
       {isLoading ? (
         <div className="py-16 px-6 md:px-12">
@@ -79,6 +82,9 @@ const Blog = () => {
         /* Blog Posts List */
         <BlogPostsList posts={filteredPosts} />
       )}
+      
+      {/* Section Divider before Newsletter */}
+      <SectionDivider position="top" fillColor="#f8fafc" className="text-background" />
       
       {/* Newsletter Section */}
       <NewsletterSection />

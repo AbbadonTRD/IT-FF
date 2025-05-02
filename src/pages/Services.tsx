@@ -2,6 +2,7 @@
 import React, { useEffect } from "react";
 import { Monitor, Shield, Cpu, Laptop, Server, Code, Wrench, HardDrive, MoveRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import SectionDivider from "@/components/SectionDivider";
 
 const Services = () => {
   // Scroll to top on page load
@@ -115,6 +116,9 @@ const Services = () => {
         </div>
       </section>
 
+      {/* Section Divider */}
+      <SectionDivider position="bottom" fillColor="#f1f5f9" className="text-secondary/50" />
+
       {/* Main Services */}
       <section className="py-20 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
@@ -172,6 +176,9 @@ const Services = () => {
         </div>
       </section>
       
+      {/* Section Divider - Top of Additional Services */}
+      <SectionDivider position="top" fillColor="#f1f5f9" className="text-secondary/50" />
+      
       {/* Additional Services */}
       <section className="py-20 px-6 md:px-12 bg-secondary/50">
         <div className="max-w-7xl mx-auto">
@@ -199,6 +206,9 @@ const Services = () => {
           </div>
         </div>
       </section>
+      
+      {/* Section Divider - Bottom of Additional Services */}
+      <SectionDivider position="bottom" fillColor="#f1f5f9" className="text-secondary/50" />
       
       {/* CTA Section */}
       <section className="py-20 px-6 md:px-12 relative overflow-hidden">
