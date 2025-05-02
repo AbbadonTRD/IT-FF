@@ -57,9 +57,12 @@ const transformBlogPostEntry = (entry: BlogPostEntry): BlogPost => {
         'file' in imageFields) {
       
       // Type assertion to access file properties safely
-      const fileObject = imageFields.file as { url?: string };
+      const fileObject = imageFields.file;
       
-      if (fileObject && typeof fileObject === 'object' && fileObject.url) {
+      if (fileObject && 
+          typeof fileObject === 'object' && 
+          'url' in fileObject && 
+          typeof fileObject.url === 'string') {
         imageSrc = `https:${fileObject.url}`;
       }
     }
