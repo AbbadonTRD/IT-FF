@@ -103,11 +103,11 @@ const Index = () => {
                 key={index}
                 delay={index}
               >
-                <div className="bg-white/10 backdrop-blur-sm flex flex-col items-center justify-center py-8 px-4 text-center card-hover rounded-xl border border-white/20">
-                  <div className="text-blue-400 mb-4">
+                <div className="bg-white/10 backdrop-blur-sm dark:bg-white/10 dark:backdrop-blur-sm flex flex-col items-center justify-center py-8 px-4 text-center card-hover rounded-xl border border-white/20 dark:border-white/20 text-blue-900 dark:text-white">
+                  <div className="text-blue-600 dark:text-blue-400 mb-4">
                     {service.icon}
                   </div>
-                  <h3 className="text-lg font-medium text-white">
+                  <h3 className="text-lg font-medium text-blue-900 dark:text-white">
                     {service.name}
                   </h3>
                 </div>
