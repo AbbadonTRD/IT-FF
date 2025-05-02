@@ -82,15 +82,17 @@ const Booking = () => {
         </div>
       </section>
 
-      {/* Remote Support Options */}
-      <section className="py-16 px-6 md:px-12">
+      {/* Remote Support integrated in booking funnel */}
+      <section className="py-16 px-6 md:px-12 bg-secondary/50">
         <div className="max-w-7xl mx-auto">
-          <RemoteSupportOptions />
+          <div className="glassmorphism dark:bg-[#131626] p-8">
+            <RemoteSupportOptions />
+          </div>
         </div>
       </section>
       
       {/* Booking Calendar */}
-      <section className="py-16 px-6 md:px-12 bg-secondary/50">
+      <section className="py-16 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-foreground mb-2">Datum & Uhrzeit wählen</h2>
@@ -104,7 +106,7 @@ const Booking = () => {
       </section>
       
       {/* FAQ Section */}
-      <section className="py-16 px-6 md:px-12">
+      <section className="py-16 px-6 md:px-12 bg-secondary/50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-foreground mb-2">Häufig gestellte Fragen</h2>
@@ -154,7 +156,7 @@ const Booking = () => {
       </section>
       
       {/* Direct Contact */}
-      <section className="py-16 px-6 md:px-12 bg-secondary/50">
+      <section className="py-16 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="glassmorphism p-8 md:p-12">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
