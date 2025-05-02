@@ -1,3 +1,4 @@
+
 import React, { useEffect } from "react";
 import HeroSection from "@/components/HeroSection";
 import ServiceCard from "@/components/ServiceCard";
@@ -67,7 +68,7 @@ const Index = () => {
       <SectionDivider position="top" />
       
       {/* Service Types Section - With fixed background color */}
-      <section className="py-20 px-6 md:px-12 bg-slate-100">
+      <section className="py-20 px-6 md:px-12 bg-slate-100 dark:bg-slate-800/30">
         <div className="max-w-7xl mx-auto">
           <FadeIn>
             <div className="text-center mb-12">
@@ -117,20 +118,19 @@ const Index = () => {
       {/* Section Divider - After Service Types Section */}
       <SectionDivider position="bottom" />
       
-      {/* CTA Section */}
-      <section className="py-20 px-6 md:px-12 relative overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden z-0">
-          <div className="absolute w-96 h-96 bg-blue-500/10 rounded-full blur-3xl top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
-        </div>
-        
+      {/* CTA Section - Moved background circle effect inside the content */}
+      <section className="py-20 px-6 md:px-12 relative">
         <div className="max-w-7xl mx-auto relative z-10">
           <FadeIn>
-            <div className="text-center">
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Benötigen Sie IT-Hilfe?</h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto mb-8">
+            <div className="text-center relative">
+              {/* Background blur effect positioned inside the content div */}
+              <div className="absolute w-96 h-96 bg-blue-500/10 rounded-full blur-3xl top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 -z-10"></div>
+              
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 relative z-10">Benötigen Sie IT-Hilfe?</h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto mb-8 relative z-10">
                 Lassen Sie unser Team von erfahrenen IT-Fachleuten Ihre Technologieprobleme schnell und effizient lösen. Kontaktieren Sie uns noch heute.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center relative z-10">
                 <Link to="/booking" className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 flex items-center justify-center btn-glow">
                   Jetzt kontaktieren
                   <MoveRight className="ml-2 h-5 w-5" />
