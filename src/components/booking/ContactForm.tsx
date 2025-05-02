@@ -3,7 +3,7 @@ import React from 'react';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
-import { MessageSquare } from 'lucide-react';
+import { MessageSquare, Loader2 } from 'lucide-react';
 
 interface ContactFormProps {
   formData: {
@@ -16,13 +16,15 @@ interface ContactFormProps {
   handleInputChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
   handleSubmit: (e: React.FormEvent) => void;
   serviceType?: string;
+  loading?: boolean;
 }
 
 const ContactForm: React.FC<ContactFormProps> = ({ 
   formData, 
   handleInputChange, 
   handleSubmit,
-  serviceType 
+  serviceType,
+  loading = false
 }) => {
   return (
     <div className="glassmorphism p-6 animate-fade-in animation-delay-100">
@@ -99,8 +101,16 @@ const ContactForm: React.FC<ContactFormProps> = ({
         <Button 
           type="submit" 
           className="w-full bg-blue-600 hover:bg-blue-700 transition-colors"
+          disabled={loading}
         >
-          Termin anfragen
+          {loading ? (
+            <>
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              Wird gesendet...
+            </>
+          ) : (
+            'Termin anfragen'
+          )}
         </Button>
       </form>
     </div>

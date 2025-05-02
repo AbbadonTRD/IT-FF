@@ -88,10 +88,10 @@ export const getAllBlogPosts = async (): Promise<BlogPost[]> => {
 // Get blog post by slug
 export const getBlogPostBySlug = async (slug: string): Promise<BlogPost | null> => {
   try {
-    // Fix the query parameter format - use 'fields.slug' instead of ''fields.slug''
+    // Fix the query parameter format
     const response = await contentfulClient.getEntries<BlogPostSkeleton>({
       content_type: 'blogPost',
-      'fields.slug': slug, // Corrected format for the query parameter
+      'fields.slug': slug, // Corrected format without quotes in the key name
       limit: 1,
     });
     

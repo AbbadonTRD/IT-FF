@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Calendar } from '@/components/ui/calendar';
 import { 
   Select,
@@ -8,7 +8,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { CalendarClock } from 'lucide-react';
+import { CalendarClock, Info } from 'lucide-react';
+import { de } from 'date-fns/locale';
+import { getAvailableSlots, AvailableSlot, getAvailabilityColor } from '@/services/bookingService';
+import { format, isEqual } from 'date-fns';
 
 interface CalendarSectionProps {
   date: Date | undefined;
@@ -19,10 +22,9 @@ interface CalendarSectionProps {
   setProblemType: (problemType: string) => void;
 }
 
+// Limited time slots as requested (only 18:00 and 19:00)
 const availableTimeSlots = [
-  '9:00 Uhr', '10:00 Uhr', '11:00 Uhr', '12:00 Uhr',
-  '13:00 Uhr', '14:00 Uhr', '15:00 Uhr', '16:00 Uhr',
-  '17:00 Uhr', '18:00 Uhr', '19:00 Uhr'
+  '18:00 Uhr', '19:00 Uhr'
 ];
 
 const problemTypes = [
@@ -39,6 +41,66 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({
   problemType,
   setProblemType
 }) => {
+  const [availabilityData, setAvailabilityData] = useState<AvailableSlot[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    const fetchAvailabilityData = async () => {
+      setLoading(true);
+      try {
+        const data = await getAvailableSlots();
+        setAvailabilityData(data);
+      } catch (error) {
+        console.error("Error fetching availability data:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchAvailabilityData();
+  }, []);
+
+  // Function to check if a date is a Sunday
+  const isSunday = (date: Date): boolean => {
+    return date.getDay() === 0; // 0 is Sunday in JavaScript
+  };
+
+  // Function to check if a day is fully booked
+  const isFullyBooked = (date: Date): boolean => {
+    const dateString = format(date, 'yyyy-MM-dd');
+    const slotData = availabilityData.find(slot => slot.day === dateString);
+    
+    if (!slotData) return false;
+    
+    return slotData.slots_18_00 <= 0 && slotData.slots_19_00 <= 0;
+  };
+
+  // Get availability color for a date based on available slots
+  const getDateAvailabilityColor = (date: Date): string => {
+    const dateString = format(date, 'yyyy-MM-dd');
+    const slotData = availabilityData.find(slot => slot.day === dateString);
+    
+    if (!slotData) return '';
+    
+    return getAvailabilityColor(slotData.slots_18_00, slotData.slots_19_00);
+  };
+
+  // Custom day renderer for the calendar
+  const renderDay = (day: Date, selectedDate: Date | undefined): JSX.Element => {
+    const dateString = format(day, 'd');
+    const isSelected = selectedDate && isEqual(day, selectedDate);
+    
+    // Add availability color classes
+    const availabilityColor = getDateAvailabilityColor(day);
+    
+    return (
+      <div className={`h-full w-full flex items-center justify-center rounded-full
+        ${isSelected ? 'bg-primary text-primary-foreground' : availabilityColor}`}>
+        {dateString}
+      </div>
+    );
+  };
+
   return (
     <div className="glassmorphism p-6 animate-fade-in">
       <div className="flex items-center space-x-2 mb-4">
@@ -52,9 +114,24 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({
           selected={date}
           onSelect={setDate}
           locale={de}
-          disabled={(date) => date < new Date() || date > new Date(new Date().setMonth(new Date().getMonth() + 6))}
+          disabled={(date) => {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const sixMonthsLater = new Date();
+            sixMonthsLater.setMonth(sixMonthsLater.getMonth() + 6);
+            
+            return date < today || date > sixMonthsLater || isSunday(date) || isFullyBooked(date);
+          }}
           className="rounded-md border border-blue-500/50 bg-background"
+          components={{
+            Day: ({ date: dayDate, selected }) => renderDay(dayDate, selected ? new Date(selected) : undefined)
+          }}
         />
+
+        <div className="mt-2 flex items-center text-sm text-muted-foreground">
+          <Info className="h-4 w-4 mr-1" />
+          <span>Hinweis: Gelb = begrenzte Verfügbarkeit, Rot = ausgebucht, Sonntags geschlossen</span>
+        </div>
       </div>
       
       <div className="mt-6">
@@ -64,9 +141,32 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({
             <SelectValue placeholder="Wählen Sie eine Uhrzeit" />
           </SelectTrigger>
           <SelectContent className="bg-popover border-blue-500/50">
-            {availableTimeSlots.map(time => (
-              <SelectItem key={time} value={time}>{time}</SelectItem>
-            ))}
+            {availableTimeSlots.map(time => {
+              // Check if the selected date has slots available for this time
+              let disabled = false;
+              if (date) {
+                const dateString = format(date, 'yyyy-MM-dd');
+                const slotData = availabilityData.find(slot => slot.day === dateString);
+                
+                if (slotData) {
+                  if (time === '18:00 Uhr' && slotData.slots_18_00 <= 0) {
+                    disabled = true;
+                  } else if (time === '19:00 Uhr' && slotData.slots_19_00 <= 0) {
+                    disabled = true;
+                  }
+                }
+              }
+              
+              return (
+                <SelectItem 
+                  key={time} 
+                  value={time}
+                  disabled={disabled}
+                >
+                  {time} {disabled ? '(Ausgebucht)' : ''}
+                </SelectItem>
+              );
+            })}
           </SelectContent>
         </Select>
       </div>
@@ -87,8 +187,5 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({
     </div>
   );
 };
-
-// Add the import for date-fns locale
-import { de } from 'date-fns/locale';
 
 export default CalendarSection;
