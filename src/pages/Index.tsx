@@ -5,6 +5,7 @@ import ServiceCard from "@/components/ServiceCard";
 import { Link } from "react-router-dom";
 import { Monitor, Shield, Cpu, Laptop, MoveRight, CalendarDays } from "lucide-react";
 import { FadeIn, ScaleIn } from "@/components/ui/animated-element";
+import SectionDivider from "@/components/SectionDivider";
 
 const Index = () => {
   // Scroll to top on page load
@@ -39,6 +40,9 @@ const Index = () => {
   return (
     <div>
       <HeroSection />
+      
+      {/* Section Divider */}
+      <SectionDivider position="top" fillColor="#f8fafc" className="text-background" />
       
       {/* Services Section */}
       <section className="py-20 px-6 md:px-12">
@@ -75,6 +79,9 @@ const Index = () => {
           </div>
         </div>
       </section>
+      
+      {/* Section Divider - Top of Service Types */}
+      <SectionDivider position="top" fillColor="#f1f5f9" className="text-secondary/50" />
       
       {/* Service Types Section */}
       <section className="py-20 px-6 md:px-12 bg-secondary/50">
@@ -122,6 +129,9 @@ const Index = () => {
           </FadeIn>
         </div>
       </section>
+      
+      {/* Section Divider - Bottom of Service Types */}
+      <SectionDivider position="bottom" fillColor="#f1f5f9" className="text-secondary/50" />
       
       {/* CTA Section */}
       <section className="py-20 px-6 md:px-12 relative overflow-hidden">
