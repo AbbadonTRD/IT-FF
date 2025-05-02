@@ -1,0 +1,47 @@
+
+import React from "react";
+import BlogPost from "@/components/BlogPost";
+
+interface BlogPost {
+  id: string;
+  title: string;
+  excerpt: string;
+  date: string;
+  readTime: string;
+  author: string;
+  category: string;
+  imageSrc: string;
+  featured?: boolean;
+}
+
+interface BlogPostsListProps {
+  posts: BlogPost[];
+}
+
+const BlogPostsList = ({ posts }: BlogPostsListProps) => {
+  return (
+    <section className="py-16 px-6 md:px-12">
+      <div className="max-w-7xl mx-auto">
+        {posts.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {posts.map((post, index) => (
+              <BlogPost
+                key={post.id}
+                {...post}
+                className={`animate-fade-in ${post.featured ? "md:col-span-2" : ""}`}
+                style={{ animationDelay: `${index * 100}ms` }}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-16">
+            <h3 className="text-xl text-foreground mb-2">Keine Beiträge gefunden</h3>
+            <p className="text-muted-foreground">Versuchen Sie, Ihre Such- oder Kategoriefilter anzupassen</p>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+};
+
+export default BlogPostsList;
