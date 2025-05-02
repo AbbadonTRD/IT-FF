@@ -1,19 +1,65 @@
-
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { Star, Award, Building, Users, CheckCircle, MoveRight, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import SectionDivider from "@/components/SectionDivider";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useToast } from "@/hooks/use-toast";
+import { getAllTestimonials, getAllCaseStudies } from "@/services/referencesService";
+import { Testimonial, CaseStudy } from "@/types/contentful";
+import { useQuery } from "@tanstack/react-query";
 
 const References = () => {
+  const { toast } = useToast();
+  
   // Scroll to top on page load
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const testimonials = [
+  // Fetch testimonials data
+  const { 
+    data: testimonials = [], 
+    isLoading: isLoadingTestimonials,
+    error: testimonialsError
+  } = useQuery({
+    queryKey: ['testimonials'],
+    queryFn: getAllTestimonials,
+  });
+
+  // Fetch case studies data
+  const { 
+    data: caseStudies = [], 
+    isLoading: isLoadingCaseStudies,
+    error: caseStudiesError
+  } = useQuery({
+    queryKey: ['caseStudies'],
+    queryFn: getAllCaseStudies,
+  });
+
+  useEffect(() => {
+    if (testimonialsError) {
+      toast({
+        title: "Fehler beim Laden der Testimonials",
+        description: "Bitte versuchen Sie es später erneut.",
+        variant: "destructive",
+      });
+    }
+    
+    if (caseStudiesError) {
+      toast({
+        title: "Fehler beim Laden der Fallstudien",
+        description: "Bitte versuchen Sie es später erneut.",
+        variant: "destructive",
+      });
+    }
+  }, [testimonialsError, caseStudiesError, toast]);
+
+  // Fallback testimonials data if loading fails
+  const fallbackTestimonials = [
     {
+      id: "fallback1",
       name: "Sarah Müller",
       position: "IT-Managerin",
       company: "Müller GmbH",
@@ -22,6 +68,7 @@ const References = () => {
       imageSrc: "https://randomuser.me/api/portraits/women/32.jpg"
     },
     {
+      id: "fallback2",
       name: "Markus Weber",
       position: "Geschäftsführer",
       company: "Weber & Partner",
@@ -62,6 +109,38 @@ const References = () => {
       imageSrc: "https://randomuser.me/api/portraits/men/72.jpg"
     }
   ];
+  
+  // Fallback case studies if loading fails
+  const fallbackCaseStudies = [
+    {
+      id: "cs1",
+      title: "Netzwerkmodernisierung für mittelständisches Unternehmen",
+      description: "Komplette Überarbeitung der Netzwerkinfrastruktur mit sicherer VPN-Lösung und optimiertem WLAN für 50+ Mitarbeiter.",
+      imageSrc: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80",
+      tags: ["Netzwerk", "Sicherheit", "WLAN"],
+      readMoreLink: "#"
+    },
+    {
+      id: "cs2",
+      title: "Cloud-Migration für Steuerkanzlei",
+      description: "Sichere Migration aller Daten und Anwendungen in die Cloud mit besonderem Fokus auf Datenschutz und Verfügbarkeit.",
+      imageSrc: "https://images.unsplash.com/photo-1544890225-2f3faec4cd60?auto=format&fit=crop&q=80",
+      tags: ["Cloud", "Datenschutz", "Migration"],
+      readMoreLink: "#"
+    },
+    {
+      id: "cs3",
+      title: "IT-Support für Einzelhandelsgruppe",
+      description: "Fortlaufende IT-Betreuung von 12 Filialen mit zentraler Verwaltung, Kassensystemen und Warenwirtschaft.",
+      imageSrc: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&q=80",
+      tags: ["Support", "Handel", "Kassensysteme"],
+      readMoreLink: "#"
+    }
+  ];
+  
+  // Use fallback data if needed
+  const displayTestimonials = testimonials.length > 0 ? testimonials : fallbackTestimonials;
+  const displayCaseStudies = caseStudies.length > 0 ? caseStudies : fallbackCaseStudies;
   
   const clientLogos = [
     {
@@ -110,30 +189,6 @@ const References = () => {
       icon: <Award size={32} />,
       value: "12",
       label: "Jahre Erfahrung"
-    }
-  ];
-
-  const caseStudies = [
-    {
-      title: "Netzwerkmodernisierung für mittelständisches Unternehmen",
-      description: "Komplette Überarbeitung der Netzwerkinfrastruktur mit sicherer VPN-Lösung und optimiertem WLAN für 50+ Mitarbeiter.",
-      image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80",
-      tags: ["Netzwerk", "Sicherheit", "WLAN"],
-      readMoreLink: "#"
-    },
-    {
-      title: "Cloud-Migration für Steuerkanzlei",
-      description: "Sichere Migration aller Daten und Anwendungen in die Cloud mit besonderem Fokus auf Datenschutz und Verfügbarkeit.",
-      image: "https://images.unsplash.com/photo-1544890225-2f3faec4cd60?auto=format&fit=crop&q=80",
-      tags: ["Cloud", "Datenschutz", "Migration"],
-      readMoreLink: "#"
-    },
-    {
-      title: "IT-Support für Einzelhandelsgruppe",
-      description: "Fortlaufende IT-Betreuung von 12 Filialen mit zentraler Verwaltung, Kassensystemen und Warenwirtschaft.",
-      image: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&q=80",
-      tags: ["Support", "Handel", "Kassensysteme"],
-      readMoreLink: "#"
     }
   ];
 
@@ -190,42 +245,58 @@ const References = () => {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {caseStudies.map((caseStudy, index) => (
-              <div 
-                key={index} 
-                className="glassmorphism overflow-hidden rounded-xl border border-blue-300/50 dark:border-blue-500/10 h-full flex flex-col animate-fade-in"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <div className="h-48 md:h-56 overflow-hidden relative">
-                  <img 
-                    src={caseStudy.image} 
-                    alt={caseStudy.title} 
-                    className="object-cover h-full w-full transition-transform duration-500 hover:scale-110"
-                  />
-                  <div className="absolute top-4 left-4 flex gap-2 flex-wrap">
-                    {caseStudy.tags.map((tag, tagIndex) => (
-                      <span 
-                        key={tagIndex} 
-                        className="bg-blue-600 dark:bg-blue-500 px-3 py-1 text-xs font-medium text-white rounded-full"
-                      >
-                        {tag}
-                      </span>
-                    ))}
+            {isLoadingCaseStudies ? (
+              // Show skeletons while loading
+              Array(3).fill(0).map((_, index) => (
+                <div key={`skeleton-${index}`} className="glassmorphism overflow-hidden rounded-xl border border-blue-300/50 dark:border-blue-500/10 h-full flex flex-col">
+                  <div className="h-48 md:h-56">
+                    <Skeleton className="h-full w-full" />
+                  </div>
+                  <div className="p-6 flex flex-col flex-grow">
+                    <Skeleton className="h-7 w-3/4 mb-2" />
+                    <Skeleton className="h-20 mb-4" />
+                    <Skeleton className="h-5 w-32 mt-auto" />
                   </div>
                 </div>
-                <div className="p-6 flex flex-col flex-grow">
-                  <h3 className="text-xl font-bold text-foreground mb-2">{caseStudy.title}</h3>
-                  <p className="text-muted-foreground mb-4 flex-grow">{caseStudy.description}</p>
-                  <a 
-                    href={caseStudy.readMoreLink} 
-                    className="inline-flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-500 transition-colors mt-auto"
-                  >
-                    Mehr erfahren
-                    <ExternalLink className="ml-1 h-4 w-4" />
-                  </a>
+              ))
+            ) : (
+              displayCaseStudies.map((caseStudy, index) => (
+                <div 
+                  key={caseStudy.id} 
+                  className="glassmorphism overflow-hidden rounded-xl border border-blue-300/50 dark:border-blue-500/10 h-full flex flex-col animate-fade-in"
+                  style={{ animationDelay: `${index * 100}ms` }}
+                >
+                  <div className="h-48 md:h-56 overflow-hidden relative">
+                    <img 
+                      src={caseStudy.imageSrc} 
+                      alt={caseStudy.title} 
+                      className="object-cover h-full w-full transition-transform duration-500 hover:scale-110"
+                    />
+                    <div className="absolute top-4 left-4 flex gap-2 flex-wrap">
+                      {caseStudy.tags.map((tag, tagIndex) => (
+                        <span 
+                          key={tagIndex} 
+                          className="bg-blue-600 dark:bg-blue-500 px-3 py-1 text-xs font-medium text-white rounded-full"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="p-6 flex flex-col flex-grow">
+                    <h3 className="text-xl font-bold text-foreground mb-2">{caseStudy.title}</h3>
+                    <p className="text-muted-foreground mb-4 flex-grow">{caseStudy.description}</p>
+                    <a 
+                      href={caseStudy.readMoreLink} 
+                      className="inline-flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-500 transition-colors mt-auto"
+                    >
+                      Mehr erfahren
+                      <ExternalLink className="ml-1 h-4 w-4" />
+                    </a>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </div>
       </section>
@@ -244,14 +315,31 @@ const References = () => {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
-              <TestimonialCard
-                key={index}
-                {...testimonial}
-                className="animate-fade-in"
-                style={{ animationDelay: `${index * 100}ms` }}
-              />
-            ))}
+            {isLoadingTestimonials ? (
+              // Show skeletons while loading
+              Array(6).fill(0).map((_, index) => (
+                <div key={`skeleton-${index}`} className="glassmorphism p-6 relative">
+                  <div className="flex flex-col sm:flex-row gap-4 mb-4 items-start sm:items-center">
+                    <Skeleton className="h-16 w-16 rounded-full" />
+                    <div>
+                      <Skeleton className="h-5 w-32 mb-1" />
+                      <Skeleton className="h-4 w-48 mb-1" />
+                      <Skeleton className="h-3 w-24" />
+                    </div>
+                  </div>
+                  <Skeleton className="h-24 w-full" />
+                </div>
+              ))
+            ) : (
+              displayTestimonials.map((testimonial, index) => (
+                <TestimonialCard
+                  key={testimonial.id}
+                  {...testimonial}
+                  className="animate-fade-in"
+                  style={{ animationDelay: `${index * 100}ms` }}
+                />
+              ))
+            )}
           </div>
         </div>
       </section>

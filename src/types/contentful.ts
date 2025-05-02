@@ -35,6 +35,26 @@ export interface ContentSection {
   };
 }
 
+// Define proper Asset types for Contentful
+export interface ContentfulAsset {
+  fields: {
+    file: {
+      url: string;
+      details?: {
+        size: number;
+        image?: {
+          width: number;
+          height: number;
+        }
+      };
+      fileName?: string;
+      contentType?: string;
+    };
+    title?: string;
+    description?: string;
+  };
+}
+
 export type BlogPostEntry = Entry<BlogPostSkeleton>;
 
 export interface BlogPost {
@@ -55,4 +75,56 @@ export interface BlogPost {
     items?: string[];
     author?: string;
   }[];
+}
+
+// Testimonial interfaces for References page
+export interface TestimonialFields {
+  name: string;
+  position: string;
+  company: string;
+  testimonial: string;
+  rating: number;
+  image: Asset;
+}
+
+export interface TestimonialSkeleton {
+  contentTypeId: "testimonial";
+  fields: TestimonialFields;
+}
+
+export type TestimonialEntry = Entry<TestimonialSkeleton>;
+
+export interface Testimonial {
+  id: string;
+  name: string;
+  position: string;
+  company: string;
+  testimonial: string;
+  rating: number;
+  imageSrc: string;
+}
+
+// Case Study interfaces for References page
+export interface CaseStudyFields {
+  title: string;
+  description: string;
+  image: Asset;
+  tags: string[];
+  readMoreUrl: string;
+}
+
+export interface CaseStudySkeleton {
+  contentTypeId: "caseStudy";
+  fields: CaseStudyFields;
+}
+
+export type CaseStudyEntry = Entry<CaseStudySkeleton>;
+
+export interface CaseStudy {
+  id: string;
+  title: string;
+  description: string;
+  imageSrc: string;
+  tags: string[];
+  readMoreLink: string;
 }

@@ -1,13 +1,12 @@
 
-import { createClient } from 'contentful';
-import { BlogPostEntry, BlogPost, BlogPostSkeleton, ContentSection } from '@/types/contentful';
-
-// Initialize Contentful client
-const client = createClient({
-  space: import.meta.env.VITE_CONTENTFUL_SPACE_ID || 'your-space-id',
-  accessToken: import.meta.env.VITE_CONTENTFUL_ACCESS_TOKEN || 'your-access-token',
-  environment: import.meta.env.VITE_CONTENTFUL_ENVIRONMENT || 'master',
-});
+import { contentfulClient } from '@/lib/contentful';
+import { 
+  BlogPostEntry, 
+  BlogPost, 
+  BlogPostSkeleton, 
+  ContentSection,
+  ContentfulAsset
+} from '@/types/contentful';
 
 // Transform Contentful content sections to our expected format
 const transformContentSections = (contentSections: ContentSection[] = []): any[] => {
@@ -45,26 +44,12 @@ const transformBlogPostEntry = (entry: BlogPostEntry): BlogPost => {
   // Handle image URL safely with proper type checking
   let imageSrc = 'https://via.placeholder.com/800x400';
   
-  // Safely access the featuredImage nested properties with proper type assertions
-  if (fields.featuredImage && 
-      typeof fields.featuredImage === 'object' &&
-      'fields' in fields.featuredImage) {
+  // Use the proper ContentfulAsset type for safe property access
+  if (fields.featuredImage) {
+    const asset = fields.featuredImage as unknown as ContentfulAsset;
     
-    const imageFields = fields.featuredImage.fields;
-    
-    if (imageFields && 
-        typeof imageFields === 'object' &&
-        'file' in imageFields) {
-      
-      // Type assertion to access file properties safely
-      const fileObject = imageFields.file;
-      
-      if (fileObject && 
-          typeof fileObject === 'object' && 
-          'url' in fileObject && 
-          typeof fileObject.url === 'string') {
-        imageSrc = `https:${fileObject.url}`;
-      }
+    if (asset.fields && asset.fields.file && asset.fields.file.url) {
+      imageSrc = `https:${asset.fields.file.url}`;
     }
   }
   
@@ -87,7 +72,7 @@ const transformBlogPostEntry = (entry: BlogPostEntry): BlogPost => {
 // Get all blog posts
 export const getAllBlogPosts = async (): Promise<BlogPost[]> => {
   try {
-    const response = await client.getEntries<BlogPostSkeleton>({
+    const response = await contentfulClient.getEntries<BlogPostSkeleton>({
       content_type: 'blogPost',
       order: ['-sys.createdAt'], // Fixed ordering to use valid field
     });
@@ -102,7 +87,7 @@ export const getAllBlogPosts = async (): Promise<BlogPost[]> => {
 // Get blog post by slug
 export const getBlogPostBySlug = async (slug: string): Promise<BlogPost | null> => {
   try {
-    const response = await client.getEntries<BlogPostSkeleton>({
+    const response = await contentfulClient.getEntries<BlogPostSkeleton>({
       content_type: 'blogPost',
       'fields.slug': slug, // Correct format for the query parameter
       limit: 1,
@@ -115,6 +100,17 @@ export const getBlogPostBySlug = async (slug: string): Promise<BlogPost | null> 
     return transformBlogPostEntry(response.items[0]);
   } catch (error) {
     console.error(`Error fetching blog post with slug "${slug}":`, error);
+    return null;
+  }
+};
+
+// Get blog post by ID
+export const getBlogPostById = async (id: string): Promise<BlogPost | null> => {
+  try {
+    const entry = await contentfulClient.getEntry<BlogPostSkeleton>(id);
+    return transformBlogPostEntry(entry as BlogPostEntry);
+  } catch (error) {
+    console.error(`Error fetching blog post with ID "${id}":`, error);
     return null;
   }
 };
