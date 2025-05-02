@@ -1,4 +1,3 @@
-
 import React, { useEffect } from "react";
 import HeroSection from "@/components/HeroSection";
 import ServiceCard from "@/components/ServiceCard";
@@ -68,7 +67,7 @@ const Index = () => {
       <SectionDivider position="top" />
       
       {/* Service Types Section - With fixed background color */}
-      <section className="py-20 px-6 md:px-12 bg-slate-100 dark:bg-slate-800/30">
+      <section className="py-20 px-6 md:px-12 bg-slate-100 dark:bg-[#232c3d]">
         <div className="max-w-7xl mx-auto">
           <FadeIn>
             <div className="text-center mb-12">
