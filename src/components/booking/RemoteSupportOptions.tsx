@@ -15,12 +15,8 @@ const RemoteSupportOptions = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="bg-white/80 dark:bg-[#1c2139] p-6 rounded-xl flex flex-col items-center text-center border border-blue-300/50 dark:border-blue-500/10 shadow-md">
-          <div className="w-16 h-16 mb-6">
-            <img 
-              src="/lovable-uploads/ae059213-5c08-424a-b626-91dce3ad3b79.png" 
-              alt="TeamViewer Logo"
-              className="h-12 w-12 object-contain mx-auto" 
-            />
+          <div className="w-16 h-16 mb-6 flex items-center justify-center">
+            {/* Image removed */}
           </div>
           <h3 className="text-xl font-semibold mb-4 text-gray-800 dark:text-white">TeamViewer</h3>
           <p className="mb-6 text-gray-600 dark:text-gray-300">
@@ -37,12 +33,8 @@ const RemoteSupportOptions = () => {
         </div>
         
         <div className="bg-white/80 dark:bg-[#1c2139] p-6 rounded-xl flex flex-col items-center text-center border border-blue-300/50 dark:border-blue-500/10 shadow-md">
-          <div className="w-16 h-16 mb-6">
-            <img 
-              src="/lovable-uploads/ae059213-5c08-424a-b626-91dce3ad3b79.png" 
-              alt="Splashtop Logo"
-              className="h-12 w-12 object-contain mx-auto" 
-            />
+          <div className="w-16 h-16 mb-6 flex items-center justify-center">
+            {/* Image removed */}
           </div>
           <h3 className="text-xl font-semibold mb-4 text-gray-800 dark:text-white">Splashtop SOS</h3>
           <p className="mb-6 text-gray-600 dark:text-gray-300">
