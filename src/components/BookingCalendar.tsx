@@ -11,9 +11,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { CalendarClock, MessageSquare } from 'lucide-react';
+import { CalendarClock, MessageSquare, Phone } from 'lucide-react';
 import { format } from 'date-fns';
-import { de } from 'date-fns'; // Updated import path for date-fns v4
+import { de } from 'date-fns/locale'; // Import from locale
 import { toast } from '@/hooks/use-toast';
 
 const availableTimeSlots = [
@@ -22,7 +22,7 @@ const availableTimeSlots = [
   '17:00 Uhr', '18:00 Uhr', '19:00 Uhr'
 ];
 
-const eventTypes = [
+const problemTypes = [
   'PC Problem', 'Netzwerkstörung', 'Software Installation', 'Hardware Reparatur',
   'Virenentfernung', 'Datenrettung', 'Smart Home Setup', 'Allgemeine Beratung',
   'Andere'
@@ -31,7 +31,7 @@ const eventTypes = [
 const BookingCalendar = () => {
   const [date, setDate] = useState<Date | undefined>(undefined);
   const [timeSlot, setTimeSlot] = useState<string>('');
-  const [eventType, setEventType] = useState<string>('');
+  const [problemType, setProblemType] = useState<string>('');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -48,10 +48,10 @@ const BookingCalendar = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!date || !timeSlot || !eventType) {
+    if (!date || !timeSlot || !problemType) {
       toast({
         title: "Fehlende Informationen",
-        description: "Bitte wählen Sie ein Datum, eine Uhrzeit und einen Support-Typ",
+        description: "Bitte wählen Sie ein Datum, eine Uhrzeit und einen Problem-Typ",
         variant: "destructive"
       });
       return;
@@ -61,19 +61,19 @@ const BookingCalendar = () => {
     console.log({
       date: date ? format(date, 'yyyy-MM-dd') : '',
       timeSlot,
-      eventType,
+      problemType,
       ...formData
     });
 
     toast({
       title: "Termin-Anfrage gesendet!",
-      description: `Wir werden Sie bald kontaktieren, um Ihren ${eventType}-Termin am ${format(date, 'dd. MMMM yyyy', { locale: de })} um ${timeSlot} zu bestätigen.`,
+      description: `Wir werden Sie bald kontaktieren, um Ihren ${problemType}-Termin am ${format(date, 'dd. MMMM yyyy', { locale: de })} um ${timeSlot} zu bestätigen.`,
     });
 
     // Reset form
     setDate(undefined);
     setTimeSlot('');
-    setEventType('');
+    setProblemType('');
     setFormData({
       name: '',
       email: '',
@@ -117,13 +117,13 @@ const BookingCalendar = () => {
         </div>
         
         <div className="mt-4">
-          <label className="block text-foreground mb-2">Support-Typ</label>
-          <Select value={eventType} onValueChange={setEventType}>
+          <label className="block text-foreground mb-2">Problem-Typ</label>
+          <Select value={problemType} onValueChange={setProblemType}>
             <SelectTrigger className="bg-background border-blue-500/50">
-              <SelectValue placeholder="Wählen Sie einen Support-Typ" />
+              <SelectValue placeholder="Wählen Sie einen Problem-Typ" />
             </SelectTrigger>
             <SelectContent className="bg-popover border-blue-500/50">
-              {eventTypes.map(type => (
+              {problemTypes.map(type => (
                 <SelectItem key={type} value={type}>{type}</SelectItem>
               ))}
             </SelectContent>
