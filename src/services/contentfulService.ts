@@ -17,11 +17,14 @@ const transformContentSections = (contentSections: ContentSection[] = []): any[]
     }
     
     const contentType = section.sys.contentType.sys.id;
+    
+    // Ensure fields exists and has appropriate properties with proper types
+    const fields = section.fields || {};
     return {
       type: contentType,
-      text: section.fields?.text || '',
-      items: section.fields?.items || [],
-      author: section.fields?.author || ''
+      text: typeof fields.text === 'string' ? fields.text : '',
+      items: Array.isArray(fields.items) ? fields.items : [],
+      author: typeof fields.author === 'string' ? fields.author : ''
     };
   });
 };
@@ -30,18 +33,31 @@ const transformContentSections = (contentSections: ContentSection[] = []): any[]
 const transformBlogPostEntry = (entry: BlogPostEntry): BlogPost => {
   const fields = entry.fields;
   
+  // Default empty string or appropriate fallback for each field
+  const title = typeof fields.title === 'string' ? fields.title : '';
+  const slug = typeof fields.slug === 'string' ? fields.slug : '';
+  const excerpt = typeof fields.excerpt === 'string' ? fields.excerpt : '';
+  const date = typeof fields.date === 'string' ? fields.date : '';
+  const readTime = typeof fields.readTime === 'string' ? fields.readTime : '';
+  const author = typeof fields.author === 'string' ? fields.author : '';
+  const category = typeof fields.category === 'string' ? fields.category : '';
+  
+  // Handle image URL safely
+  let imageSrc = 'https://via.placeholder.com/800x400';
+  if (fields.featuredImage?.fields?.file?.url) {
+    imageSrc = `https:${fields.featuredImage.fields.file.url}`;
+  }
+  
   return {
     id: entry.sys.id,
-    title: fields.title || '',
-    slug: fields.slug || '',
-    excerpt: fields.excerpt || '',
-    date: fields.date || '',
-    readTime: fields.readTime || '',
-    author: fields.author || '',
-    category: fields.category || '',
-    imageSrc: fields.featuredImage?.fields?.file?.url 
-      ? `https:${fields.featuredImage.fields.file.url}` 
-      : 'https://via.placeholder.com/800x400',
+    title,
+    slug,
+    excerpt,
+    date,
+    readTime,
+    author,
+    category,
+    imageSrc,
     featured: Boolean(fields.featured),
     relatedPosts: Array.isArray(fields.relatedPosts) ? fields.relatedPosts : [],
     content: Array.isArray(fields.content) ? transformContentSections(fields.content) : [],
@@ -53,7 +69,7 @@ export const getAllBlogPosts = async (): Promise<BlogPost[]> => {
   try {
     const response = await client.getEntries<BlogPostSkeleton>({
       content_type: 'blogPost',
-      order: ['-fields.date'],
+      order: ['-sys.createdAt'], // Fixed ordering to use valid field
     });
     
     return response.items.map(transformBlogPostEntry);
@@ -68,7 +84,7 @@ export const getBlogPostBySlug = async (slug: string): Promise<BlogPost | null> 
   try {
     const response = await client.getEntries<BlogPostSkeleton>({
       content_type: 'blogPost',
-      'fields.slug': slug,
+      'fields.slug': slug, // This is handled correctly by the contentful client
       limit: 1,
     });
     
