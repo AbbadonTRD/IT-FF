@@ -45,12 +45,20 @@ const transformBlogPostEntry = (entry: BlogPostEntry): BlogPost => {
   // Handle image URL safely
   let imageSrc = 'https://via.placeholder.com/800x400';
   
-  // Check if fields.featuredImage exists and has fields property
-  if (fields.featuredImage && fields.featuredImage.fields) {
-    // Handle the file property correctly with type assertions where needed
-    const imageFile = fields.featuredImage.fields.file;
-    if (imageFile && typeof imageFile === 'object' && 'url' in imageFile && typeof imageFile.url === 'string') {
-      imageSrc = `https:${imageFile.url}`;
+  // Safely access featuredImage properties
+  if (fields.featuredImage && 
+      typeof fields.featuredImage === 'object' && 
+      'fields' in fields.featuredImage &&
+      fields.featuredImage.fields &&
+      typeof fields.featuredImage.fields === 'object' &&
+      'file' in fields.featuredImage.fields &&
+      fields.featuredImage.fields.file &&
+      typeof fields.featuredImage.fields.file === 'object' &&
+      'url' in fields.featuredImage.fields.file) {
+    
+    const fileUrl = fields.featuredImage.fields.file.url;
+    if (typeof fileUrl === 'string') {
+      imageSrc = `https:${fileUrl}`;
     }
   }
   
@@ -88,10 +96,10 @@ export const getAllBlogPosts = async (): Promise<BlogPost[]> => {
 // Get blog post by slug
 export const getBlogPostBySlug = async (slug: string): Promise<BlogPost | null> => {
   try {
-    // Use the correct contentful query format
+    // Use the correct field filtering format
     const response = await client.getEntries<BlogPostSkeleton>({
       content_type: 'blogPost',
-      'fields.slug[in]': slug, // Use bracket notation for field filtering
+      'fields.slug': slug,
       limit: 1,
     });
     
