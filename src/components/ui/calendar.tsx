@@ -1,7 +1,7 @@
 
 import * as React from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { DayPicker, DayPickerRootProps } from "react-day-picker";
+import { DayPicker, DayPickerProps } from "react-day-picker";
 import { de } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
@@ -14,7 +14,7 @@ function Calendar({
   showOutsideDays = true,
   locale = de,
   ...props
-}: CalendarProps & { locale?: Locale }) {
+}: CalendarProps & { locale?: any }) {
   return (
     <DayPicker
       showOutsideDays={showOutsideDays}
