@@ -45,7 +45,11 @@ const Navbar = () => {
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <NavLink to="/" className="flex items-center">
-          <span className="text-2xl font-bold text-blue-600 dark:text-blue-400">Tech<span className="text-black dark:text-white">SOS</span></span>
+          <img 
+            src="/lovable-uploads/ce3a33b8-6b9a-4c36-a553-a7c8fb37a53c.png" 
+            alt="TechSOS Logo" 
+            className="h-14 w-auto object-contain"
+          />
         </NavLink>
 
         {/* Desktop Navigation */}

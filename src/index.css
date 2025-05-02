@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -66,11 +67,11 @@
   }
 
   * {
-    @apply border-border transition-colors duration-300;
+    @apply border-border transition-colors duration-500;
   }
 
   body {
-    @apply bg-background text-foreground antialiased font-inter transition-colors duration-300;
+    @apply bg-background text-foreground antialiased font-inter transition-colors duration-500;
     font-feature-settings: "ss01", "ss02", "cv01", "cv02", "cv03";
   }
 
@@ -84,7 +85,7 @@
 @layer components {
   .glassmorphism {
     @apply dark:backdrop-blur-lg dark:bg-black/40 dark:border-blue-500/10 
-           bg-white/80 backdrop-blur-md border border-blue-500/10 rounded-xl shadow-lg transition-colors duration-300;
+           bg-white/90 backdrop-blur-md border border-blue-400/20 rounded-xl shadow-lg transition-colors duration-500;
   }
   
   .card-hover {
@@ -160,7 +161,24 @@
 
   /* Light mode specific styles - keeping blue accents */
   :root:not(.dark) .glassmorphism {
-    @apply bg-white/90 border-blue-300/20 text-gray-800;
+    @apply bg-white/90 border-blue-300/30 text-gray-800;
+  }
+
+  /* Make sure blue elements remain blue in light mode */
+  :root:not(.dark) .text-blue-400,
+  :root:not(.dark) .text-blue-500,
+  :root:not(.dark) .text-blue-600 {
+    @apply text-blue-600;
+  }
+
+  :root:not(.dark) .bg-blue-500,
+  :root:not(.dark) .bg-blue-600,
+  :root:not(.dark) .bg-blue-700 {
+    @apply bg-blue-600;
+  }
+
+  :root:not(.dark) .border-blue-500 {
+    @apply border-blue-500;
   }
 
   :root:not(.dark) .text-foreground {
@@ -222,15 +240,15 @@
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-gray-100 dark:bg-gray-900 transition-colors duration-300;
+  @apply bg-gray-100 dark:bg-gray-900 transition-colors duration-500;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-blue-700 rounded-full transition-colors duration-300;
+  @apply bg-blue-700 rounded-full transition-colors duration-500;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-blue-500 transition-colors duration-300;
+  @apply bg-blue-500 transition-colors duration-500;
 }
 
 /* No scrollbar utility */
@@ -292,4 +310,13 @@
 .SelectContent {
   @apply z-[100] bg-white dark:bg-gray-800 border border-blue-500/10 shadow-lg;
   overflow: hidden;
+}
+
+/* Theme transition improvements */
+.dark-toggle {
+  @apply transition-all duration-500 ease-in-out;
+}
+
+.theme-transition {
+  @apply transition-colors duration-500 ease-in-out;
 }
