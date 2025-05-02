@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import { categories } from "@/components/blog/blogData";
 import BlogHero from "@/components/blog/BlogHero";
@@ -52,7 +53,7 @@ const Blog = () => {
       />
       
       {/* Section Divider */}
-      <SectionDivider position="bottom" fillColor="#f1f5f9" className="text-secondary/50" />
+      <SectionDivider position="bottom" className="text-secondary/50" />
       
       {/* Loading State or Blog Posts List */}
       {isLoading ? (
@@ -83,7 +84,7 @@ const Blog = () => {
       )}
       
       {/* Section Divider before Newsletter */}
-      <SectionDivider position="top" fillColor="#f8fafc" className="text-background" />
+      <SectionDivider position="top" className="text-background" />
       
       {/* Newsletter Section */}
       <NewsletterSection />
