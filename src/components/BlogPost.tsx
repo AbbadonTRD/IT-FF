@@ -58,14 +58,14 @@ const BlogPost = ({
       
       <div className="p-6">
         <Link to={`/blog/${id}`}>
-          <h3 className="text-xl font-semibold text-white mb-2 hover:text-psyco-green-light transition-colors">
+          <h3 className="text-xl font-semibold text-foreground mb-2 hover:text-techsos-blue-light transition-colors">
             {title}
           </h3>
         </Link>
         
-        <p className="text-gray-300 mb-4 text-sm line-clamp-2">{excerpt}</p>
+        <p className="text-muted-foreground mb-4 text-sm line-clamp-2">{excerpt}</p>
         
-        <div className="flex items-center text-xs text-gray-400 space-x-4">
+        <div className="flex items-center text-xs text-muted-foreground space-x-4">
           <div className="flex items-center">
             <Calendar className="h-3.5 w-3.5 mr-1" />
             <span>{date}</span>
