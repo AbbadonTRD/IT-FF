@@ -24,8 +24,8 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				sans: ['Boldonse', 'sans-serif'],
-				boldonse: ['Boldonse', 'sans-serif'],
+				sans: ['Inter', 'sans-serif'],
+				inter: ['Inter', 'sans-serif'],
 			},
 			colors: {
 				border: 'hsl(var(--border))',
@@ -33,17 +33,21 @@ export default {
 				ring: 'hsl(var(--ring))',
 				background: 'hsl(var(--background))',
 				foreground: 'hsl(var(--foreground))',
-				psyco: {
-					green: {
-						DEFAULT: '#10B981', // Primary green
-						light: '#34D399', // Lighter green
-						dark: '#059669', // Darker green
-						muted: 'rgba(16, 185, 129, 0.1)' // Transparent green for backgrounds
+				techsos: {
+					blue: {
+						DEFAULT: '#2563EB', // Primary blue
+						light: '#3B82F6', // Lighter blue
+						dark: '#1D4ED8', // Darker blue
+						muted: 'rgba(37, 99, 235, 0.1)' // Transparent blue for backgrounds
 					},
 					black: {
 						DEFAULT: '#121212', // Deep black
 						light: '#1E1E1E', // Lighter black
 						card: 'rgba(30, 30, 30, 0.7)' // Semi-transparent black for cards
+					},
+					white: {
+						DEFAULT: '#FFFFFF',
+						dark: '#F3F4F6',
 					}
 				},
 				primary: {
@@ -102,8 +106,8 @@ export default {
 					'100%': { transform: 'translateX(0)', opacity: '1' }
 				},
 				'pulse-glow': {
-					'0%, 100%': { boxShadow: '0 0 10px rgba(16, 185, 129, 0.4)' },
-					'50%': { boxShadow: '0 0 20px rgba(16, 185, 129, 0.7)' }
+					'0%, 100%': { boxShadow: '0 0 10px rgba(37, 99, 235, 0.4)' },
+					'50%': { boxShadow: '0 0 20px rgba(37, 99, 235, 0.7)' }
 				},
 				'float': {
 					'0%, 100%': { transform: 'translateY(0px)' },
