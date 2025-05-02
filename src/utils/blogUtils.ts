@@ -1,11 +1,13 @@
+
 export interface BlogPostContent {
   type: "paragraph" | "heading" | "list" | "quote";
-  text?: string; // Make text optional
+  text?: string;
   items?: string[];
   author?: string;
 }
 
 export interface BlogPost {
+  id?: string;
   title: string;
   date: string;
   readTime: string;
@@ -13,7 +15,7 @@ export interface BlogPost {
   category: string;
   imageSrc: string;
   content: BlogPostContent[];
-  relatedPosts: string[];
+  relatedPosts?: string[];
 }
 
 export type BlogPosts = Record<string, BlogPost>;

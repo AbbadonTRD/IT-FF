@@ -49,5 +49,10 @@ export interface BlogPost {
   imageSrc: string;
   featured?: boolean;
   relatedPosts?: string[];
-  content: ContentSection[];
+  content: {
+    type: "paragraph" | "heading" | "list" | "quote";
+    text?: string;
+    items?: string[];
+    author?: string;
+  }[];
 }
