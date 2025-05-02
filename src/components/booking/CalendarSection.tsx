@@ -12,6 +12,7 @@ import { CalendarClock, Info } from 'lucide-react';
 import { de } from 'date-fns/locale';
 import { getAvailableSlots, AvailableSlot, getAvailabilityColor } from '@/services/bookingService';
 import { format, isEqual } from 'date-fns';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 interface CalendarSectionProps {
   date: Date | undefined;
@@ -43,6 +44,7 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({
 }) => {
   const [availabilityData, setAvailabilityData] = useState<AvailableSlot[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     const fetchAvailabilityData = async () => {
@@ -101,8 +103,12 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({
     );
   };
 
+  const selectClasses = isMobile
+    ? "text-base bg-background border-blue-500/50 py-3 px-4 h-auto"
+    : "bg-background border-blue-500/50";
+
   return (
-    <div className="glassmorphism p-6 animate-fade-in">
+    <div className="glassmorphism p-4 md:p-6 animate-fade-in">
       <div className="flex items-center space-x-2 mb-4">
         <CalendarClock className="h-5 w-5 text-blue-500" />
         <h3 className="text-xl font-medium">Datum & Uhrzeit wählen</h3>
@@ -122,7 +128,7 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({
             
             return date < today || date > sixMonthsLater || isSunday(date) || isFullyBooked(date);
           }}
-          className="rounded-md border border-blue-500/50 bg-background"
+          className="rounded-md border border-blue-500/50 bg-background w-full"
           components={{
             Day: ({ date: dayDate, selected }) => renderDay(dayDate, selected ? new Date(selected) : undefined)
           }}
@@ -135,12 +141,12 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({
       </div>
       
       <div className="mt-6">
-        <label className="block text-foreground mb-2">Uhrzeit wählen</label>
+        <label className="block text-foreground font-medium mb-2">Uhrzeit wählen</label>
         <Select value={timeSlot} onValueChange={setTimeSlot}>
-          <SelectTrigger className="bg-background border-blue-500/50">
+          <SelectTrigger className={selectClasses}>
             <SelectValue placeholder="Wählen Sie eine Uhrzeit" />
           </SelectTrigger>
-          <SelectContent className="bg-popover border-blue-500/50">
+          <SelectContent className="bg-popover border-blue-500/50 z-50">
             {availableTimeSlots.map(time => {
               // Check if the selected date has slots available for this time
               let disabled = false;
@@ -162,6 +168,7 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({
                   key={time} 
                   value={time}
                   disabled={disabled}
+                  className="text-base py-2.5"
                 >
                   {time} {disabled ? '(Ausgebucht)' : ''}
                 </SelectItem>
@@ -172,14 +179,14 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({
       </div>
       
       <div className="mt-4">
-        <label className="block text-foreground mb-2">Problem-Typ</label>
+        <label className="block text-foreground font-medium mb-2">Problem-Typ</label>
         <Select value={problemType} onValueChange={setProblemType}>
-          <SelectTrigger className="bg-background border-blue-500/50">
+          <SelectTrigger className={selectClasses}>
             <SelectValue placeholder="Wählen Sie einen Problem-Typ" />
           </SelectTrigger>
-          <SelectContent className="bg-popover border-blue-500/50">
+          <SelectContent className="bg-popover border-blue-500/50 z-50">
             {problemTypes.map(type => (
-              <SelectItem key={type} value={type}>{type}</SelectItem>
+              <SelectItem key={type} value={type} className="text-base py-2.5">{type}</SelectItem>
             ))}
           </SelectContent>
         </Select>

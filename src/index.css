@@ -224,6 +224,32 @@
     70% { transform: scale(0.9); }
     100% { transform: scale(1); }
   }
+
+  /* Improved button readability across platforms */
+  button, 
+  .btn,
+  [type="button"],
+  [type="submit"] {
+    @apply font-medium;
+  }
+
+  /* Mobile optimization for buttons and form controls */
+  @media (max-width: 768px) {
+    button, 
+    .btn,
+    [type="button"],
+    [type="submit"],
+    .select-trigger,
+    input,
+    select,
+    textarea {
+      @apply text-base py-3 px-4 min-h-[48px];
+    }
+
+    .select-content .select-item {
+      @apply text-base py-2.5;
+    }
+  }
 }
 
 /* Calendar styles */
@@ -241,6 +267,15 @@
 
 .calendar-container .rdp-day_today {
   @apply bg-blue-500/10 text-blue-500;
+}
+
+/* Fix calendar pointer events for date selection */
+.calendar-container .rdp-button {
+  @apply pointer-events-auto cursor-pointer;
+}
+
+.calendar-container .rdp-table {
+  @apply pointer-events-auto;
 }
 
 /* Custom scrollbar */
@@ -320,6 +355,15 @@
 .SelectContent {
   @apply z-[100] bg-white dark:bg-gray-800 border border-blue-500/10 shadow-lg;
   overflow: hidden;
+}
+
+/* Dropdown and select improvements */
+.rdp, 
+.select-content,
+.SelectContent,
+.popover-content,
+.dropdown-menu {
+  @apply z-50 bg-white/95 dark:bg-gray-800/95 backdrop-blur-sm;
 }
 
 /* Theme transition improvements */
