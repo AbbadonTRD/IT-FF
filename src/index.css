@@ -83,9 +83,10 @@
 }
 
 @layer components {
+  /* Improved glassmorphism for light and dark modes */
   .glassmorphism {
     @apply dark:backdrop-blur-lg dark:bg-black/40 dark:border-blue-500/10 
-           bg-white/90 backdrop-blur-md border border-blue-400/20 rounded-xl shadow-lg transition-colors duration-500;
+           bg-white/90 backdrop-blur-md border border-blue-300/20 rounded-xl shadow-lg transition-colors duration-500;
   }
   
   .card-hover {
@@ -97,6 +98,7 @@
     box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
   }
   
+  /* Keep the rest of the component styles */
   .btn-glow {
     @apply relative overflow-hidden;
   }
@@ -113,6 +115,7 @@
     text-shadow: 0 0 10px rgba(37, 99, 235, 0.5);
   }
   
+  /* Rest of the components section */
   .section-padding {
     @apply py-20 px-6 md:px-12 lg:px-24;
   }
@@ -159,12 +162,12 @@
     transition: opacity 300ms, transform 300ms;
   }
 
-  /* Light mode specific styles - keeping blue accents */
+  /* Improved light mode specific styles - making text more readable */
   :root:not(.dark) .glassmorphism {
     @apply bg-white/90 border-blue-300/30 text-gray-800;
   }
 
-  /* Make sure blue elements remain blue in light mode */
+  /* Ensure blue elements remain blue in light mode */
   :root:not(.dark) .text-blue-400,
   :root:not(.dark) .text-blue-500 {
     color: rgb(59 130 246);
@@ -187,6 +190,7 @@
     border-color: rgb(59 130 246);
   }
 
+  /* Improved text contrast for light mode */
   :root:not(.dark) .text-foreground {
     @apply text-gray-800;
   }
