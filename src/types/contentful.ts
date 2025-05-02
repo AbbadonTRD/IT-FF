@@ -1,5 +1,5 @@
 
-import { Asset, Entry, EntrySkeletonType } from 'contentful';
+import { Asset, Entry } from 'contentful';
 
 export interface BlogPostFields {
   title: string;
@@ -12,12 +12,12 @@ export interface BlogPostFields {
   featuredImage: Asset;
   content: ContentSection[];
   featured?: boolean;
-  relatedPosts?: Entry<BlogPostFields>[];
+  relatedPosts?: string[];
 }
 
-export interface BlogPostSkeleton extends EntrySkeletonType {
-  fields: BlogPostFields;
+export interface BlogPostSkeleton {
   contentTypeId: "blogPost";
+  fields: BlogPostFields;
 }
 
 export interface ContentSection {
@@ -36,3 +36,18 @@ export interface ContentSection {
 }
 
 export type BlogPostEntry = Entry<BlogPostSkeleton>;
+
+export interface BlogPost {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt: string;
+  date: string;
+  readTime: string;
+  author: string;
+  category: string;
+  imageSrc: string;
+  featured?: boolean;
+  relatedPosts?: string[];
+  content: ContentSection[];
+}
