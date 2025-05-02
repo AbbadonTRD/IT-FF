@@ -4,22 +4,18 @@ import { cn } from '@/lib/utils';
 
 interface SectionDividerProps {
   position: 'top' | 'bottom';
-  fillColor?: string;
   className?: string;
-  inverted?: boolean;
+  invertColors?: boolean;
 }
 
 const SectionDivider = ({
   position,
-  fillColor = 'currentColor',
   className,
-  inverted = false
+  invertColors = false
 }: SectionDividerProps) => {
-  // Use the appropriate image based on the position (top or bottom)
-  const imageSrc = position === 'top' 
-    ? '/lovable-uploads/027a5ba4-fcec-457a-a3cb-0bcb6df00a2e.png' 
-    : '/lovable-uploads/0d32a4b3-8ae1-4080-a6b3-1c932132c5a3.png';
-
+  // Fixed color value as requested
+  const dividerColor = "#232c3d";
+  
   return (
     <div 
       className={cn(
@@ -27,16 +23,34 @@ const SectionDivider = ({
         position === 'top' ? "-mt-1" : "-mb-1",
         className
       )}
-      style={{ color: fillColor }}
     >
-      <img
-        src={imageSrc}
-        alt={`Section divider ${position}`}
-        className={cn(
-          "w-full h-[50px] md:h-[100px] object-cover object-center",
-          inverted ? "rotate-180" : ""
-        )}
-      />
+      {position === 'top' ? (
+        <svg 
+          viewBox="0 0 1200 120" 
+          preserveAspectRatio="none" 
+          className="w-full h-[50px] md:h-[70px]"
+          style={{ transform: invertColors ? 'rotate(180deg)' : 'none' }}
+        >
+          <path 
+            d="M1200 120L0 16.48V0h1200v120z" 
+            fill={dividerColor}
+            className="transition-colors duration-500"
+          ></path>
+        </svg>
+      ) : (
+        <svg 
+          viewBox="0 0 1200 120" 
+          preserveAspectRatio="none" 
+          className="w-full h-[50px] md:h-[70px]"
+          style={{ transform: invertColors ? 'rotate(180deg)' : 'none' }}
+        >
+          <path 
+            d="M1200 0L0 103.52V120h1200V0z" 
+            fill={dividerColor}
+            className="transition-colors duration-500"
+          ></path>
+        </svg>
+      )}
     </div>
   );
 };

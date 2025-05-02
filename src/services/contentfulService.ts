@@ -15,9 +15,9 @@ const transformContentSections = (contentSections: ContentSection[] = []) => {
     const contentType = section.sys.contentType.sys.id;
     return {
       type: contentType,
-      text: section.fields.text || undefined,
-      items: section.fields.items || undefined,
-      author: section.fields.author || undefined
+      text: section.fields.text,
+      items: section.fields.items,
+      author: section.fields.author
     };
   });
 };
@@ -28,19 +28,19 @@ const transformBlogPostEntry = (entry: BlogPostEntry): BlogPost => {
   
   return {
     id: entry.sys.id,
-    title: fields.title || '',
-    slug: fields.slug || '',
-    excerpt: fields.excerpt || '',
-    date: fields.date || '',
-    readTime: fields.readTime || '',
-    author: fields.author || '',
-    category: fields.category || '',
+    title: fields.title,
+    slug: fields.slug,
+    excerpt: fields.excerpt,
+    date: fields.date,
+    readTime: fields.readTime,
+    author: fields.author,
+    category: fields.category,
     imageSrc: fields.featuredImage?.fields?.file?.url 
       ? `https:${fields.featuredImage.fields.file.url}` 
       : 'https://via.placeholder.com/800x400',
-    featured: fields.featured || false,
-    relatedPosts: fields.relatedPosts || [],
-    content: transformContentSections(fields.content),
+    featured: Boolean(fields.featured),
+    relatedPosts: fields.relatedPosts ? fields.relatedPosts : [],
+    content: fields.content ? transformContentSections(fields.content) : [],
   };
 };
 
