@@ -1,0 +1,34 @@
+
+import React from "react";
+import { Link } from "react-router-dom";
+import { BlogPost } from "@/utils/blogUtils";
+
+interface RelatedPostsProps {
+  posts: BlogPost[];
+  ids: string[];
+}
+
+const RelatedPosts: React.FC<RelatedPostsProps> = ({ posts, ids }) => {
+  if (ids.length === 0 || !posts || posts.length === 0) return null;
+
+  return (
+    <div className="mt-16">
+      <h3 className="text-xl font-bold text-white mb-6">Related Articles</h3>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {posts.map((post, index) => (
+          <div key={index} className="glassmorphism overflow-hidden card-hover">
+            <Link to={`/blog/${ids[index]}`} className="block">
+              <div className="p-6">
+                <h4 className="text-lg font-medium text-white mb-2 hover:text-psyco-green-light transition-colors">
+                  {post.title}
+                </h4>
+              </div>
+            </Link>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default RelatedPosts;
