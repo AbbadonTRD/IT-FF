@@ -84,7 +84,8 @@
 
 @layer components {
   .glassmorphism {
-    @apply backdrop-blur-lg bg-white/10 dark:bg-black/40 border border-white/20 dark:border-blue-500/10 rounded-xl shadow-lg;
+    @apply dark:backdrop-blur-lg dark:bg-black/40 dark:border-blue-500/10 
+           bg-white/80 backdrop-blur-md border border-blue-500/10 rounded-xl shadow-lg;
   }
   
   .card-hover {
@@ -134,25 +135,45 @@
   .link-hover:hover::after {
     width: 100%;
   }
+  
+  /* Page transitions */
+  .page-transition-enter {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  
+  .page-transition-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 300ms, transform 300ms;
+  }
+  
+  .page-transition-exit {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .page-transition-exit-active {
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 300ms, transform 300ms;
+  }
 }
 
-.calendar-container .react-calendar {
+.calendar-container .rdp {
   @apply glassmorphism border-blue-500/10 p-4;
 }
 
-.calendar-container .react-calendar__tile--active {
+.calendar-container .rdp-button:hover:not([disabled]):not(.rdp-day_selected) {
+  @apply bg-blue-500/10 text-foreground;
+}
+
+.calendar-container .rdp-day_selected {
   @apply bg-blue-500 text-white;
 }
 
-.calendar-container .react-calendar__tile--now {
+.calendar-container .rdp-day_today {
   @apply bg-blue-500/10 text-blue-500;
-}
-
-.calendar-container .react-calendar__navigation button:enabled:hover,
-.calendar-container .react-calendar__navigation button:enabled:focus,
-.calendar-container .react-calendar__tile:enabled:hover,
-.calendar-container .react-calendar__tile:enabled:focus {
-  @apply bg-blue-500/10 text-foreground;
 }
 
 /* Custom scrollbar */
