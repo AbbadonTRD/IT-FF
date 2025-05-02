@@ -1,9 +1,14 @@
 
 import React, { useEffect, useState } from "react";
-import { blogPosts, categories } from "@/components/blog/blogData";
+import { categories } from "@/components/blog/blogData";
 import BlogHero from "@/components/blog/BlogHero";
 import BlogPostsList from "@/components/blog/BlogPostsList";
 import NewsletterSection from "@/components/blog/NewsletterSection";
+import { useQuery } from "@tanstack/react-query";
+import { getAllBlogPosts } from "@/services/contentfulService";
+import { Skeleton } from "@/components/ui/skeleton";
+import { toast } from "sonner";
+import { BlogPost } from "@/components/blog/blogData";
 
 const Blog = () => {
   // Scroll to top on page load
@@ -14,7 +19,19 @@ const Blog = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [activeCategory, setActiveCategory] = useState("Alle");
   
-  const filteredPosts = blogPosts.filter(post => {
+  const { data: blogPosts, isLoading, error } = useQuery({
+    queryKey: ['blogPosts'],
+    queryFn: getAllBlogPosts,
+  });
+
+  // Show error toast if fetching fails
+  useEffect(() => {
+    if (error) {
+      toast.error("Fehler beim Laden der Blog-Beiträge");
+    }
+  }, [error]);
+  
+  const filteredPosts = blogPosts ? blogPosts.filter(post => {
     const matchesSearch = post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
       post.excerpt.toLowerCase().includes(searchTerm.toLowerCase()) ||
       post.author.toLowerCase().includes(searchTerm.toLowerCase());
@@ -22,7 +39,7 @@ const Blog = () => {
     const matchesCategory = activeCategory === "Alle" || post.category === activeCategory;
     
     return matchesSearch && matchesCategory;
-  });
+  }) : [];
 
   return (
     <div className="pt-20">
@@ -35,8 +52,33 @@ const Blog = () => {
         setActiveCategory={setActiveCategory}
       />
       
-      {/* Blog Posts List */}
-      <BlogPostsList posts={filteredPosts} />
+      {/* Loading State */}
+      {isLoading ? (
+        <div className="py-16 px-6 md:px-12">
+          <div className="max-w-7xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {Array.from({ length: 6 }).map((_, index) => (
+                <div key={index} className="glassmorphism overflow-hidden">
+                  <Skeleton className="h-52 w-full" />
+                  <div className="p-6">
+                    <Skeleton className="h-7 w-3/4 mb-4" />
+                    <Skeleton className="h-4 w-full mb-2" />
+                    <Skeleton className="h-4 w-2/3 mb-4" />
+                    <div className="flex items-center space-x-4">
+                      <Skeleton className="h-3 w-20" />
+                      <Skeleton className="h-3 w-20" />
+                      <Skeleton className="h-3 w-20" />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      ) : (
+        /* Blog Posts List */
+        <BlogPostsList posts={filteredPosts} />
+      )}
       
       {/* Newsletter Section */}
       <NewsletterSection />
