@@ -9,8 +9,6 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { CalendarClock } from 'lucide-react';
-import { format } from 'date-fns';
-import { de } from 'date-fns/locale';
 
 interface CalendarSectionProps {
   date: Date | undefined;
@@ -89,5 +87,8 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({
     </div>
   );
 };
+
+// Add the import for date-fns locale
+import { de } from 'date-fns/locale';
 
 export default CalendarSection;
