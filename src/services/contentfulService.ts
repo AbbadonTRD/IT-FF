@@ -45,7 +45,7 @@ const transformBlogPostEntry = (entry: BlogPostEntry): BlogPost => {
   // Handle image URL safely with proper type checking
   let imageSrc = 'https://via.placeholder.com/800x400';
   
-  // Safely access the featuredImage nested properties
+  // Safely access the featuredImage nested properties with proper type assertions
   if (fields.featuredImage && 
       typeof fields.featuredImage === 'object' &&
       'fields' in fields.featuredImage) {
@@ -54,13 +54,14 @@ const transformBlogPostEntry = (entry: BlogPostEntry): BlogPost => {
     
     if (imageFields && 
         typeof imageFields === 'object' &&
-        'file' in imageFields && 
-        imageFields.file && 
-        typeof imageFields.file === 'object' &&
-        'url' in imageFields.file && 
-        typeof imageFields.file.url === 'string') {
+        'file' in imageFields) {
       
-      imageSrc = `https:${imageFields.file.url}`;
+      // Type assertion to access file properties safely
+      const fileObject = imageFields.file as { url?: string };
+      
+      if (fileObject && typeof fileObject === 'object' && fileObject.url) {
+        imageSrc = `https:${fileObject.url}`;
+      }
     }
   }
   
@@ -100,7 +101,7 @@ export const getBlogPostBySlug = async (slug: string): Promise<BlogPost | null> 
   try {
     const response = await client.getEntries<BlogPostSkeleton>({
       content_type: 'blogPost',
-      'fields.slug[match]': slug, // Fixed query parameter format
+      'fields.slug': slug, // Correct format for the query parameter
       limit: 1,
     });
     
