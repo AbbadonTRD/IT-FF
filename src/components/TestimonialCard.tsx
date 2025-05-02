@@ -27,17 +27,17 @@ const TestimonialCard = ({
   return (
     <div 
       className={cn(
-        "bg-white/90 dark:bg-black/40 dark:backdrop-blur-lg p-6 relative card-hover border border-blue-300/30 dark:border-blue-500/10 rounded-xl shadow-lg",
+        "glassmorphism p-6 relative card-hover",
         className
       )}
       style={style}
     >
-      <div className="absolute top-6 right-6 text-blue-400/20 dark:text-psyco-green-DEFAULT dark:opacity-20">
+      <div className="absolute top-6 right-6 text-blue-400/20 dark:text-blue-400/20">
         <Quote size={48} />
       </div>
       
       <div className="flex flex-col sm:flex-row gap-4 mb-4 items-start sm:items-center">
-        <div className="h-16 w-16 rounded-full overflow-hidden border-2 border-blue-300 dark:border-psyco-green-muted flex-shrink-0">
+        <div className="h-16 w-16 rounded-full overflow-hidden border-2 border-blue-300 dark:border-blue-500/30 flex-shrink-0">
           <img 
             src={imageSrc} 
             alt={name} 
@@ -46,8 +46,8 @@ const TestimonialCard = ({
         </div>
         
         <div>
-          <h4 className="text-lg font-medium text-gray-800 dark:text-white">{name}</h4>
-          <p className="text-sm text-gray-600 dark:text-gray-400">
+          <h4 className="text-lg font-medium text-foreground">{name}</h4>
+          <p className="text-sm text-muted-foreground">
             {position}, {company}
           </p>
           <div className="flex mt-1">
@@ -57,7 +57,7 @@ const TestimonialCard = ({
                 size={14}
                 className={cn(
                   i < rating 
-                    ? "text-blue-500 fill-blue-500 dark:text-psyco-green-light dark:fill-psyco-green-light" 
+                    ? "text-blue-500 fill-blue-500" 
                     : "text-gray-400 dark:text-gray-500"
                 )}
               />
@@ -66,7 +66,7 @@ const TestimonialCard = ({
         </div>
       </div>
       
-      <p className="text-gray-700 dark:text-gray-300 relative z-10">„{testimonial}"</p>
+      <p className="text-muted-foreground relative z-10">„{testimonial}"</p>
     </div>
   );
 };

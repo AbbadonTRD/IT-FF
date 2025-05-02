@@ -139,11 +139,11 @@ const References = () => {
   return (
     <div className="pt-20">
       {/* Hero Section */}
-      <section className="bg-psyco-black-light py-16 px-6 md:px-12">
+      <section className="bg-secondary/50 py-16 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 animate-fade-in">Unsere Referenzen</h1>
-            <p className="text-xl text-gray-300 mb-8 animate-fade-in animation-delay-100">
+            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 animate-fade-in">Unsere Referenzen</h1>
+            <p className="text-xl text-muted-foreground mb-8 animate-fade-in animation-delay-100">
               Entdecken Sie, was unsere Kunden über unsere IT-Dienstleistungen sagen. Wir sind stolz darauf, mit Unternehmen verschiedener Größen und Branchen zusammenzuarbeiten.
             </p>
           </div>
@@ -153,7 +153,7 @@ const References = () => {
       {/* Stats Section */}
       <section className="py-16 px-6 md:px-12 relative overflow-hidden">
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute w-96 h-96 bg-psyco-green-DEFAULT/10 rounded-full blur-3xl top-1/2 right-0 transform translate-x-1/2 -translate-y-1/2"></div>
+          <div className="absolute w-96 h-96 bg-blue-500/10 rounded-full blur-3xl top-1/2 right-0 transform translate-x-1/2 -translate-y-1/2"></div>
         </div>
         
         <div className="max-w-7xl mx-auto relative z-10">
@@ -164,11 +164,11 @@ const References = () => {
                 className="glassmorphism p-6 text-center animate-fade-in"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
-                <div className="text-psyco-green-DEFAULT mb-4 flex justify-center">
+                <div className="text-blue-600 dark:text-blue-400 mb-4 flex justify-center">
                   {stat.icon}
                 </div>
-                <div className="text-3xl font-bold text-white mb-2">{stat.value}</div>
-                <div className="text-gray-400">{stat.label}</div>
+                <div className="text-3xl font-bold text-foreground mb-2">{stat.value}</div>
+                <div className="text-muted-foreground">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -176,11 +176,11 @@ const References = () => {
       </section>
       
       {/* Case Studies Section */}
-      <section className="py-16 px-6 md:px-12 bg-psyco-black-light">
+      <section className="py-16 px-6 md:px-12 bg-secondary/50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-white mb-2">Ausgewählte Projekte</h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">
+            <h2 className="text-3xl font-bold text-foreground mb-2">Ausgewählte Projekte</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
               Beispiele unserer erfolgreichen IT-Lösungen und Implementierungen
             </p>
           </div>
@@ -189,7 +189,7 @@ const References = () => {
             {caseStudies.map((caseStudy, index) => (
               <div 
                 key={index} 
-                className="glassmorphism overflow-hidden rounded-xl border border-green-500/10 h-full flex flex-col animate-fade-in"
+                className="glassmorphism overflow-hidden rounded-xl border border-blue-300/50 dark:border-blue-500/10 h-full flex flex-col animate-fade-in"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
                 <div className="h-48 md:h-56 overflow-hidden relative">
@@ -202,7 +202,7 @@ const References = () => {
                     {caseStudy.tags.map((tag, tagIndex) => (
                       <span 
                         key={tagIndex} 
-                        className="bg-psyco-green-DEFAULT px-3 py-1 text-xs font-medium text-white rounded-full"
+                        className="bg-blue-600 dark:bg-blue-500 px-3 py-1 text-xs font-medium text-white rounded-full"
                       >
                         {tag}
                       </span>
@@ -210,11 +210,11 @@ const References = () => {
                   </div>
                 </div>
                 <div className="p-6 flex flex-col flex-grow">
-                  <h3 className="text-xl font-bold text-white mb-2">{caseStudy.title}</h3>
-                  <p className="text-gray-400 mb-4 flex-grow">{caseStudy.description}</p>
+                  <h3 className="text-xl font-bold text-foreground mb-2">{caseStudy.title}</h3>
+                  <p className="text-muted-foreground mb-4 flex-grow">{caseStudy.description}</p>
                   <a 
                     href={caseStudy.readMoreLink} 
-                    className="inline-flex items-center text-psyco-green-DEFAULT hover:text-psyco-green-light transition-colors mt-auto"
+                    className="inline-flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-500 transition-colors mt-auto"
                   >
                     Mehr erfahren
                     <ExternalLink className="ml-1 h-4 w-4" />
@@ -230,8 +230,8 @@ const References = () => {
       <section className="py-16 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-white mb-2">Kundenbewertungen</h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">
+            <h2 className="text-3xl font-bold text-foreground mb-2">Kundenbewertungen</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
               Überzeugen Sie sich selbst von der Qualität unserer Arbeit
             </p>
           </div>
@@ -250,11 +250,11 @@ const References = () => {
       </section>
       
       {/* Clients Section */}
-      <section className="py-16 px-6 md:px-12 bg-psyco-black-light">
+      <section className="py-16 px-6 md:px-12 bg-secondary/50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-white mb-2">Unsere Kunden</h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">
+            <h2 className="text-3xl font-bold text-foreground mb-2">Unsere Kunden</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
               Wir sind stolz auf das Vertrauen dieser Unternehmen
             </p>
           </div>
@@ -274,16 +274,16 @@ const References = () => {
       </section>
       
       {/* CTA Section */}
-      <section className="py-16 px-6 md:px-12 bg-psyco-black-light">
+      <section className="py-16 px-6 md:px-12 bg-secondary/50">
         <div className="max-w-7xl mx-auto">
           <div className="glassmorphism p-8 md:p-12 text-center">
-            <h2 className="text-3xl font-bold text-white mb-4">Bereit für professionelle IT-Unterstützung?</h2>
-            <p className="text-gray-300 max-w-2xl mx-auto mb-8">
+            <h2 className="text-3xl font-bold text-foreground mb-4">Bereit für professionelle IT-Unterstützung?</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto mb-8">
               Werden Sie Teil unserer zufriedenen Kundschaft. Lassen Sie uns besprechen, wie wir Ihre IT-Anforderungen optimal erfüllen können.
             </p>
             <Link
               to="/booking"
-              className="inline-flex items-center bg-psyco-green-DEFAULT hover:bg-psyco-green-dark text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 btn-glow"
+              className="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 btn-glow"
             >
               Beratungstermin vereinbaren
               <MoveRight className="ml-2 h-5 w-5" />
