@@ -41,9 +41,6 @@ const Index = () => {
     <div>
       <HeroSection />
       
-      {/* Section Divider */}
-      <SectionDivider position="top" fillColor="#f8fafc" className="text-background" />
-      
       {/* Services Section */}
       <section className="py-20 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
@@ -80,16 +77,16 @@ const Index = () => {
         </div>
       </section>
       
-      {/* Section Divider - Top of Service Types */}
-      <SectionDivider position="top" fillColor="#f1f5f9" className="text-secondary/50" />
+      {/* Section Divider - Only before the Services Types section */}
+      <SectionDivider position="top" className="text-[#232c3d]" />
       
-      {/* Service Types Section */}
-      <section className="py-20 px-6 md:px-12 bg-secondary/50">
+      {/* Service Types Section - With fixed background color */}
+      <section className="py-20 px-6 md:px-12" style={{ backgroundColor: "#232c3d" }}>
         <div className="max-w-7xl mx-auto">
           <FadeIn>
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-foreground mb-2">Wir unterstützen alle Ihre Technik-Bedürfnisse</h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
+              <h2 className="text-3xl font-bold text-white mb-2">Wir unterstützen alle Ihre Technik-Bedürfnisse</h2>
+              <p className="text-gray-300 max-w-2xl mx-auto">
                 Von kleinen Reparaturen bis hin zu kompletten IT-Infrastrukturlösungen
               </p>
             </div>
@@ -107,10 +104,10 @@ const Index = () => {
                 delay={index}
               >
                 <div className="glassmorphism flex flex-col items-center justify-center py-8 px-4 text-center card-hover">
-                  <div className="text-blue-600 dark:text-blue-400 mb-4">
+                  <div className="text-blue-400 mb-4">
                     {service.icon}
                   </div>
-                  <h3 className="text-lg font-medium text-foreground">{service.name}</h3>
+                  <h3 className="text-lg font-medium text-white">{service.name}</h3>
                 </div>
               </ScaleIn>
             ))}
@@ -130,8 +127,8 @@ const Index = () => {
         </div>
       </section>
       
-      {/* Section Divider - Bottom of Service Types */}
-      <SectionDivider position="bottom" fillColor="#f1f5f9" className="text-secondary/50" />
+      {/* Section Divider - After Service Types Section */}
+      <SectionDivider position="bottom" className="text-[#232c3d]" />
       
       {/* CTA Section */}
       <section className="py-20 px-6 md:px-12 relative overflow-hidden">
