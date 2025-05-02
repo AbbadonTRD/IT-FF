@@ -13,7 +13,7 @@ import {
 } from '@/components/ui/select';
 import { CalendarClock, MessageSquare } from 'lucide-react';
 import { format } from 'date-fns';
-import { de } from 'date-fns/locale';
+import { de } from 'date-fns'; // Updated import path for date-fns v4
 import { toast } from '@/hooks/use-toast';
 
 const availableTimeSlots = [
