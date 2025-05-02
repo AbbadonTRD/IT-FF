@@ -1,4 +1,3 @@
-
 import React, { useEffect } from "react";
 import HeroSection from "@/components/HeroSection";
 import ServiceCard from "@/components/ServiceCard";
@@ -6,39 +5,31 @@ import { Link } from "react-router-dom";
 import { Monitor, Shield, Cpu, Laptop, MoveRight, CalendarDays } from "lucide-react";
 import { FadeIn, ScaleIn } from "@/components/ui/animated-element";
 import SectionDivider from "@/components/SectionDivider";
-
 const Index = () => {
   // Scroll to top on page load
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-
-  const featuredServices = [
-    {
-      title: "IT Support",
-      description: "Umfassende IT-Support-Dienste für Unternehmen und Privatpersonen. Hardware, Software und Netzwerk-Fehlerbehebung.",
-      icon: <Monitor size={24} />,
-      imageSrc: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&q=80",
-      link: "/services#it-support"
-    },
-    {
-      title: "Netzwerklösungen",
-      description: "Einrichtung, Wartung und Fehlerbehebung von Heim- und Unternehmensnetzwerken. WLAN-Optimierung und Sicherheit.",
-      icon: <Shield size={24} />,
-      imageSrc: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80",
-      link: "/services#networking"
-    },
-    {
-      title: "PC-Konfiguration",
-      description: "Individuell konfigurierte Computer, die auf Ihre spezifischen Bedürfnisse zugeschnitten sind, sei es für Gaming, Produktivität oder spezielle Arbeitsabläufe.",
-      icon: <Cpu size={24} />,
-      imageSrc: "https://images.unsplash.com/photo-1587202372616-b43abea06c2a?auto=format&fit=crop&q=80",
-      link: "/services#pc-building"
-    }
-  ];
-
-  return (
-    <div>
+  const featuredServices = [{
+    title: "IT Support",
+    description: "Umfassende IT-Support-Dienste für Unternehmen und Privatpersonen. Hardware, Software und Netzwerk-Fehlerbehebung.",
+    icon: <Monitor size={24} />,
+    imageSrc: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&q=80",
+    link: "/services#it-support"
+  }, {
+    title: "Netzwerklösungen",
+    description: "Einrichtung, Wartung und Fehlerbehebung von Heim- und Unternehmensnetzwerken. WLAN-Optimierung und Sicherheit.",
+    icon: <Shield size={24} />,
+    imageSrc: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80",
+    link: "/services#networking"
+  }, {
+    title: "PC-Konfiguration",
+    description: "Individuell konfigurierte Computer, die auf Ihre spezifischen Bedürfnisse zugeschnitten sind, sei es für Gaming, Produktivität oder spezielle Arbeitsabläufe.",
+    icon: <Cpu size={24} />,
+    imageSrc: "https://images.unsplash.com/photo-1587202372616-b43abea06c2a?auto=format&fit=crop&q=80",
+    link: "/services#pc-building"
+  }];
+  return <div>
       <HeroSection />
       
       {/* Services Section */}
@@ -54,10 +45,7 @@ const Index = () => {
               </div>
             </FadeIn>
             <FadeIn delay={1}>
-              <Link 
-                to="/services"
-                className="mt-4 sm:mt-0 flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-500 transition-colors"
-              >
+              <Link to="/services" className="mt-4 sm:mt-0 flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-500 transition-colors">
                 Alle Dienste ansehen
                 <MoveRight className="ml-1 h-4 w-4" />
               </Link>
@@ -65,14 +53,9 @@ const Index = () => {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {featuredServices.map((service, index) => (
-              <FadeIn key={index} delay={index + 2}>
-                <ServiceCard
-                  {...service}
-                  className="h-full"
-                />
-              </FadeIn>
-            ))}
+            {featuredServices.map((service, index) => <FadeIn key={index} delay={index + 2}>
+                <ServiceCard {...service} className="h-full" />
+              </FadeIn>)}
           </div>
         </div>
       </section>
@@ -81,7 +64,7 @@ const Index = () => {
       <SectionDivider position="top" />
       
       {/* Service Types Section - With fixed background color */}
-      <section className="py-20 px-6 md:px-12 bg-[#232c3d]">
+      <section className="py-20 px-6 md:px-12 bg-slate-100">
         <div className="max-w-7xl mx-auto">
           <FadeIn>
             <div className="text-center mb-12">
@@ -93,16 +76,19 @@ const Index = () => {
           </FadeIn>
           
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
-            {[
-              { name: "Hardware", icon: <Cpu size={32} /> },
-              { name: "Software", icon: <Laptop size={32} /> },
-              { name: "Netzwerke", icon: <Shield size={32} /> },
-              { name: "Beratung", icon: <CalendarDays size={32} /> }
-            ].map((service, index) => (
-              <ScaleIn 
-                key={index}
-                delay={index}
-              >
+            {[{
+            name: "Hardware",
+            icon: <Cpu size={32} />
+          }, {
+            name: "Software",
+            icon: <Laptop size={32} />
+          }, {
+            name: "Netzwerke",
+            icon: <Shield size={32} />
+          }, {
+            name: "Beratung",
+            icon: <CalendarDays size={32} />
+          }].map((service, index) => <ScaleIn key={index} delay={index}>
                 <div className="bg-white dark:bg-white/10 backdrop-blur-sm flex flex-col items-center justify-center py-8 px-4 text-center card-hover rounded-xl border border-blue-200 dark:border-white/20 text-gray-800 dark:text-white">
                   <div className="text-blue-600 dark:text-blue-400 mb-4">
                     {service.icon}
@@ -111,16 +97,12 @@ const Index = () => {
                     {service.name}
                   </h3>
                 </div>
-              </ScaleIn>
-            ))}
+              </ScaleIn>)}
           </div>
           
           <FadeIn delay={6}>
             <div className="mt-12 text-center">
-              <Link
-                to="/booking"
-                className="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 btn-glow"
-              >
+              <Link to="/booking" className="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 btn-glow">
                 Beratung buchen
                 <MoveRight className="ml-2 h-5 w-5" />
               </Link>
@@ -146,17 +128,11 @@ const Index = () => {
                 Lassen Sie unser Team von erfahrenen IT-Fachleuten Ihre Technologieprobleme schnell und effizient lösen. Kontaktieren Sie uns noch heute.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link
-                  to="/booking"
-                  className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 flex items-center justify-center btn-glow"
-                >
+                <Link to="/booking" className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 flex items-center justify-center btn-glow">
                   Jetzt kontaktieren
                   <MoveRight className="ml-2 h-5 w-5" />
                 </Link>
-                <Link
-                  to="/services"
-                  className="bg-transparent border border-blue-600 text-blue-600 dark:text-blue-400 hover:bg-blue-500/10 font-medium py-3 px-8 rounded-lg transition-all duration-300 flex items-center justify-center"
-                >
+                <Link to="/services" className="bg-transparent border border-blue-600 text-blue-600 dark:text-blue-400 hover:bg-blue-500/10 font-medium py-3 px-8 rounded-lg transition-all duration-300 flex items-center justify-center">
                   Dienste ansehen
                 </Link>
               </div>
@@ -164,8 +140,6 @@ const Index = () => {
           </FadeIn>
         </div>
       </section>
-    </div>
-  );
+    </div>;
 };
-
 export default Index;
