@@ -14,12 +14,9 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [theme, setTheme] = useState<Theme>(() => {
     // Check if theme is stored in localStorage
     const savedTheme = localStorage.getItem('theme') as Theme | null;
-    // Check system preference if no saved theme, but default to light
-    if (!savedTheme) {
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      return prefersDark ? 'dark' : 'light';
-    }
-    return savedTheme || 'light'; // Default to light mode
+    
+    // If no saved theme, default to light (changed from previous behavior)
+    return savedTheme || 'light';
   });
 
   useEffect(() => {

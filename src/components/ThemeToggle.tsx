@@ -20,11 +20,18 @@ const ThemeToggle: React.FC<ThemeToggleProps> = ({ className }) => {
       className={cn("rounded-full transition-all duration-500", className)}
       aria-label="Theme wechseln"
     >
-      {theme === 'dark' ? (
-        <Sun className="h-[1.2rem] w-[1.2rem] text-yellow-500 rotate-0 scale-100 transition-all duration-500" />
-      ) : (
-        <Moon className="h-[1.2rem] w-[1.2rem] text-blue-500 rotate-0 scale-100 transition-all duration-500" />
-      )}
+      <Sun className={cn(
+        "h-[1.2rem] w-[1.2rem] text-yellow-500 absolute transition-all duration-500",
+        theme === 'dark' 
+          ? "opacity-100 rotate-0 scale-100" 
+          : "opacity-0 rotate-90 scale-0"
+      )} />
+      <Moon className={cn(
+        "h-[1.2rem] w-[1.2rem] text-blue-500 absolute transition-all duration-500",
+        theme === 'light' 
+          ? "opacity-100 rotate-0 scale-100" 
+          : "opacity-0 rotate-90 scale-0"
+      )} />
     </Button>
   );
 };

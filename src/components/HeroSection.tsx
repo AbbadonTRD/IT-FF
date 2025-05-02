@@ -124,8 +124,8 @@ const HeroSection = () => {
           >
             <div className="relative w-full aspect-square">
               <img 
-                src="/lovable-uploads/ce3a33b8-6b9a-4c36-a553-a7c8fb37a53c.png" 
-                alt="IT Support" 
+                src="/lovable-uploads/04733265-8265-4527-80a9-29f8f3869918.png" 
+                alt="IT Support Team" 
                 className="w-full h-full object-contain rounded-xl"
               />
               
