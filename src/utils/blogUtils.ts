@@ -1,7 +1,6 @@
-
 export interface BlogPostContent {
   type: "paragraph" | "heading" | "list" | "quote";
-  text: string;
+  text?: string; // Make text optional
   items?: string[];
   author?: string;
 }
@@ -21,6 +20,40 @@ export type BlogPosts = Record<string, BlogPost>;
 
 export const getBlogPostById = (id: string): BlogPost | undefined => {
   const blogPosts: BlogPosts = {
+    // Align IDs with those in blogData.ts
+    "recent-security-threats": {
+      title: "Aktuelle Sicherheitsbedrohungen für Unternehmen",
+      date: "8. April 2023",
+      readTime: "6 Min. Lesezeit",
+      author: "Sicherheitsexperte",
+      category: "Sicherheit",
+      imageSrc: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&q=80",
+      content: [
+        {
+          type: "paragraph",
+          text: "Ein Überblick über die neuesten Cyberbedrohungen für Unternehmen und was Sie tun können, um die sensiblen Daten Ihres Unternehmens zu schützen."
+        },
+        {
+          type: "heading",
+          text: "Aktuelle Bedrohungen"
+        },
+        {
+          type: "list",
+          text: "Die wichtigsten Bedrohungen:",
+          items: [
+            "Ransomware-Angriffe auf kritische Infrastruktur",
+            "Phishing-Kampagnen mit COVID-19 Thematik",
+            "Supply-Chain-Angriffe auf Software-Lieferketten",
+            "Zero-Day-Exploits in weit verbreiteten Anwendungen"
+          ]
+        },
+        {
+          type: "paragraph",
+          text: "Unternehmen müssen wachsam bleiben und ihre Sicherheitsmaßnahmen kontinuierlich aktualisieren, um mit neuen Bedrohungen Schritt zu halten."
+        }
+      ],
+      relatedPosts: ["2", "4"]
+    },
     "tentacular-urutz": {
       title: "PA Rental & Live Sets on Tentacular Urutz Party, Italy",
       date: "April 8, 2023",
@@ -104,39 +137,54 @@ export const getBlogPostById = (id: string): BlogPost | undefined => {
           text: "We're proud to have contributed to the success of this event and look forward to supporting more underground electronic music events across Europe. If you're planning a similar event and require a sound system that goes beyond conventional rental options, contact us to discuss how we can help create an unforgettable sonic experience for your audience."
         }
       ],
-      relatedPosts: ["1", "4", "6"]
+      relatedPosts: ["2", "4", "6"]
     },
-    "1": { 
-      title: "How to Choose the Right Sound System for Your Event",
-      date: "January 15, 2023",
-      readTime: "5 min read",
-      author: "Technical Crew",
-      category: "Sound",
-      imageSrc: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&q=80",
-      content: [],
+    "2": { 
+      title: "Cloud-Lösungen für kleine Unternehmen",
+      date: "22. Februar 2023",
+      readTime: "7 Min. Lesezeit",
+      author: "Cloud-Spezialist",
+      category: "Cloud",
+      imageSrc: "https://images.unsplash.com/photo-1544890225-2f3faec4cd60?auto=format&fit=crop&q=80",
+      content: [
+        {
+          type: "paragraph",
+          text: "Wie kleine Unternehmen Cloud-Technologie nutzen können, um Kosten zu senken, die Zusammenarbeit zu verbessern und den Betrieb effizient zu skalieren."
+        }
+      ],
       relatedPosts: []
     },
     "4": { 
-      title: "Setting Up the Perfect Festival Sound",
-      date: "April 5, 2023",
-      readTime: "8 min read",
-      author: "Alex Thompson",
-      category: "Sound",
-      imageSrc: "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&q=80",
-      content: [],
+      title: "Einrichtung eines sicheren Heimnetzwerks",
+      date: "5. April 2023",
+      readTime: "8 Min. Lesezeit",
+      author: "Netzwerktechniker",
+      category: "Netzwerk",
+      imageSrc: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&q=80",
+      content: [
+        {
+          type: "paragraph",
+          text: "Wesentliche Schritte zur Erstellung einer sicheren und effizienten Heimnetzwerkeinrichtung, die die Geräte und Daten Ihrer Familie schützt."
+        }
+      ],
       relatedPosts: []
     },
     "6": { 
-      title: "The Technical Rider: What Event Organizers Need to Know",
-      date: "June 30, 2023",
-      readTime: "9 min read",
-      author: "Michael Stevens",
-      category: "Technical",
-      imageSrc: "https://images.unsplash.com/photo-1608749333098-a1783ca4b4bf?auto=format&fit=crop&q=80",
-      content: [],
+      title: "Der komplette Leitfaden für IT-Support für Remote-Teams",
+      date: "30. Juni 2023",
+      readTime: "9 Min. Lesezeit",
+      author: "IT-Manager",
+      category: "Support",
+      imageSrc: "https://images.unsplash.com/photo-1573497491765-dccce02b29df?auto=format&fit=crop&q=80",
+      content: [
+        {
+          type: "paragraph",
+          text: "Wie Sie effektiven IT-Support für Remote-Mitarbeiter bereitstellen und die Produktivität in verteilten Arbeitsumgebungen aufrechterhalten können."
+        }
+      ],
       relatedPosts: []
     }
   };
   
-  return blogPosts[id as keyof typeof blogPosts];
+  return blogPosts[id];
 };
