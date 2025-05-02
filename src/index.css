@@ -158,8 +158,48 @@
     transform: translateY(-10px);
     transition: opacity 300ms, transform 300ms;
   }
+
+  /* Light mode specific styles */
+  :root:not(.dark) .glassmorphism {
+    @apply bg-white/90 border-blue-300/20 text-gray-800;
+  }
+
+  :root:not(.dark) .text-foreground {
+    @apply text-gray-800;
+  }
+
+  :root:not(.dark) .text-muted-foreground {
+    @apply text-gray-600;
+  }
+
+  /* Enhanced animations */
+  .fade-in {
+    @apply motion-safe:animate-fade-in;
+  }
+
+  .slide-in {
+    @apply motion-safe:animate-slide-in;
+  }
+
+  .bounce-in {
+    animation: bounceIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+
+  @keyframes bounceIn {
+    0% { 
+      opacity: 0;
+      transform: scale(0.3);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+  }
 }
 
+/* Calendar styles */
 .calendar-container .rdp {
   @apply glassmorphism border-blue-500/10 p-4;
 }
@@ -204,4 +244,53 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+
+  /* New animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-slide-in {
+    animation: slideIn 0.5s ease-out forwards;
+  }
+
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Dropdown improvements */
+.SelectContent {
+  @apply z-[100] bg-white dark:bg-gray-800 border border-blue-500/10 shadow-lg;
+  overflow: hidden;
 }

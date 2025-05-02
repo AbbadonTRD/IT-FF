@@ -83,3 +83,75 @@ export const AnimatedPage: React.FC<AnimatedElementProps> = ({
     </motion.div>
   );
 };
+
+// Enhanced animations for improved transitions
+export const FadeInUp: React.FC<AnimatedElementProps> = ({ 
+  children, 
+  className = "", 
+  delay = 0,
+  ...props 
+}) => {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ 
+        duration: 0.7, 
+        delay: delay * 0.1,
+        ease: [0.25, 0.1, 0.25, 1] 
+      }}
+      className={className}
+      {...props}
+    >
+      {children}
+    </motion.div>
+  );
+};
+
+export const SlideInRight: React.FC<AnimatedElementProps> = ({ 
+  children, 
+  className = "", 
+  delay = 0,
+  ...props 
+}) => {
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: 50 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ 
+        duration: 0.5, 
+        delay: delay * 0.1,
+        ease: "easeOut"
+      }}
+      className={className}
+      {...props}
+    >
+      {children}
+    </motion.div>
+  );
+};
+
+export const BounceFadeIn: React.FC<AnimatedElementProps> = ({ 
+  children, 
+  className = "", 
+  delay = 0,
+  ...props 
+}) => {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ 
+        type: "spring", 
+        stiffness: 300, 
+        damping: 15,
+        delay: delay * 0.1
+      }}
+      className={className}
+      {...props}
+    >
+      {children}
+    </motion.div>
+  );
+};
+
