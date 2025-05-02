@@ -14,16 +14,16 @@ const RemoteSupportOptions = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="bg-white/80 dark:bg-[#1c2139] p-6 rounded-xl flex flex-col items-center text-center border border-blue-300/50 dark:border-blue-500/10 shadow-md">
+        <div className="glassmorphism p-6 rounded-xl flex flex-col items-center text-center">
           <div className="w-16 h-16 mb-6 flex items-center justify-center">
             {/* Image removed */}
           </div>
-          <h3 className="text-xl font-semibold mb-4 text-gray-800 dark:text-white">TeamViewer</h3>
-          <p className="mb-6 text-gray-600 dark:text-gray-300">
+          <h3 className="text-xl font-semibold mb-4 text-foreground">TeamViewer</h3>
+          <p className="mb-6 text-muted-foreground">
             Sicheren Fernzugriff für schnelle Hilfe erlauben. TeamViewer ist eine sichere Software, die wir für den Remote-Support verwenden.
           </p>
           <Button 
-            className="flex items-center gap-2 w-full bg-blue-600 hover:bg-blue-700 text-white"
+            className="flex items-center gap-2 w-full"
             onClick={() => window.open("https://www.teamviewer.com/de/download/", "_blank")}
           >
             <Download size={16} />
@@ -32,16 +32,16 @@ const RemoteSupportOptions = () => {
           </Button>
         </div>
         
-        <div className="bg-white/80 dark:bg-[#1c2139] p-6 rounded-xl flex flex-col items-center text-center border border-blue-300/50 dark:border-blue-500/10 shadow-md">
+        <div className="glassmorphism p-6 rounded-xl flex flex-col items-center text-center">
           <div className="w-16 h-16 mb-6 flex items-center justify-center">
             {/* Image removed */}
           </div>
-          <h3 className="text-xl font-semibold mb-4 text-gray-800 dark:text-white">Splashtop SOS</h3>
-          <p className="mb-6 text-gray-600 dark:text-gray-300">
+          <h3 className="text-xl font-semibold mb-4 text-foreground">Splashtop SOS</h3>
+          <p className="mb-6 text-muted-foreground">
             Alternative Remote-Support-Lösung für schnelle und sichere Hilfe. Kein Konto erforderlich.
           </p>
           <Button 
-            className="flex items-center gap-2 w-full bg-blue-600 hover:bg-blue-700 text-white"
+            className="flex items-center gap-2 w-full"
             onClick={() => window.open("https://my.splashtop.eu/sos/packages/download/TP44XPWJXKZ5EU", "_blank")}
           >
             <Download size={16} />
@@ -51,14 +51,14 @@ const RemoteSupportOptions = () => {
         </div>
       </div>
       
-      <div className="mt-8 bg-white/80 dark:bg-[#1c2139] p-6 rounded-xl text-center border border-blue-300/50 dark:border-blue-500/10 shadow-md">
-        <h3 className="text-xl font-semibold mb-3 text-gray-800 dark:text-white">Direkter Support per Telefon</h3>
-        <p className="text-gray-600 dark:text-gray-300 mb-4">
+      <div className="mt-8 glassmorphism p-6 rounded-xl text-center">
+        <h3 className="text-xl font-semibold mb-3 text-foreground">Direkter Support per Telefon</h3>
+        <p className="text-muted-foreground mb-4">
           Falls Sie lieber telefonischen Support wünschen, können Sie uns direkt anrufen
         </p>
         <Button 
           variant="outline" 
-          className="flex items-center gap-2 mx-auto border-blue-500 text-gray-800 dark:text-white hover:bg-blue-600/20"
+          className="flex items-center gap-2 mx-auto border-blue-500 hover:bg-blue-600/20"
           onClick={() => window.location.href = "tel:+41123456789"}
         >
           <span className="text-lg font-semibold">+41 123 456 789</span>
