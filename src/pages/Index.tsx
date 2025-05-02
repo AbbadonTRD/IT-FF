@@ -1,3 +1,4 @@
+
 import React, { useEffect } from "react";
 import HeroSection from "@/components/HeroSection";
 import ServiceCard from "@/components/ServiceCard";
@@ -80,7 +81,7 @@ const Index = () => {
       <SectionDivider position="top" />
       
       {/* Service Types Section - With fixed background color */}
-      <section className="py-20 px-6 md:px-12" style={{ backgroundColor: "#232c3d" }}>
+      <section className="py-20 px-6 md:px-12 bg-[#232c3d]">
         <div className="max-w-7xl mx-auto">
           <FadeIn>
             <div className="text-center mb-12">
@@ -102,11 +103,13 @@ const Index = () => {
                 key={index}
                 delay={index}
               >
-                <div className="glassmorphism flex flex-col items-center justify-center py-8 px-4 text-center card-hover">
+                <div className="bg-white/10 backdrop-blur-sm flex flex-col items-center justify-center py-8 px-4 text-center card-hover rounded-xl border border-white/20">
                   <div className="text-blue-400 mb-4">
                     {service.icon}
                   </div>
-                  <h3 className="text-lg font-medium text-white">{service.name}</h3>
+                  <h3 className="text-lg font-medium text-white">
+                    {service.name}
+                  </h3>
                 </div>
               </ScaleIn>
             ))}
