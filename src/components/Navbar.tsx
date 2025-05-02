@@ -44,7 +44,7 @@ const Navbar = () => {
   return <nav className={cn('fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6 md:px-12', scrolled ? 'glassmorphism bg-opacity-80' : 'bg-transparent')}>
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <NavLink to="/" className="flex items-center">
-          <img alt="TechSOS Logo" className="h-14 w-auto object-contain" src="/lovable-uploads/44b47fe3-0576-4d00-bcff-f2040bfb52a1.png" />
+          <img alt="TechSOS Logo" className="h-14 w-auto object-contain" src="/lovable-uploads/0449c1c9-624d-45b2-b131-54e2cf29432c.png" />
         </NavLink>
 
         {/* Desktop Navigation */}
