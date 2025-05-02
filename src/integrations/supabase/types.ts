@@ -9,7 +9,78 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
-      [_ in never]: never
+      appointments: {
+        Row: {
+          appointment_date: string
+          created_at: string
+          details: string | null
+          email: string
+          id: string
+          location: string | null
+          name: string
+          phone: string
+          problem_type: string
+          service_type: string
+          status: string
+          time_slot: string
+        }
+        Insert: {
+          appointment_date: string
+          created_at?: string
+          details?: string | null
+          email: string
+          id?: string
+          location?: string | null
+          name: string
+          phone: string
+          problem_type: string
+          service_type: string
+          status?: string
+          time_slot: string
+        }
+        Update: {
+          appointment_date?: string
+          created_at?: string
+          details?: string | null
+          email?: string
+          id?: string
+          location?: string | null
+          name?: string
+          phone?: string
+          problem_type?: string
+          service_type?: string
+          status?: string
+          time_slot?: string
+        }
+        Relationships: []
+      }
+      available_slots: {
+        Row: {
+          created_at: string
+          day: string
+          id: string
+          slots_18_00: number
+          slots_19_00: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          day: string
+          id?: string
+          slots_18_00?: number
+          slots_19_00?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          day?: string
+          id?: string
+          slots_18_00?: number
+          slots_19_00?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

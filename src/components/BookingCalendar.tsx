@@ -7,6 +7,8 @@ import CalendarSection from './booking/CalendarSection';
 import ContactForm from './booking/ContactForm';
 import ServiceTypeSelection from './booking/ServiceTypeSelection';
 import RemoteSupportOptions from './booking/RemoteSupportOptions';
+import { createAppointment, AppointmentData } from '@/services/bookingService';
+import { supabase } from '@/integrations/supabase/client';
 
 const BookingCalendar = () => {
   const [currentStep, setCurrentStep] = useState<'service-type' | 'download-tools' | 'calendar'>('service-type');
@@ -14,6 +16,7 @@ const BookingCalendar = () => {
   const [date, setDate] = useState<Date | undefined>(undefined);
   const [timeSlot, setTimeSlot] = useState<string>('');
   const [problemType, setProblemType] = useState<string>('');
+  const [loading, setLoading] = useState<boolean>(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -27,7 +30,7 @@ const BookingCalendar = () => {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     if (!date || !timeSlot || !problemType) {
@@ -39,33 +42,65 @@ const BookingCalendar = () => {
       return;
     }
 
-    // Here you would normally send the data to your backend
-    console.log({
-      serviceType,
-      date: date ? format(date, 'yyyy-MM-dd') : '',
-      timeSlot,
-      problemType,
-      ...formData
-    });
+    setLoading(true);
+    
+    try {
+      // Format the date for storing in the database
+      const formattedDate = format(date, 'yyyy-MM-dd');
+      
+      // Prepare appointment data
+      const appointmentData: AppointmentData = {
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        location: serviceType === 'remote' ? 'Remote' : formData.location,
+        details: formData.details,
+        appointment_date: formattedDate,
+        time_slot: timeSlot,
+        problem_type: problemType,
+        service_type: serviceType
+      };
+      
+      // Create the appointment in Supabase
+      const { success, error } = await createAppointment(appointmentData);
+      
+      if (!success) {
+        throw new Error(error?.message || "Failed to create appointment");
+      }
+      
+      // Send email notification
+      await supabase.functions.invoke('send-booking-email', {
+        body: appointmentData,
+      });
+      
+      toast({
+        title: "Termin-Anfrage gesendet!",
+        description: `Wir werden Sie bald kontaktieren, um Ihren ${serviceType === 'remote' ? 'Remote-Support' : 'Vor-Ort'}-Termin für ${problemType} am ${format(date, 'dd. MMMM yyyy', { locale: de })} um ${timeSlot} zu bestätigen.`,
+      });
 
-    toast({
-      title: "Termin-Anfrage gesendet!",
-      description: `Wir werden Sie bald kontaktieren, um Ihren ${serviceType === 'remote' ? 'Remote-Support' : 'Vor-Ort'}-Termin für ${problemType} am ${format(date, 'dd. MMMM yyyy', { locale: de })} um ${timeSlot} zu bestätigen.`,
-    });
-
-    // Reset form
-    setCurrentStep('service-type');
-    setServiceType('');
-    setDate(undefined);
-    setTimeSlot('');
-    setProblemType('');
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      location: '',
-      details: ''
-    });
+      // Reset form
+      setCurrentStep('service-type');
+      setServiceType('');
+      setDate(undefined);
+      setTimeSlot('');
+      setProblemType('');
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        location: '',
+        details: ''
+      });
+    } catch (error) {
+      console.error("Error submitting booking:", error);
+      toast({
+        title: "Fehler",
+        description: "Es gab ein Problem bei der Übermittlung Ihrer Anfrage. Bitte versuchen Sie es später erneut.",
+        variant: "destructive"
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleServiceTypeNext = () => {
@@ -133,6 +168,7 @@ const BookingCalendar = () => {
         handleInputChange={handleInputChange}
         handleSubmit={handleSubmit}
         serviceType={serviceType}
+        loading={loading}
       />
     </div>
   );

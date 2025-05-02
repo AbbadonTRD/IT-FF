@@ -13,8 +13,9 @@ function Calendar({
   classNames,
   showOutsideDays = true,
   locale = de,
+  components,
   ...props
-}: CalendarProps & { locale?: any }) {
+}: CalendarProps & { locale?: any; components?: any }) {
   return (
     <DayPicker
       showOutsideDays={showOutsideDays}
@@ -57,6 +58,7 @@ function Calendar({
       components={{
         IconLeft: ({ ..._props }) => <ChevronLeft className="h-4 w-4" />,
         IconRight: ({ ..._props }) => <ChevronRight className="h-4 w-4" />,
+        ...components,
       }}
       {...props}
     />
