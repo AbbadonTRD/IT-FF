@@ -15,7 +15,7 @@ const Services = () => {
       icon: <Monitor size={32} />,
       title: "IT Support",
       description: "Umfassender IT-Support für Unternehmen und Privatpersonen. Wir beheben Hardware-Probleme, Software-Probleme und bieten allgemeine Fehlersuche, um Ihre Technologie reibungslos am Laufen zu halten.",
-      image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80",
+      image: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&q=80",
       features: [
         "Hardware-Diagnose und Reparatur",
         "Software-Fehlerbehebung",
@@ -30,7 +30,7 @@ const Services = () => {
       icon: <Shield size={32} />,
       title: "Netzwerklösungen",
       description: "Einrichtung, Wartung und Fehlerbehebung von Heim- und Unternehmensnetzwerken. Von einfacher WLAN-Optimierung bis hin zu komplexen Unternehmensnetzwerken sorgen wir für zuverlässige und sichere Konnektivität.",
-      image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80",
+      image: "https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&q=80",
       features: [
         "WLAN-Installation und Optimierung",
         "Netzwerksicherheitsbewertung",
