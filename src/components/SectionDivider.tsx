@@ -15,6 +15,11 @@ const SectionDivider = ({
   className,
   inverted = false
 }: SectionDividerProps) => {
+  // Use the appropriate image based on the position (top or bottom)
+  const imageSrc = position === 'top' 
+    ? '/lovable-uploads/027a5ba4-fcec-457a-a3cb-0bcb6df00a2e.png' 
+    : '/lovable-uploads/0d32a4b3-8ae1-4080-a6b3-1c932132c5a3.png';
+
   return (
     <div 
       className={cn(
@@ -24,20 +29,14 @@ const SectionDivider = ({
       )}
       style={{ color: fillColor }}
     >
-      <svg
-        preserveAspectRatio="none"
-        viewBox="0 0 1440 100"
-        xmlns="http://www.w3.org/2000/svg"
+      <img
+        src={imageSrc}
+        alt={`Section divider ${position}`}
         className={cn(
-          "w-full h-[50px] md:h-[100px]",
+          "w-full h-[50px] md:h-[100px] object-cover object-center",
           inverted ? "rotate-180" : ""
         )}
-        fill="currentColor"
-      >
-        <path
-          d="M0,0 L120,10 L240,50 L360,20 L480,60 L600,40 L720,70 L840,50 L960,30 L1080,60 L1200,30 L1320,70 L1440,40 L1440,100 L0,100 Z"
-        />
-      </svg>
+      />
     </div>
   );
 };
