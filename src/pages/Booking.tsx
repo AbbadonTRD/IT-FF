@@ -1,7 +1,6 @@
 
 import React, { useEffect } from "react";
 import BookingCalendar from "@/components/BookingCalendar";
-import RemoteSupportOptions from "@/components/booking/RemoteSupportOptions";
 import { Clock, CheckCircle, Headphones, MoveRight, Mail, Phone, Calendar, MessageSquare } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -81,23 +80,14 @@ const Booking = () => {
           </div>
         </div>
       </section>
-
-      {/* Remote Support integrated in booking funnel */}
-      <section className="py-16 px-6 md:px-12 bg-secondary/50">
-        <div className="max-w-7xl mx-auto">
-          <div className="glassmorphism dark:bg-[#131626] p-8">
-            <RemoteSupportOptions />
-          </div>
-        </div>
-      </section>
       
       {/* Booking Calendar */}
       <section className="py-16 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-foreground mb-2">Datum & Uhrzeit wählen</h2>
+            <h2 className="text-3xl font-bold text-foreground mb-2">Service-Typ & Termin wählen</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Wählen Sie aus unseren verfügbaren Terminen und teilen Sie uns Ihr Problem mit
+              Wählen Sie zwischen Vor-Ort-Service oder Remote-Support und buchen Sie einen passenden Termin
             </p>
           </div>
           

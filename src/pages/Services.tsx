@@ -14,45 +14,45 @@ const Services = () => {
       id: "it-support",
       icon: <Monitor size={32} />,
       title: "IT Support",
-      description: "Comprehensive IT support for both businesses and individuals. We handle hardware issues, software problems, and general troubleshooting to keep your technology running smoothly.",
+      description: "Umfassender IT-Support für Unternehmen und Privatpersonen. Wir beheben Hardware-Probleme, Software-Probleme und bieten allgemeine Fehlersuche, um Ihre Technologie reibungslos am Laufen zu halten.",
       image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80",
       features: [
-        "Hardware diagnostics and repair",
-        "Software troubleshooting",
-        "System optimization",
-        "Data recovery",
-        "Virus and malware removal",
-        "Remote support options available"
+        "Hardware-Diagnose und Reparatur",
+        "Software-Fehlerbehebung",
+        "Systemoptimierung",
+        "Datenwiederherstellung",
+        "Viren- und Malware-Entfernung",
+        "Fernwartungsoptionen verfügbar"
       ]
     },
     {
       id: "networking",
       icon: <Shield size={32} />,
-      title: "Network Solutions",
-      description: "Setup, maintenance, and troubleshooting of home and business networks. From simple Wi-Fi optimization to complex corporate networks, we ensure reliable and secure connectivity.",
+      title: "Netzwerklösungen",
+      description: "Einrichtung, Wartung und Fehlerbehebung von Heim- und Unternehmensnetzwerken. Von einfacher WLAN-Optimierung bis hin zu komplexen Unternehmensnetzwerken sorgen wir für zuverlässige und sichere Konnektivität.",
       image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80",
       features: [
-        "Wi-Fi installation and optimization",
-        "Network security assessment",
-        "Router and switch configuration",
-        "VPN setup",
-        "Network troubleshooting",
-        "Structured cabling solutions"
+        "WLAN-Installation und Optimierung",
+        "Netzwerksicherheitsbewertung",
+        "Router- und Switch-Konfiguration",
+        "VPN-Einrichtung",
+        "Netzwerk-Fehlerbehebung",
+        "Strukturierte Verkabelungslösungen"
       ]
     },
     {
       id: "pc-building",
       icon: <Cpu size={32} />,
-      title: "Custom PC Building",
-      description: "Custom-built computers tailored to your specific needs. Whether you need a high-end gaming PC, a workstation for professional applications, or a reliable office computer, we build it to your specifications.",
+      title: "Individueller PC-Bau",
+      description: "Maßgeschneiderte Computer, die auf Ihre spezifischen Bedürfnisse zugeschnitten sind. Egal, ob Sie einen High-End-Gaming-PC, eine Workstation für professionelle Anwendungen oder einen zuverlässigen Bürocomputer benötigen, wir bauen ihn nach Ihren Vorgaben.",
       image: "https://images.unsplash.com/photo-1587202372616-b43abea06c2a?auto=format&fit=crop&q=80",
       features: [
-        "Custom builds for any purpose",
-        "Component selection guidance",
-        "Performance optimization",
-        "Cooling solutions",
-        "Overclocking services",
-        "Ongoing support and maintenance"
+        "Individuelle Builds für jeden Zweck",
+        "Beratung zur Komponentenauswahl",
+        "Leistungsoptimierung",
+        "Kühllösungen",
+        "Übertaktungsservices",
+        "Fortlaufender Support und Wartung"
       ]
     }
   ];
@@ -60,33 +60,33 @@ const Services = () => {
   const additionalServices = [
     {
       icon: <Server size={24} />,
-      title: "Server Management",
-      description: "Setup and maintenance of business servers."
+      title: "Server-Management",
+      description: "Einrichtung und Wartung von Unternehmensservern."
     },
     {
       icon: <Code size={24} />,
-      title: "Software Development",
-      description: "Custom software solutions for business needs."
+      title: "Softwareentwicklung",
+      description: "Maßgeschneiderte Softwarelösungen für Unternehmen."
     },
     {
       icon: <HardDrive size={24} />,
-      title: "Data Backup & Recovery",
-      description: "Secure backup systems and data recovery services."
+      title: "Datensicherung & -wiederherstellung",
+      description: "Sichere Backup-Systeme und Datenwiederherstellungsdienste."
     },
     {
       icon: <Wrench size={24} />,
-      title: "Technical Consulting",
-      description: "Expert advice on technology decisions."
+      title: "Technische Beratung",
+      description: "Expertenberatung zu Technologieentscheidungen."
     },
     {
       icon: <Laptop size={24} />,
-      title: "Business IT Solutions",
-      description: "Comprehensive IT management for businesses."
+      title: "Business IT-Lösungen",
+      description: "Umfassendes IT-Management für Unternehmen."
     },
     {
       icon: <Shield size={24} />,
-      title: "Cybersecurity",
-      description: "Protection against digital threats and vulnerabilities."
+      title: "Cybersicherheit",
+      description: "Schutz vor digitalen Bedrohungen und Sicherheitslücken."
     }
   ];
 
@@ -100,15 +100,15 @@ const Services = () => {
         
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 animate-fade-in">Our Services</h1>
+            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 animate-fade-in">Unsere Dienstleistungen</h1>
             <p className="text-xl text-muted-foreground mb-8 animate-fade-in animation-delay-100">
-              Professional IT support and services for businesses and individuals. From technical support to custom PC building, network solutions, and more.
+              Professioneller IT-Support und Dienstleistungen für Unternehmen und Privatpersonen. Von technischem Support über individuellen PC-Bau und Netzwerklösungen bis hin zu weiteren Dienstleistungen.
             </p>
             <Link
               to="/booking"
               className="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 btn-glow animate-fade-in animation-delay-200"
             >
-              Get Support
+              Support erhalten
               <MoveRight className="ml-2 h-5 w-5" />
             </Link>
           </div>
@@ -119,9 +119,9 @@ const Services = () => {
       <section className="py-20 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-foreground mb-2">What We Offer</h2>
+            <h2 className="text-3xl font-bold text-foreground mb-2">Was wir anbieten</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Comprehensive IT solutions for all your technology needs
+              Umfassende IT-Lösungen für all Ihre Technologiebedürfnisse
             </p>
           </div>
           
@@ -152,7 +152,7 @@ const Services = () => {
                 <p className="text-muted-foreground mb-6">{service.description}</p>
                 
                 <div className="bg-secondary/50 rounded-xl p-6">
-                  <h4 className="text-lg font-medium text-foreground mb-4">What's Included:</h4>
+                  <h4 className="text-lg font-medium text-foreground mb-4">Das ist inklusive:</h4>
                   <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {service.features.map((feature, idx) => (
                       <li key={idx} className="flex items-start">
@@ -176,9 +176,9 @@ const Services = () => {
       <section className="py-20 px-6 md:px-12 bg-secondary/50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-foreground mb-2">Additional Services</h2>
+            <h2 className="text-3xl font-bold text-foreground mb-2">Zusätzliche Dienstleistungen</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Specialized IT solutions to meet your specific needs
+              Spezialisierte IT-Lösungen für Ihre spezifischen Anforderungen
             </p>
           </div>
           
@@ -208,23 +208,23 @@ const Services = () => {
         
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="glassmorphism p-8 md:p-12 text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Need Technical Help?</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Benötigen Sie technische Hilfe?</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto mb-8">
-              Our team of experienced IT professionals is ready to solve your technology problems quickly and efficiently.
+              Unser Team erfahrener IT-Experten ist bereit, Ihre technischen Probleme schnell und effizient zu lösen.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 to="/booking"
                 className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 flex items-center justify-center btn-glow"
               >
-                Contact Us
+                Kontaktieren Sie uns
                 <MoveRight className="ml-2 h-5 w-5" />
               </Link>
               <Link
                 to="/references"
                 className="bg-transparent border border-blue-600 text-blue-600 dark:text-blue-400 hover:bg-blue-500/10 font-medium py-3 px-8 rounded-lg transition-all duration-300 flex items-center justify-center"
               >
-                View Our References
+                Unsere Referenzen ansehen
               </Link>
             </div>
           </div>

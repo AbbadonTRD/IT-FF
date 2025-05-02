@@ -15,12 +15,14 @@ interface ContactFormProps {
   };
   handleInputChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
   handleSubmit: (e: React.FormEvent) => void;
+  serviceType?: string;
 }
 
 const ContactForm: React.FC<ContactFormProps> = ({ 
   formData, 
   handleInputChange, 
-  handleSubmit 
+  handleSubmit,
+  serviceType 
 }) => {
   return (
     <div className="glassmorphism p-6 animate-fade-in animation-delay-100">
@@ -67,17 +69,19 @@ const ContactForm: React.FC<ContactFormProps> = ({
           />
         </div>
         
-        <div>
-          <label htmlFor="location" className="block text-foreground mb-1">Adresse</label>
-          <Input
-            id="location"
-            name="location"
-            value={formData.location}
-            onChange={handleInputChange}
-            required
-            className="bg-input border-blue-500/50"
-          />
-        </div>
+        {serviceType !== 'remote' && (
+          <div>
+            <label htmlFor="location" className="block text-foreground mb-1">Adresse</label>
+            <Input
+              id="location"
+              name="location"
+              value={formData.location}
+              onChange={handleInputChange}
+              required
+              className="bg-input border-blue-500/50"
+            />
+          </div>
+        )}
         
         <div>
           <label htmlFor="details" className="block text-foreground mb-1">Problem Details</label>

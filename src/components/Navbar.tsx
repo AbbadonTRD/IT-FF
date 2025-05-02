@@ -36,6 +36,10 @@ const Navbar = () => {
     { name: 'Termin buchen', path: '/booking' },
   ];
 
+  const closeMenu = () => {
+    setIsOpen(false);
+  };
+
   return (
     <nav
       className={cn(
@@ -77,6 +81,7 @@ const Navbar = () => {
           <button
             className="text-foreground hover:text-blue-400 transition-colors"
             onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? "Menü schließen" : "Menü öffnen"}
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -97,6 +102,14 @@ const Navbar = () => {
         }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
       >
+        <button
+          className="absolute top-6 right-6 text-foreground hover:text-blue-400 transition-colors"
+          onClick={closeMenu}
+          aria-label="Menü schließen"
+        >
+          <X size={24} />
+        </button>
+        
         <div className="flex flex-col space-y-4">
           {navLinks.map((link) => (
             <NavLink
@@ -108,6 +121,7 @@ const Navbar = () => {
                   isActive && 'text-blue-500'
                 )
               }
+              onClick={closeMenu}
             >
               {link.name}
             </NavLink>
