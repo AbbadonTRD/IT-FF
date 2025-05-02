@@ -53,7 +53,7 @@ const Blog = () => {
       />
       
       {/* Section Divider */}
-      <SectionDivider position="bottom" className="text-secondary/50" />
+      <SectionDivider position="bottom" />
       
       {/* Loading State or Blog Posts List */}
       {isLoading ? (
@@ -84,7 +84,7 @@ const Blog = () => {
       )}
       
       {/* Section Divider before Newsletter */}
-      <SectionDivider position="top" className="text-background" />
+      <SectionDivider position="top" />
       
       {/* Newsletter Section */}
       <NewsletterSection />

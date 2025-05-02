@@ -116,7 +116,7 @@ const Services = () => {
       </section>
 
       {/* Section Divider */}
-      <SectionDivider position="bottom" className="text-secondary/50" />
+      <SectionDivider position="bottom" />
 
       {/* Main Services */}
       <section className="py-20 px-6 md:px-12">
@@ -176,7 +176,7 @@ const Services = () => {
       </section>
       
       {/* Section Divider - Top of Additional Services */}
-      <SectionDivider position="top" className="text-secondary/50" />
+      <SectionDivider position="top" />
       
       {/* Additional Services */}
       <section className="py-20 px-6 md:px-12 bg-secondary/50">
@@ -207,7 +207,7 @@ const Services = () => {
       </section>
       
       {/* Section Divider - Bottom of Additional Services */}
-      <SectionDivider position="bottom" className="text-secondary/50" />
+      <SectionDivider position="bottom" />
       
       {/* CTA Section */}
       <section className="py-20 px-6 md:px-12 relative overflow-hidden">

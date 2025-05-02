@@ -11,6 +11,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getBlogPostBySlug, getAllBlogPosts } from "@/services/contentfulService";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
+import SectionDivider from "@/components/SectionDivider";
 
 const BlogDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -90,6 +91,8 @@ const BlogDetail: React.FC = () => {
 
   return (
     <div className="pt-32 pb-16">
+      <SectionDivider position="top" />
+      
       {/* Back button */}
       <div className="max-w-4xl mx-auto px-6 md:px-12 mb-8">
         <Link 
@@ -121,6 +124,8 @@ const BlogDetail: React.FC = () => {
           <RelatedPosts posts={relatedPosts} ids={post.relatedPosts} />
         )}
       </article>
+      
+      <SectionDivider position="bottom" />
     </div>
   );
 };
