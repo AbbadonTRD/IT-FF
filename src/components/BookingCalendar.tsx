@@ -13,18 +13,19 @@ import {
 } from '@/components/ui/select';
 import { CalendarClock, MessageSquare } from 'lucide-react';
 import { format } from 'date-fns';
+import { de } from 'date-fns/locale';
 import { toast } from '@/hooks/use-toast';
 
 const availableTimeSlots = [
-  '9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM',
-  '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM',
-  '5:00 PM', '6:00 PM', '7:00 PM'
+  '9:00 Uhr', '10:00 Uhr', '11:00 Uhr', '12:00 Uhr',
+  '13:00 Uhr', '14:00 Uhr', '15:00 Uhr', '16:00 Uhr',
+  '17:00 Uhr', '18:00 Uhr', '19:00 Uhr'
 ];
 
 const eventTypes = [
-  'Concert', 'Corporate Event', 'Wedding', 'Birthday Party',
-  'Festival', 'Conference', 'Club Night', 'Private Party',
-  'Other'
+  'PC Problem', 'Netzwerkstörung', 'Software Installation', 'Hardware Reparatur',
+  'Virenentfernung', 'Datenrettung', 'Smart Home Setup', 'Allgemeine Beratung',
+  'Andere'
 ];
 
 const BookingCalendar = () => {
@@ -49,8 +50,8 @@ const BookingCalendar = () => {
     
     if (!date || !timeSlot || !eventType) {
       toast({
-        title: "Missing information",
-        description: "Please select a date, time slot, and event type",
+        title: "Fehlende Informationen",
+        description: "Bitte wählen Sie ein Datum, eine Uhrzeit und einen Support-Typ",
         variant: "destructive"
       });
       return;
@@ -65,8 +66,8 @@ const BookingCalendar = () => {
     });
 
     toast({
-      title: "Booking request submitted!",
-      description: `We'll contact you soon to confirm your ${eventType} on ${format(date, 'MMMM dd, yyyy')} at ${timeSlot}.`,
+      title: "Termin-Anfrage gesendet!",
+      description: `Wir werden Sie bald kontaktieren, um Ihren ${eventType}-Termin am ${format(date, 'dd. MMMM yyyy', { locale: de })} um ${timeSlot} zu bestätigen.`,
     });
 
     // Reset form
@@ -86,8 +87,8 @@ const BookingCalendar = () => {
     <div className="grid gap-8 md:grid-cols-2">
       <div className="glassmorphism p-6 animate-fade-in">
         <div className="flex items-center space-x-2 mb-4">
-          <CalendarClock className="h-5 w-5 text-psyco-green-DEFAULT" />
-          <h3 className="text-xl font-medium">Select Date & Time</h3>
+          <CalendarClock className="h-5 w-5 text-blue-500" />
+          <h3 className="text-xl font-medium">Datum & Uhrzeit wählen</h3>
         </div>
         
         <div className="calendar-container pointer-events-auto">
@@ -95,18 +96,19 @@ const BookingCalendar = () => {
             mode="single"
             selected={date}
             onSelect={setDate}
+            locale={de}
             disabled={(date) => date < new Date() || date > new Date(new Date().setMonth(new Date().getMonth() + 6))}
-            className="rounded-md border border-psyco-green-muted/50 bg-psyco-black-card"
+            className="rounded-md border border-blue-500/50 bg-background"
           />
         </div>
         
         <div className="mt-6">
-          <label className="block text-gray-300 mb-2">Select Time Slot</label>
+          <label className="block text-foreground mb-2">Uhrzeit wählen</label>
           <Select value={timeSlot} onValueChange={setTimeSlot}>
-            <SelectTrigger className="bg-psyco-black-DEFAULT border-psyco-green-muted/50">
-              <SelectValue placeholder="Select a time slot" />
+            <SelectTrigger className="bg-background border-blue-500/50">
+              <SelectValue placeholder="Wählen Sie eine Uhrzeit" />
             </SelectTrigger>
-            <SelectContent className="bg-psyco-black-light border-psyco-green-muted/50">
+            <SelectContent className="bg-popover border-blue-500/50">
               {availableTimeSlots.map(time => (
                 <SelectItem key={time} value={time}>{time}</SelectItem>
               ))}
@@ -115,12 +117,12 @@ const BookingCalendar = () => {
         </div>
         
         <div className="mt-4">
-          <label className="block text-gray-300 mb-2">Event Type</label>
+          <label className="block text-foreground mb-2">Support-Typ</label>
           <Select value={eventType} onValueChange={setEventType}>
-            <SelectTrigger className="bg-psyco-black-DEFAULT border-psyco-green-muted/50">
-              <SelectValue placeholder="Select event type" />
+            <SelectTrigger className="bg-background border-blue-500/50">
+              <SelectValue placeholder="Wählen Sie einen Support-Typ" />
             </SelectTrigger>
-            <SelectContent className="bg-psyco-black-light border-psyco-green-muted/50">
+            <SelectContent className="bg-popover border-blue-500/50">
               {eventTypes.map(type => (
                 <SelectItem key={type} value={type}>{type}</SelectItem>
               ))}
@@ -131,25 +133,25 @@ const BookingCalendar = () => {
       
       <div className="glassmorphism p-6 animate-fade-in animation-delay-100">
         <div className="flex items-center space-x-2 mb-4">
-          <MessageSquare className="h-5 w-5 text-psyco-green-DEFAULT" />
-          <h3 className="text-xl font-medium">Contact Information</h3>
+          <MessageSquare className="h-5 w-5 text-blue-500" />
+          <h3 className="text-xl font-medium">Kontaktinformationen</h3>
         </div>
         
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="name" className="block text-gray-300 mb-1">Name</label>
+            <label htmlFor="name" className="block text-foreground mb-1">Name</label>
             <Input
               id="name"
               name="name"
               value={formData.name}
               onChange={handleInputChange}
               required
-              className="bg-psyco-black-light border-psyco-green-muted/50"
+              className="bg-input border-blue-500/50"
             />
           </div>
           
           <div>
-            <label htmlFor="email" className="block text-gray-300 mb-1">Email</label>
+            <label htmlFor="email" className="block text-foreground mb-1">E-Mail</label>
             <Input
               id="email"
               name="email"
@@ -157,52 +159,52 @@ const BookingCalendar = () => {
               value={formData.email}
               onChange={handleInputChange}
               required
-              className="bg-psyco-black-light border-psyco-green-muted/50"
+              className="bg-input border-blue-500/50"
             />
           </div>
           
           <div>
-            <label htmlFor="phone" className="block text-gray-300 mb-1">Phone</label>
+            <label htmlFor="phone" className="block text-foreground mb-1">Telefon</label>
             <Input
               id="phone"
               name="phone"
               value={formData.phone}
               onChange={handleInputChange}
               required
-              className="bg-psyco-black-light border-psyco-green-muted/50"
+              className="bg-input border-blue-500/50"
             />
           </div>
           
           <div>
-            <label htmlFor="location" className="block text-gray-300 mb-1">Event Location</label>
+            <label htmlFor="location" className="block text-foreground mb-1">Adresse</label>
             <Input
               id="location"
               name="location"
               value={formData.location}
               onChange={handleInputChange}
               required
-              className="bg-psyco-black-light border-psyco-green-muted/50"
+              className="bg-input border-blue-500/50"
             />
           </div>
           
           <div>
-            <label htmlFor="details" className="block text-gray-300 mb-1">Event Details</label>
+            <label htmlFor="details" className="block text-foreground mb-1">Problem Details</label>
             <Textarea
               id="details"
               name="details"
               rows={3}
               value={formData.details}
               onChange={handleInputChange}
-              className="bg-psyco-black-light border-psyco-green-muted/50"
-              placeholder="Please provide any specific requirements or details about your event"
+              className="bg-input border-blue-500/50"
+              placeholder="Bitte beschreiben Sie Ihr Problem oder Ihre Anforderungen"
             />
           </div>
           
           <Button 
             type="submit" 
-            className="w-full bg-psyco-green-DEFAULT hover:bg-psyco-green-dark transition-colors"
+            className="w-full bg-blue-600 hover:bg-blue-700 transition-colors"
           >
-            Request Booking
+            Termin anfragen
           </Button>
         </form>
       </div>
