@@ -43,6 +43,7 @@ export const getBlogPostById = (id: string): BlogPost | undefined => {
         },
         {
           type: "list",
+          text: "Main Stack Components:",
           items: [
             "4 x Horn-loaded mid-high cabinets with compression drivers",
             "2 x Horn-loaded low-mid cabinets",
@@ -65,6 +66,7 @@ export const getBlogPostById = (id: string): BlogPost | undefined => {
         },
         {
           type: "list",
+          text: "Solutions Implemented:",
           items: [
             "Carefully positioning the speakers to minimize unwanted reflections",
             "Implementing precise time alignment between all components",
