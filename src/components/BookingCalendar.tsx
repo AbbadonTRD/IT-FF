@@ -5,8 +5,12 @@ import { de } from 'date-fns/locale';
 import { toast } from '@/hooks/use-toast';
 import CalendarSection from './booking/CalendarSection';
 import ContactForm from './booking/ContactForm';
+import ServiceTypeSelection from './booking/ServiceTypeSelection';
+import RemoteSupportOptions from './booking/RemoteSupportOptions';
 
 const BookingCalendar = () => {
+  const [currentStep, setCurrentStep] = useState<'service-type' | 'download-tools' | 'calendar'>('service-type');
+  const [serviceType, setServiceType] = useState<string>('');
   const [date, setDate] = useState<Date | undefined>(undefined);
   const [timeSlot, setTimeSlot] = useState<string>('');
   const [problemType, setProblemType] = useState<string>('');
@@ -37,6 +41,7 @@ const BookingCalendar = () => {
 
     // Here you would normally send the data to your backend
     console.log({
+      serviceType,
       date: date ? format(date, 'yyyy-MM-dd') : '',
       timeSlot,
       problemType,
@@ -45,10 +50,12 @@ const BookingCalendar = () => {
 
     toast({
       title: "Termin-Anfrage gesendet!",
-      description: `Wir werden Sie bald kontaktieren, um Ihren ${problemType}-Termin am ${format(date, 'dd. MMMM yyyy', { locale: de })} um ${timeSlot} zu bestätigen.`,
+      description: `Wir werden Sie bald kontaktieren, um Ihren ${serviceType === 'remote' ? 'Remote-Support' : 'Vor-Ort'}-Termin für ${problemType} am ${format(date, 'dd. MMMM yyyy', { locale: de })} um ${timeSlot} zu bestätigen.`,
     });
 
     // Reset form
+    setCurrentStep('service-type');
+    setServiceType('');
     setDate(undefined);
     setTimeSlot('');
     setProblemType('');
@@ -60,6 +67,55 @@ const BookingCalendar = () => {
       details: ''
     });
   };
+
+  const handleServiceTypeNext = () => {
+    if (serviceType === 'remote') {
+      setCurrentStep('download-tools');
+    } else {
+      setCurrentStep('calendar');
+    }
+  };
+
+  const handleToolsDownloadNext = () => {
+    setCurrentStep('calendar');
+  };
+
+  // Show different components based on the current step
+  if (currentStep === 'service-type') {
+    return (
+      <div className="max-w-2xl mx-auto">
+        <ServiceTypeSelection 
+          selectedType={serviceType}
+          setSelectedType={setServiceType}
+          onContinue={handleServiceTypeNext}
+        />
+      </div>
+    );
+  }
+
+  if (currentStep === 'download-tools') {
+    return (
+      <div className="max-w-4xl mx-auto">
+        <div className="glassmorphism p-6">
+          <h3 className="text-xl font-medium text-foreground mb-4">Remote-Support Tools herunterladen</h3>
+          <p className="text-muted-foreground mb-6">
+            Um den Remote-Support zu ermöglichen, laden Sie bitte eine der folgenden Anwendungen herunter:
+          </p>
+          
+          <RemoteSupportOptions />
+          
+          <div className="mt-6">
+            <button
+              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-lg transition-colors"
+              onClick={handleToolsDownloadNext}
+            >
+              Ich habe die Software installiert, weiter zum Terminbuchen
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="grid gap-8 md:grid-cols-2">
@@ -76,6 +132,7 @@ const BookingCalendar = () => {
         formData={formData}
         handleInputChange={handleInputChange}
         handleSubmit={handleSubmit}
+        serviceType={serviceType}
       />
     </div>
   );

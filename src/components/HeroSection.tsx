@@ -1,6 +1,6 @@
 
 import React, { useEffect, useRef } from 'react';
-import { MoveRight, Sparkles, Laptop, Shield, Phone } from 'lucide-react';
+import { MoveRight, Sparkles, Laptop, Shield } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { FadeIn, SlideIn } from './ui/animated-element';
 import { motion } from 'framer-motion';
@@ -128,37 +128,6 @@ const HeroSection = () => {
                 alt="IT Support Team" 
                 className="w-full h-full object-contain rounded-xl"
               />
-              
-              <motion.div 
-                className="absolute -top-6 -right-6 bg-blue-500 rounded-full p-3 shadow-lg"
-                animate={{ 
-                  rotate: [0, 10, 0],
-                  scale: [1, 1.05, 1]
-                }}
-                transition={{
-                  repeat: Infinity,
-                  duration: 3,
-                  ease: "easeInOut"
-                }}
-              >
-                <Phone className="h-6 w-6 text-white" />
-              </motion.div>
-              
-              <motion.div 
-                className="absolute -bottom-4 left-10 bg-white dark:bg-blue-900 rounded-xl p-4 shadow-lg"
-                animate={{ 
-                  x: [0, 5, 0],
-                }}
-                transition={{
-                  repeat: Infinity,
-                  duration: 4,
-                  ease: "easeInOut"
-                }}
-              >
-                <p className="font-medium text-sm">
-                  +41 123 456 789
-                </p>
-              </motion.div>
             </div>
           </motion.div>
         </FadeIn>

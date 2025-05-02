@@ -16,7 +16,7 @@ const Footer = () => {
               </h2>
             </div>
             <p className="text-muted-foreground max-w-md">
-              Professional IT support services for businesses and individuals. Solving technology problems quickly and efficiently.
+              Professioneller IT-Support für Unternehmen und Privatpersonen. Wir lösen technische Probleme schnell und effizient.
             </p>
             <div className="flex space-x-4 pt-2">
               <a 
@@ -49,7 +49,7 @@ const Footer = () => {
           {/* Quick Links */}
           <div>
             <h3 className="text-foreground font-medium mb-4 pb-2 border-b border-border">
-              Quick Links
+              Schnellzugriff
             </h3>
             <ul className="space-y-2">
               <li>
@@ -57,7 +57,7 @@ const Footer = () => {
                   to="/" 
                   className="text-muted-foreground hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                 >
-                  Home
+                  Startseite
                 </NavLink>
               </li>
               <li>
@@ -65,7 +65,7 @@ const Footer = () => {
                   to="/services" 
                   className="text-muted-foreground hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                 >
-                  Services
+                  Dienstleistungen
                 </NavLink>
               </li>
               <li>
@@ -81,7 +81,7 @@ const Footer = () => {
                   to="/references" 
                   className="text-muted-foreground hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                 >
-                  References
+                  Referenzen
                 </NavLink>
               </li>
               <li>
@@ -89,7 +89,7 @@ const Footer = () => {
                   to="/booking" 
                   className="text-muted-foreground hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                 >
-                  Booking
+                  Termin buchen
                 </NavLink>
               </li>
             </ul>
@@ -98,7 +98,7 @@ const Footer = () => {
           {/* Contact Info */}
           <div>
             <h3 className="text-foreground font-medium mb-4 pb-2 border-b border-border">
-              Contact Us
+              Kontakt
             </h3>
             <ul className="space-y-4">
               <li className="flex items-center space-x-3 text-muted-foreground">
@@ -111,7 +111,7 @@ const Footer = () => {
               </li>
               <li className="flex items-start space-x-3 text-muted-foreground">
                 <MapPin size={16} className="text-blue-600 dark:text-blue-400 mt-1" />
-                <span>Bahnhofstrasse 123, 8001 Zürich, Switzerland</span>
+                <span>Bahnhofstrasse 123, 8500 Frauenfeld, Schweiz</span>
               </li>
             </ul>
           </div>
@@ -119,14 +119,14 @@ const Footer = () => {
 
         <div className="border-t border-border mt-12 pt-6 flex flex-col md:flex-row justify-between items-center">
           <p className="text-muted-foreground text-sm">
-            © {new Date().getFullYear()} TechSOS. All rights reserved.
+            © {new Date().getFullYear()} TechSOS. Alle Rechte vorbehalten.
           </p>
           <div className="flex space-x-6 mt-4 md:mt-0">
             <a href="#" className="text-muted-foreground hover:text-blue-600 dark:hover:text-blue-400 text-sm transition-colors">
-              Privacy Policy
+              Datenschutzerklärung
             </a>
             <a href="#" className="text-muted-foreground hover:text-blue-600 dark:hover:text-blue-400 text-sm transition-colors">
-              Terms of Service
+              Nutzungsbedingungen
             </a>
           </div>
         </div>
