@@ -78,7 +78,7 @@ export const createAppointment = async (appointmentData: AppointmentData): Promi
         slot_field: slotField
       };
       
-      // Fix: Call RPC without specifying a return type constraint
+      // Use generic function type inference instead of explicit type parameters
       const { error: slotError } = await supabase.rpc('decrement_slot', params);
       
       if (slotError) {
