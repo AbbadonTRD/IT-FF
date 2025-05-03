@@ -22,12 +22,6 @@ export interface AppointmentData {
   service_type: string;
 }
 
-// Interface for slot decrement parameters
-interface DecrementSlotParams {
-  slot_day: string;
-  slot_field: string;
-}
-
 // Get all available slots
 export const getAvailableSlots = async (): Promise<AvailableSlot[]> => {
   try {
