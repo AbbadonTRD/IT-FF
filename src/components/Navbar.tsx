@@ -57,7 +57,7 @@ const Navbar = () => {
 
   return (
     <nav className={cn('fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6 md:px-12', 
-      scrolled ? 'glassmorphism bg-opacity-80 shadow-md' : 'bg-transparent'
+      scrolled ? 'bg-background shadow-md' : 'bg-background/80 backdrop-blur-md'
     )}>
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <NavLink to="/" className="flex items-center">
@@ -107,7 +107,7 @@ const Navbar = () => {
       <AnimatePresence>
         {isOpen && (
           <motion.div 
-            className="fixed inset-0 z-40 bg-background/95 dark:bg-background/98 backdrop-blur-md pt-24 px-8 md:hidden"
+            className="fixed inset-0 z-40 bg-background pt-24 px-8 md:hidden"
             initial={{ x: "100%", opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: "100%", opacity: 0 }}
