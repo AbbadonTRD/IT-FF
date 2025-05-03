@@ -35,7 +35,7 @@ const PrivacyPolicy = () => {
             <p className="text-muted-foreground">
               Diese Datenschutzerklärung informiert Sie darüber, wie LocalSupport (Frauenfeld) Ihre 
               personenbezogenen Daten erfasst, verarbeitet und schützt. Wir nehmen den Schutz 
-              Ihrer Daten sehr ernst und behandeln diese gemäß den geltenden Datenschutzgesetzen.
+              Ihrer Daten sehr ernst und behandeln diese gemäss den geltenden Datenschutzgesetzen.
             </p>
           </div>
           
@@ -135,7 +135,7 @@ const PrivacyPolicy = () => {
                 </div>
                 <div className="bg-secondary/30 p-4 rounded-md">
                   <h5 className="font-medium text-foreground">Beschwerderecht</h5>
-                  <p className="text-muted-foreground text-sm">Sie haben das Recht, sich bei einer Aufsichtsbehörde zu beschweren, wenn Sie der Ansicht sind, dass die Verarbeitung Ihrer Daten gegen die DSGVO verstößt.</p>
+                  <p className="text-muted-foreground text-sm">Sie haben das Recht, sich bei einer Aufsichtsbehörde zu beschweren, wenn Sie der Ansicht sind, dass die Verarbeitung Ihrer Daten gegen die DSGVO verstösst.</p>
                 </div>
               </div>
               
@@ -154,8 +154,8 @@ const PrivacyPolicy = () => {
               </p>
               <p>
                 Sie können Ihren Browser so einstellen, dass Sie über das Setzen von Cookies informiert werden und Cookies 
-                nur im Einzelfall erlauben, die Annahme von Cookies für bestimmte Fälle oder generell ausschließen sowie 
-                das automatische Löschen der Cookies beim Schließen des Browser aktivieren. Bei der Deaktivierung von 
+                nur im Einzelfall erlauben, die Annahme von Cookies für bestimmte Fälle oder generell ausschliessen sowie 
+                das automatische Löschen der Cookies beim Schliessen des Browser aktivieren. Bei der Deaktivierung von 
                 Cookies kann die Funktionalität dieser Website eingeschränkt sein.
               </p>
             </TabsContent>

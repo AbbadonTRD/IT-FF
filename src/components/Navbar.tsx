@@ -96,7 +96,7 @@ const Navbar = () => {
           <button 
             className="text-foreground hover:text-blue-400 transition-colors" 
             onClick={() => setIsOpen(!isOpen)}
-            aria-label={isOpen ? "Menü schließen" : "Menü öffnen"}
+            aria-label={isOpen ? "Menü schliessen" : "Menü öffnen"}
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -117,7 +117,7 @@ const Navbar = () => {
         <button 
           className="absolute top-6 right-6 text-foreground hover:text-blue-400 transition-colors" 
           onClick={closeMenu}
-          aria-label="Menü schließen"
+          aria-label="Menü schliessen"
         >
           <X size={24} />
         </button>

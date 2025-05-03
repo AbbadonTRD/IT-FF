@@ -45,7 +45,7 @@ const Services = () => {
       id: "pc-building",
       icon: <Cpu size={32} />,
       title: "Individueller PC-Bau",
-      description: "Maßgeschneiderte Computer, die auf Ihre spezifischen Bedürfnisse zugeschnitten sind. Egal, ob Sie einen High-End-Gaming-PC, eine Workstation für professionelle Anwendungen oder einen zuverlässigen Bürocomputer benötigen, wir bauen ihn nach Ihren Vorgaben.",
+      description: "Masgeschneiderte Computer, die auf Ihre spezifischen Bedürfnisse zugeschnitten sind. Egal, ob Sie einen High-End-Gaming-PC, eine Workstation für professionelle Anwendungen oder einen zuverlässigen Bürocomputer benötigen, wir bauen ihn nach Ihren Vorgaben.",
       image: "https://images.unsplash.com/photo-1587202372616-b43abea06c2a?auto=format&fit=crop&q=80",
       features: [
         "Individuelle Builds für jeden Zweck",
@@ -67,7 +67,7 @@ const Services = () => {
     {
       icon: <Code size={24} />,
       title: "Softwareentwicklung",
-      description: "Maßgeschneiderte Softwarelösungen für Unternehmen."
+      description: "Masgeschneiderte Softwarelösungen für Unternehmen."
     },
     {
       icon: <HardDrive size={24} />,
