@@ -66,13 +66,10 @@ export const createAppointment = async (appointmentData: AppointmentData): Promi
     
     // Update available slots if we have a valid slot field
     if (slotField) {
-      // Fix: properly type the RPC parameters
+      // Fix the TypeScript error by properly typing the RPC parameters
       const { error: slotError } = await supabase.rpc('decrement_slot', {
         slot_day: appointmentData.appointment_date,
         slot_field: slotField
-      } as {
-        slot_day: string;
-        slot_field: string;
       });
       
       if (slotError) {
