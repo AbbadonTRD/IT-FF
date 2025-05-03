@@ -1,6 +1,8 @@
+
 import React from 'react';
 import { Download, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+
 const RemoteSupportOptions = () => {
   return <div className="py-8">
       <div className="text-center mb-8">
@@ -22,11 +24,13 @@ const RemoteSupportOptions = () => {
           <p className="mb-6 text-muted-foreground">
             Sicheren Fernzugriff für schnelle Hilfe erlauben. TeamViewer ist eine sichere Software, die wir für den Remote-Support verwenden.
           </p>
-          <Button className="flex items-center gap-2 w-full" onClick={() => window.open("https://www.teamviewer.com/de/download/", "_blank")}>
-            <Download size={16} />
-            TeamViewer herunterladen
-            <ExternalLink size={14} className="ml-1" />
-          </Button>
+          <div className="mt-auto w-full">
+            <Button className="flex items-center gap-2 w-full" onClick={() => window.open("https://www.teamviewer.com/de/download/", "_blank")}>
+              <Download size={16} />
+              TeamViewer herunterladen
+              <ExternalLink size={14} className="ml-1" />
+            </Button>
+          </div>
         </div>
         
         <div className="glassmorphism p-6 rounded-xl flex flex-col items-center text-center">
@@ -40,11 +44,13 @@ const RemoteSupportOptions = () => {
           <p className="mb-6 text-muted-foreground">
             Alternative Remote-Support-Lösung für schnelle und sichere Hilfe. Kein Konto erforderlich.
           </p>
-          <Button className="flex items-center gap-2 w-full" onClick={() => window.open("https://my.splashtop.eu/sos/packages/download/TP44XPWJXKZ5EU", "_blank")}>
-            <Download size={16} />
-            Splashtop SOS herunterladen
-            <ExternalLink size={14} className="ml-1" />
-          </Button>
+          <div className="mt-auto w-full">
+            <Button className="flex items-center gap-2 w-full" onClick={() => window.open("https://my.splashtop.eu/sos/packages/download/TP44XPWJXKZ5EU", "_blank")}>
+              <Download size={16} />
+              Splashtop SOS herunterladen
+              <ExternalLink size={14} className="ml-1" />
+            </Button>
+          </div>
         </div>
       </div>
       
@@ -59,4 +65,5 @@ const RemoteSupportOptions = () => {
       </div>
     </div>;
 };
+
 export default RemoteSupportOptions;
