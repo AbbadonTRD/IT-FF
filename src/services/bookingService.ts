@@ -1,3 +1,4 @@
+
 import { supabase } from "@/integrations/supabase/client";
 
 // Interface for available slots
@@ -19,6 +20,12 @@ export interface AppointmentData {
   time_slot: string;
   problem_type: string;
   service_type: string;
+}
+
+// Interface for slot decrement parameters
+interface DecrementSlotParams {
+  slot_day: string;
+  slot_field: string;
 }
 
 // Get all available slots
@@ -65,15 +72,33 @@ export const createAppointment = async (appointmentData: AppointmentData): Promi
     
     // Update available slots if we have a valid slot field
     if (slotField) {
-      // Fix: Use the RPC call without type parameters, let TypeScript infer types
-      const { error: slotError } = await supabase.rpc('decrement_slot', {
-        slot_day: appointmentData.appointment_date,
-        slot_field: slotField
-      });
+      // Use direct update instead of RPC to avoid TypeScript issues
+      // First get current slot value
+      const { data: slotData, error: fetchError } = await supabase
+        .from('available_slots')
+        .select(slotField)
+        .eq('day', appointmentData.appointment_date)
+        .single();
       
-      if (slotError) {
-        console.error("Error updating available slot:", slotError);
-        // We don't return error here as the appointment was already created
+      if (fetchError) {
+        console.error("Error fetching slot data:", fetchError);
+        return { success: true }; // Continue as the appointment was created
+      }
+      
+      if (slotData && slotData[slotField] > 0) {
+        // Create an update object with the decremented slot value
+        const updateData: Record<string, number> = {};
+        updateData[slotField] = slotData[slotField] - 1;
+        
+        // Update the slot
+        const { error: updateError } = await supabase
+          .from('available_slots')
+          .update(updateData)
+          .eq('day', appointmentData.appointment_date);
+        
+        if (updateError) {
+          console.error("Error updating available slot:", updateError);
+        }
       }
     }
     
