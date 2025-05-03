@@ -13,10 +13,10 @@ const RemoteSupportOptions = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="glassmorphism p-6 rounded-xl flex flex-col items-center text-center">
           <div className="w-16 h-16 mb-6 flex items-center justify-center">
-            <img src="/teamviewer-logo.svg" alt="TeamViewer Logo" className="w-16 h-16 object-contain" onError={e => {
+            <img alt="TeamViewer Logo" className="w-16 h-16 object-contain" onError={e => {
             const target = e.target as HTMLImageElement;
             target.src = "https://www.teamviewer.com/wp-content/themes/tv-wordpress-theme/dist/img/visual.svg";
-          }} />
+          }} src="/lovable-uploads/03b73455-28c2-43a0-86c9-917e453bd5b9.png" />
           </div>
           <h3 className="text-xl font-semibold mb-4 text-foreground">TeamViewer</h3>
           <p className="mb-6 text-muted-foreground">
