@@ -31,7 +31,7 @@ const Services = () => {
       icon: <Shield size={32} />,
       title: "Netzwerklösungen",
       description: "Einrichtung, Wartung und Fehlerbehebung von Heim- und Unternehmensnetzwerken. Von einfacher WLAN-Optimierung bis hin zu komplexen Unternehmensnetzwerken sorgen wir für zuverlässige und sichere Konnektivität.",
-      image: "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&q=80",
+      image: "https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?auto=format&fit=crop&q=80",
       features: [
         "WLAN-Installation und Optimierung",
         "Netzwerksicherheitsbewertung",
