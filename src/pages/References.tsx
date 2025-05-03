@@ -1,182 +1,21 @@
-import React, { useEffect, useState } from "react";
+
+import React, { useEffect } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { Star, Award, Building, Users, CheckCircle, MoveRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import SectionDivider from "@/components/SectionDivider";
-import { Skeleton } from "@/components/ui/skeleton";
-import { useToast } from "@/hooks/use-toast";
-import { getAllTestimonials } from "@/services/referencesService";
-import { Testimonial } from "@/types/contentful";
-import { useQuery } from "@tanstack/react-query";
+import { 
+  technologyPartners, 
+  clientLogos, 
+  testimonials, 
+  referencesStats 
+} from "@/data/referencesData";
 
 const References = () => {
-  const { toast } = useToast();
-  
   // Scroll to top on page load
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-
-  // Fetch testimonials data
-  const { 
-    data: testimonials = [], 
-    isLoading: isLoadingTestimonials,
-    error: testimonialsError
-  } = useQuery({
-    queryKey: ['testimonials'],
-    queryFn: getAllTestimonials,
-  });
-
-  useEffect(() => {
-    if (testimonialsError) {
-      toast({
-        title: "Fehler beim Laden der Testimonials",
-        description: "Bitte versuchen Sie es später erneut.",
-        variant: "destructive",
-      });
-    }
-  }, [testimonialsError, toast]);
-
-  // Fallback testimonials data if loading fails
-  const fallbackTestimonials = [
-    {
-      id: "fallback1",
-      name: "Sarah Müller",
-      position: "IT-Managerin",
-      company: "Müller GmbH",
-      testimonial: "Das LocalSupport (Frauenfeld) Team hat unsere IT-Probleme schnell und effizient gelöst. Die Servicequalität war ausgezeichnet und die Kommunikation immer professionell. Wir können ihre Dienstleistungen nur empfehlen.",
-      rating: 5,
-      imageSrc: "https://randomuser.me/api/portraits/women/32.jpg"
-    },
-    {
-      id: "fallback2",
-      name: "Markus Weber",
-      position: "Geschäftsführer",
-      company: "Weber & Partner",
-      testimonial: "Wir arbeiten seit Jahren mit LocalSupport (Frauenfeld) zusammen und sind immer wieder begeistert von ihrer Kompetenz und Zuverlässigkeit. Egal ob Hardware-Probleme oder Netzwerkoptimierung, das Team findet stets die richtige Lösung.",
-      rating: 5,
-      imageSrc: "https://randomuser.me/api/portraits/men/57.jpg"
-    },
-    {
-      name: "Emma Schmidt",
-      position: "Büroleiterin",
-      company: "Schmidt Consulting",
-      testimonial: "Nachdem unser alter IT-Dienstleister uns im Stich gelassen hatte, kam LocalSupport (Frauenfeld) zur Rettung. Sie haben nicht nur die akuten Probleme behoben, sondern auch langfristige Lösungen implementiert, die unsere IT-Infrastruktur deutlich verbessert haben.",
-      rating: 4,
-      imageSrc: "https://randomuser.me/api/portraits/women/45.jpg"
-    },
-    {
-      name: "Jan Becker",
-      position: "Inhaber",
-      company: "Becker Elektronik",
-      testimonial: "Die Umstellung auf ein neues Netzwerksystem war dank LocalSupport (Frauenfeld) völlig problemlos. Die Beratung war kompetent und die Umsetzung erfolgte schnell und ohne Unterbrechung unseres Tagesgeschäfts.",
-      rating: 5,
-      imageSrc: "https://randomuser.me/api/portraits/men/23.jpg"
-    },
-    {
-      name: "Lisa Chen",
-      position: "Marketing Direktorin",
-      company: "Chen Solutions GmbH",
-      testimonial: "Unser jährliches Firmenevent benötigte eine besondere technische Unterstützung, und LocalSupport (Frauenfeld) hat unsere Erwartungen übertroffen. Die Präsentationstechnik funktionierte einwandfrei und das Team stand für Fragen jederzeit zur Verfügung.",
-      rating: 5,
-      imageSrc: "https://randomuser.me/api/portraits/women/69.jpg"
-    },
-    {
-      name: "David Hoffmann",
-      position: "IT-Koordinator",
-      company: "Hoffmann Logistik",
-      testimonial: "Die regelmäßige Wartung unserer IT-Systeme durch LocalSupport (Frauenfeld) hat die Anzahl der Ausfälle drastisch reduziert. Der Support ist schnell erreichbar und kompetent - genau das, was wir brauchen.",
-      rating: 4,
-      imageSrc: "https://randomuser.me/api/portraits/men/72.jpg"
-    }
-  ];
-  
-  // Use fallback data if needed
-  const displayTestimonials = testimonials.length > 0 ? testimonials : fallbackTestimonials;
-  
-  // Updated technology partners with proper logos
-  const technologyPartners = [
-    {
-      name: "Microsoft",
-      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Microsoft_logo.svg/1024px-Microsoft_logo.svg.png",
-      description: "Offizieller Microsoft-Partner für Cloud-Lösungen und Microsoft 365 Implementierungen."
-    },
-    {
-      name: "Cisco",
-      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Cisco_logo_blue_2016.svg/1200px-Cisco_logo_blue_2016.svg.png",
-      description: "Zertifizierter Partner für Netzwerklösungen und Sicherheitsinfrastruktur."
-    },
-    {
-      name: "Docker",
-      logo: "https://www.docker.com/wp-content/uploads/2022/03/vertical-logo-monochromatic.png",
-      description: "Containerisierungslösungen für moderne Anwendungsentwicklung und -bereitstellung."
-    },
-    {
-      name: "Google",
-      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Google_2015_logo.svg/1200px-Google_2015_logo.svg.png",
-      description: "Partner für Google Cloud Platform und Workspace-Lösungen für Unternehmen."
-    },
-    {
-      name: "Hostinger",
-      logo: "https://assets.hostinger.com/images/logo-hostinger-7e0c5f7932.svg",
-      description: "Webhosting und Domainlösungen für Unternehmen jeder Größe."
-    },
-    {
-      name: "IONOS",
-      logo: "https://logos-world.net/wp-content/uploads/2022/07/IONOS-Logo.png",
-      description: "Cloud-Infrastruktur und Hosting-Dienste für geschäftskritische Anwendungen."
-    }
-  ];
-  
-  const clientLogos = [
-    {
-      name: "Müller GmbH",
-      logo: "https://via.placeholder.com/150x80/1E1E1E/10B981?text=Müller"
-    },
-    {
-      name: "Weber & Partner",
-      logo: "https://via.placeholder.com/150x80/1E1E1E/10B981?text=Weber"
-    },
-    {
-      name: "Schmidt Consulting",
-      logo: "https://via.placeholder.com/150x80/1E1E1E/10B981?text=Schmidt"
-    },
-    {
-      name: "Becker Elektronik",
-      logo: "https://via.placeholder.com/150x80/1E1E1E/10B981?text=Becker"
-    },
-    {
-      name: "Chen Solutions GmbH",
-      logo: "https://via.placeholder.com/150x80/1E1E1E/10B981?text=Chen"
-    },
-    {
-      name: "Hoffmann Logistik",
-      logo: "https://via.placeholder.com/150x80/1E1E1E/10B981?text=Hoffmann"
-    }
-  ];
-  
-  const stats = [
-    {
-      icon: <CheckCircle size={32} />,
-      value: "500+",
-      label: "Abgeschlossene Projekte"
-    },
-    {
-      icon: <Users size={32} />,
-      value: "98%",
-      label: "Kundenzufriedenheit"
-    },
-    {
-      icon: <Building size={32} />,
-      value: "50+",
-      label: "Firmenkunden"
-    },
-    {
-      icon: <Award size={32} />,
-      value: "12",
-      label: "Jahre Erfahrung"
-    }
-  ];
 
   return (
     <div className="pt-20">
@@ -200,19 +39,28 @@ const References = () => {
         
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
-            {stats.map((stat, index) => (
-              <div
-                key={index}
-                className="glassmorphism p-6 text-center animate-fade-in"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <div className="text-blue-600 dark:text-blue-400 mb-4 flex justify-center">
-                  {stat.icon}
+            {referencesStats.map((stat, index) => {
+              const IconComponent = {
+                CheckCircle,
+                Users,
+                Building,
+                Award
+              }[stat.icon];
+
+              return (
+                <div
+                  key={index}
+                  className="glassmorphism p-6 text-center animate-fade-in"
+                  style={{ animationDelay: `${index * 100}ms` }}
+                >
+                  <div className="text-blue-600 dark:text-blue-400 mb-4 flex justify-center">
+                    {IconComponent && <IconComponent size={32} />}
+                  </div>
+                  <div className="text-3xl font-bold text-foreground mb-2">{stat.value}</div>
+                  <div className="text-muted-foreground">{stat.label}</div>
                 </div>
-                <div className="text-3xl font-bold text-foreground mb-2">{stat.value}</div>
-                <div className="text-muted-foreground">{stat.label}</div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -266,31 +114,14 @@ const References = () => {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {isLoadingTestimonials ? (
-              // Show skeletons while loading
-              Array(6).fill(0).map((_, index) => (
-                <div key={`skeleton-${index}`} className="glassmorphism p-6 relative">
-                  <div className="flex flex-col sm:flex-row gap-4 mb-4 items-start sm:items-center">
-                    <Skeleton className="h-16 w-16 rounded-full" />
-                    <div>
-                      <Skeleton className="h-5 w-32 mb-1" />
-                      <Skeleton className="h-4 w-48 mb-1" />
-                      <Skeleton className="h-3 w-24" />
-                    </div>
-                  </div>
-                  <Skeleton className="h-24 w-full" />
-                </div>
-              ))
-            ) : (
-              displayTestimonials.map((testimonial, index) => (
-                <TestimonialCard
-                  key={testimonial.id}
-                  {...testimonial}
-                  className="animate-fade-in"
-                  style={{ animationDelay: `${index * 100}ms` }}
-                />
-              ))
-            )}
+            {testimonials.map((testimonial, index) => (
+              <TestimonialCard
+                key={testimonial.id}
+                {...testimonial}
+                className="animate-fade-in"
+                style={{ animationDelay: `${index * 100}ms` }}
+              />
+            ))}
           </div>
         </div>
       </section>
