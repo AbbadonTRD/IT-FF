@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Download, ExternalLink, Monitor, Share2 } from 'lucide-react';
+import { Download, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const RemoteSupportOptions = () => {
@@ -15,8 +15,16 @@ const RemoteSupportOptions = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="glassmorphism p-6 rounded-xl flex flex-col items-center text-center">
-          <div className="w-16 h-16 mb-6 flex items-center justify-center bg-blue-500/10 rounded-full">
-            <Monitor size={36} className="text-blue-600 dark:text-blue-400" />
+          <div className="w-16 h-16 mb-6 flex items-center justify-center">
+            <img 
+              src="/teamviewer-logo.svg" 
+              alt="TeamViewer Logo" 
+              className="w-16 h-16 object-contain"
+              onError={(e) => {
+                const target = e.target as HTMLImageElement;
+                target.src = "https://www.teamviewer.com/wp-content/themes/tv-wordpress-theme/dist/img/visual.svg";
+              }}
+            />
           </div>
           <h3 className="text-xl font-semibold mb-4 text-foreground">TeamViewer</h3>
           <p className="mb-6 text-muted-foreground">
@@ -33,8 +41,16 @@ const RemoteSupportOptions = () => {
         </div>
         
         <div className="glassmorphism p-6 rounded-xl flex flex-col items-center text-center">
-          <div className="w-16 h-16 mb-6 flex items-center justify-center bg-blue-500/10 rounded-full">
-            <Share2 size={36} className="text-blue-600 dark:text-blue-400" />
+          <div className="w-16 h-16 mb-6 flex items-center justify-center">
+            <img 
+              src="/splashtop-logo.svg" 
+              alt="Splashtop SOS Logo" 
+              className="w-16 h-16 object-contain"
+              onError={(e) => {
+                const target = e.target as HTMLImageElement;
+                target.src = "https://www.splashtop.com/wp-content/uploads/Splashtop-Logo-Horizontal-300x75-1.png";
+              }}
+            />
           </div>
           <h3 className="text-xl font-semibold mb-4 text-foreground">Splashtop SOS</h3>
           <p className="mb-6 text-muted-foreground">
