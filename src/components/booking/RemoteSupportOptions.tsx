@@ -4,15 +4,19 @@ import { Download, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const RemoteSupportOptions = () => {
-  const handleTeamViewerDownload = () => {
+  // Handler functions for the buttons
+  const handleTeamViewerDownload = (e: React.MouseEvent) => {
+    e.preventDefault();
     window.open("https://www.teamviewer.com/de/download/", "_blank", "noopener,noreferrer");
   };
 
-  const handleSplashtopDownload = () => {
+  const handleSplashtopDownload = (e: React.MouseEvent) => {
+    e.preventDefault();
     window.open("https://my.splashtop.eu/sos/packages/download/TP44XPWJXKZ5EU", "_blank", "noopener,noreferrer");
   };
 
-  const handlePhoneCall = () => {
+  const handlePhoneCall = (e: React.MouseEvent) => {
+    e.preventDefault();
     window.location.href = "tel:+41123456789";
   };
 
@@ -40,6 +44,7 @@ const RemoteSupportOptions = () => {
             <Button 
               className="flex items-center gap-2 w-full" 
               onClick={handleTeamViewerDownload}
+              type="button"
             >
               <Download size={16} />
               TeamViewer herunterladen
@@ -63,6 +68,7 @@ const RemoteSupportOptions = () => {
             <Button 
               className="flex items-center gap-2 w-full" 
               onClick={handleSplashtopDownload}
+              type="button"
             >
               <Download size={16} />
               Splashtop SOS herunterladen
@@ -81,6 +87,7 @@ const RemoteSupportOptions = () => {
           variant="outline" 
           className="flex items-center gap-2 mx-auto border-blue-500 hover:bg-blue-600/20" 
           onClick={handlePhoneCall}
+          type="button"
         >
           <span className="text-lg font-semibold">+41 123 456 789</span>
         </Button>

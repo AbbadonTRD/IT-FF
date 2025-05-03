@@ -46,11 +46,13 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({
   const [loading, setLoading] = useState<boolean>(true);
   const isMobile = useIsMobile();
 
+  // Fetch availability data on component mount
   useEffect(() => {
     const fetchAvailabilityData = async () => {
       setLoading(true);
       try {
         const data = await getAvailableSlots();
+        console.log("Fetched availability data:", data);
         setAvailabilityData(data);
       } catch (error) {
         console.error("Error fetching availability data:", error);
@@ -61,6 +63,22 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({
 
     fetchAvailabilityData();
   }, []);
+
+  // When a date is selected, reset the time slot if it's not available for the selected date
+  useEffect(() => {
+    if (date && timeSlot) {
+      const dateString = format(date, 'yyyy-MM-dd');
+      const slotData = availabilityData.find(slot => slot.day === dateString);
+      
+      if (slotData) {
+        if (timeSlot === '18:00 Uhr' && slotData.slots_18_00 <= 0) {
+          setTimeSlot('');
+        } else if (timeSlot === '19:00 Uhr' && slotData.slots_19_00 <= 0) {
+          setTimeSlot('');
+        }
+      }
+    }
+  }, [date, timeSlot, availabilityData, setTimeSlot]);
 
   // Function to check if a date is a Sunday
   const isSunday = (date: Date): boolean => {
@@ -103,6 +121,24 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({
     );
   };
 
+  const handleDateSelect = (newDate: Date | undefined) => {
+    if (newDate) {
+      console.log("Date selected:", format(newDate, 'yyyy-MM-dd'));
+    }
+    setDate(newDate);
+  };
+
+  const handleTimeSlotChange = (value: string) => {
+    console.log("Time slot selected:", value);
+    setTimeSlot(value);
+  };
+
+  const handleProblemTypeChange = (value: string) => {
+    console.log("Problem type selected:", value);
+    setProblemType(value);
+  };
+
+  // Use different styles for desktop and mobile
   const selectClasses = isMobile
     ? "text-base bg-background border-blue-500/50 py-3 px-4 h-auto"
     : "bg-background border-blue-500/50";
@@ -118,7 +154,7 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({
         <Calendar
           mode="single"
           selected={date}
-          onSelect={setDate}
+          onSelect={handleDateSelect}
           locale={de}
           disabled={(date) => {
             const today = new Date();
@@ -128,7 +164,7 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({
             
             return date < today || date > sixMonthsLater || isSunday(date) || isFullyBooked(date);
           }}
-          className="rounded-md border border-blue-500/50 bg-background w-full"
+          className="rounded-md border border-blue-500/50 bg-background w-full pointer-events-auto"
           components={{
             Day: ({ date: dayDate, selected }) => renderDay(dayDate, selected ? new Date(selected) : undefined)
           }}
@@ -142,11 +178,11 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({
       
       <div className="mt-6">
         <label className="block text-foreground font-medium mb-2">Uhrzeit wählen</label>
-        <Select value={timeSlot} onValueChange={setTimeSlot}>
-          <SelectTrigger className={selectClasses}>
+        <Select value={timeSlot} onValueChange={handleTimeSlotChange}>
+          <SelectTrigger className={`${selectClasses} pointer-events-auto`}>
             <SelectValue placeholder="Wählen Sie eine Uhrzeit" />
           </SelectTrigger>
-          <SelectContent className="bg-popover border-blue-500/50 z-50">
+          <SelectContent className="bg-popover border-blue-500/50 z-50 pointer-events-auto">
             {availableTimeSlots.map(time => {
               // Check if the selected date has slots available for this time
               let disabled = false;
@@ -180,11 +216,11 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({
       
       <div className="mt-4">
         <label className="block text-foreground font-medium mb-2">Problem-Typ</label>
-        <Select value={problemType} onValueChange={setProblemType}>
-          <SelectTrigger className={selectClasses}>
+        <Select value={problemType} onValueChange={handleProblemTypeChange}>
+          <SelectTrigger className={`${selectClasses} pointer-events-auto`}>
             <SelectValue placeholder="Wählen Sie einen Problem-Typ" />
           </SelectTrigger>
-          <SelectContent className="bg-popover border-blue-500/50 z-50">
+          <SelectContent className="bg-popover border-blue-500/50 z-50 pointer-events-auto">
             {problemTypes.map(type => (
               <SelectItem key={type} value={type} className="text-base py-2.5">{type}</SelectItem>
             ))}

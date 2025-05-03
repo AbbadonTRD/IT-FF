@@ -22,6 +22,12 @@ export interface AppointmentData {
   service_type: string;
 }
 
+// Interface for decrement_slot function parameters
+interface DecrementSlotParams {
+  slot_day: string;
+  slot_field: string;
+}
+
 // Get all available slots
 export const getAvailableSlots = async (): Promise<AvailableSlot[]> => {
   try {
@@ -66,11 +72,13 @@ export const createAppointment = async (appointmentData: AppointmentData): Promi
     
     // Update available slots if we have a valid slot field
     if (slotField) {
-      // Fix the TypeScript error by using a properly typed parameter object
-      const { error: slotError } = await supabase.rpc('decrement_slot', {
+      // Properly type the parameters for the RPC call
+      const params: DecrementSlotParams = {
         slot_day: appointmentData.appointment_date,
         slot_field: slotField
-      });
+      };
+      
+      const { error: slotError } = await supabase.rpc('decrement_slot', params);
       
       if (slotError) {
         console.error("Error updating available slot:", slotError);
