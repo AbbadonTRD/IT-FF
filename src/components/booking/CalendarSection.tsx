@@ -1,12 +1,13 @@
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { CalendarClock } from 'lucide-react';
 import { getAvailableSlots, AvailableSlot } from '@/services/bookingService';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { toast } from '@/hooks/use-toast';
+import { useAvailabilityData } from '@/hooks/useAvailabilityData';
 import DateSelector from './DateSelector';
 import TimeSlotSelector from './TimeSlotSelector';
 import ProblemTypeSelector from './ProblemTypeSelector';
-import { toast } from '@/hooks/use-toast';
 
 interface CalendarSectionProps {
   date: Date | undefined;
@@ -25,33 +26,8 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({
   problemType,
   setProblemType
 }) => {
-  const [availabilityData, setAvailabilityData] = useState<AvailableSlot[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
   const isMobile = useIsMobile();
-
-  // Fetch availability data on component mount
-  useEffect(() => {
-    fetchAvailabilityData();
-  }, []);
-
-  // Function to fetch availability data
-  const fetchAvailabilityData = async () => {
-    setLoading(true);
-    try {
-      const data = await getAvailableSlots();
-      console.log("Fetched availability data:", data);
-      setAvailabilityData(data);
-    } catch (error) {
-      console.error("Error fetching availability data:", error);
-      toast({
-        title: "Fehler",
-        description: "Die Verfügbarkeitsdaten konnten nicht geladen werden. Bitte versuchen Sie es später erneut.",
-        variant: "destructive"
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
+  const { availabilityData, loading, refetchAvailabilityData } = useAvailabilityData();
 
   // Reset time slot if it's not available for the selected date
   useEffect(() => {
