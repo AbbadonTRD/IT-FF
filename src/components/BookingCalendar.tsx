@@ -42,6 +42,15 @@ const BookingCalendar = () => {
       return;
     }
 
+    if (!formData.name || !formData.email || !formData.phone) {
+      toast({
+        title: "Fehlende Kontaktdaten",
+        description: "Bitte füllen Sie alle erforderlichen Kontaktfelder aus",
+        variant: "destructive"
+      });
+      return;
+    }
+
     setLoading(true);
     
     try {
@@ -68,10 +77,15 @@ const BookingCalendar = () => {
         throw new Error(error?.message || "Failed to create appointment");
       }
       
-      // Send email notification
-      await supabase.functions.invoke('send-booking-email', {
-        body: appointmentData,
-      });
+      try {
+        // Send email notification
+        await supabase.functions.invoke('send-booking-email', {
+          body: appointmentData,
+        });
+      } catch (emailError) {
+        console.error("Email notification failed but booking was created:", emailError);
+        // Continue as the appointment was created
+      }
       
       toast({
         title: "Termin-Anfrage gesendet!",
