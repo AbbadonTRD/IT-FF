@@ -1,3 +1,4 @@
+
 import React, { useEffect } from "react";
 import { Monitor, Shield, Cpu, Laptop, Server, Code, Wrench, HardDrive, MoveRight } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -44,7 +45,7 @@ const Services = () => {
       id: "pc-building",
       icon: <Cpu size={32} />,
       title: "Individueller PC-Bau",
-      description: "Maßgeschneiderte Computer, die auf Ihre spezifischen Bedürfnisse zugeschnitten sind. Egal, ob Sie einen High-End-Gaming-PC, eine Workstation für professionelle Anwendungen oder einen zuverlässigen Bürocomputer benötigen, wir bauen ihn nach Ihren Vorgaben.",
+      description: "Massgeschneiderte Computer, die auf Ihre spezifischen Bedürfnisse zugeschnitten sind. Egal, ob Sie einen High-End-Gaming-PC, eine Workstation für professionelle Anwendungen oder einen zuverlässigen Bürocomputer benötigen, wir bauen ihn nach Ihren Vorgaben.",
       image: "https://images.unsplash.com/photo-1587202372616-b43abea06c2a?auto=format&fit=crop&q=80",
       features: [
         "Individuelle Builds für jeden Zweck",
@@ -179,16 +180,21 @@ const Services = () => {
       <SectionDivider position="top" />
       
       {/* Additional Services */}
-      <section className="py-20 px-6 md:px-12 bg-secondary/50">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
+      <section className="py-20 px-6 md:px-12 bg-secondary/50" style={{ 
+        backgroundImage: `url('https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&q=80')`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center'
+      }}>
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="absolute inset-0 bg-background/80 backdrop-blur-sm -z-10 rounded-xl"></div>
+          <div className="text-center mb-16 p-6">
             <h2 className="text-3xl font-bold text-foreground mb-2">Zusätzliche Dienstleistungen</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
               Spezialisierte IT-Lösungen für Ihre spezifischen Anforderungen
             </p>
           </div>
           
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 p-6">
             {additionalServices.map((service, index) => (
               <div 
                 key={index}
