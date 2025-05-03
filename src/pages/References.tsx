@@ -94,37 +94,31 @@ const References = () => {
   // Use fallback data if needed
   const displayTestimonials = testimonials.length > 0 ? testimonials : fallbackTestimonials;
   
-  // Updated technology partners with proper logos
+  // Updated technology partners with OpenAI instead of IONOS and no descriptions
   const technologyPartners = [
     {
       name: "Microsoft",
-      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Microsoft_logo.svg/1024px-Microsoft_logo.svg.png",
-      description: "Offizieller Microsoft-Partner für Cloud-Lösungen und Microsoft 365 Implementierungen."
+      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Microsoft_logo.svg/1024px-Microsoft_logo.svg.png"
     },
     {
       name: "Cisco",
-      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Cisco_logo_blue_2016.svg/1200px-Cisco_logo_blue_2016.svg.png",
-      description: "Zertifizierter Partner für Netzwerklösungen und Sicherheitsinfrastruktur."
+      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Cisco_logo_blue_2016.svg/1200px-Cisco_logo_blue_2016.svg.png"
     },
     {
       name: "Docker",
-      logo: "https://www.docker.com/wp-content/uploads/2022/03/vertical-logo-monochromatic.png",
-      description: "Containerisierungslösungen für moderne Anwendungsentwicklung und -bereitstellung."
+      logo: "https://www.docker.com/wp-content/uploads/2022/03/vertical-logo-monochromatic.png"
     },
     {
       name: "Google",
-      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Google_2015_logo.svg/1200px-Google_2015_logo.svg.png",
-      description: "Partner für Google Cloud Platform und Workspace-Lösungen für Unternehmen."
+      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Google_2015_logo.svg/1200px-Google_2015_logo.svg.png"
     },
     {
       name: "Hostinger",
-      logo: "https://assets.hostinger.com/images/logo-hostinger-7e0c5f7932.svg",
-      description: "Webhosting und Domainlösungen für Unternehmen jeder Größe."
+      logo: "https://assets.hostinger.com/images/logo-hostinger-7e0c5f7932.svg"
     },
     {
-      name: "IONOS",
-      logo: "https://logos-world.net/wp-content/uploads/2022/07/IONOS-Logo.png",
-      description: "Cloud-Infrastruktur und Hosting-Dienste für geschäftskritische Anwendungen."
+      name: "OpenAI",
+      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/OpenAI_Logo.svg/1024px-OpenAI_Logo.svg.png"
     }
   ];
   
@@ -220,32 +214,28 @@ const References = () => {
       {/* Add Section Divider before Technology Partners */}
       <SectionDivider position="top" />
       
-      {/* Technology Partners Section */}
+      {/* Technology Partners Section - Updated to show only logos and names */}
       <section className="py-16 px-6 md:px-12 bg-secondary/50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-foreground mb-2">Technology Partners</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Wir arbeiten mit führenden Technologieanbietern zusammen, um Ihnen die besten Lösungen zu bieten
-            </p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
             {technologyPartners.map((partner, index) => (
               <div 
                 key={index} 
                 className="glassmorphism p-6 flex flex-col items-center text-center animate-fade-in"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
-                <div className="h-20 flex items-center justify-center mb-6 bg-white/80 dark:bg-black/20 rounded-lg p-4 w-full">
+                <div className="h-20 flex items-center justify-center mb-4 bg-white/80 dark:bg-black/20 rounded-lg p-4 w-full">
                   <img 
                     src={partner.logo} 
                     alt={partner.name} 
                     className="h-full max-h-16 w-auto object-contain"
                   />
                 </div>
-                <h3 className="text-xl font-bold text-foreground mb-2">{partner.name}</h3>
-                <p className="text-muted-foreground">{partner.description}</p>
+                <h3 className="text-xl font-bold text-foreground">{partner.name}</h3>
               </div>
             ))}
           </div>
