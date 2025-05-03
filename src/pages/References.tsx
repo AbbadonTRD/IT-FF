@@ -94,31 +94,37 @@ const References = () => {
   // Use fallback data if needed
   const displayTestimonials = testimonials.length > 0 ? testimonials : fallbackTestimonials;
   
-  // Updated technology partners with OpenAI instead of IONOS and simplified descriptions
+  // Updated technology partners with proper logos
   const technologyPartners = [
     {
       name: "Microsoft",
       logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Microsoft_logo.svg/1024px-Microsoft_logo.svg.png",
+      description: "Offizieller Microsoft-Partner für Cloud-Lösungen und Microsoft 365 Implementierungen."
     },
     {
       name: "Cisco",
       logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Cisco_logo_blue_2016.svg/1200px-Cisco_logo_blue_2016.svg.png",
+      description: "Zertifizierter Partner für Netzwerklösungen und Sicherheitsinfrastruktur."
     },
     {
       name: "Docker",
       logo: "https://www.docker.com/wp-content/uploads/2022/03/vertical-logo-monochromatic.png",
+      description: "Containerisierungslösungen für moderne Anwendungsentwicklung und -bereitstellung."
     },
     {
       name: "Google",
       logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Google_2015_logo.svg/1200px-Google_2015_logo.svg.png",
+      description: "Partner für Google Cloud Platform und Workspace-Lösungen für Unternehmen."
     },
     {
       name: "Hostinger",
-      logo: "/lovable-uploads/8f6140f7-0018-48b9-ac99-9607e2281b52.png",
+      logo: "https://assets.hostinger.com/images/logo-hostinger-7e0c5f7932.svg",
+      description: "Webhosting und Domainlösungen für Unternehmen jeder Größe."
     },
     {
-      name: "OpenAI",
-      logo: "/lovable-uploads/39bec175-8e50-4d4c-8f4d-e77792b123db.png",
+      name: "IONOS",
+      logo: "https://logos-world.net/wp-content/uploads/2022/07/IONOS-Logo.png",
+      description: "Cloud-Infrastruktur und Hosting-Dienste für geschäftskritische Anwendungen."
     }
   ];
   
@@ -152,7 +158,7 @@ const References = () => {
   const stats = [
     {
       icon: <CheckCircle size={32} />,
-      value: "500+",
+      value: "50+",
       label: "Abgeschlossene Projekte"
     },
     {
@@ -163,11 +169,11 @@ const References = () => {
     {
       icon: <Building size={32} />,
       value: "50+",
-      label: "Firmenkunden"
+      label: "Kunden"
     },
     {
       icon: <Award size={32} />,
-      value: "12",
+      value: "4",
       label: "Jahre Erfahrung"
     }
   ];
@@ -180,7 +186,7 @@ const References = () => {
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 animate-fade-in">Unsere Referenzen</h1>
             <p className="text-xl text-muted-foreground mb-8 animate-fade-in animation-delay-100">
-              Entdecken Sie, was unsere Kunden über unsere IT-Dienstleistungen sagen. Wir sind stolz darauf, mit Unternehmen verschiedener Größen und Branchen zusammenzuarbeiten.
+              Entdecken Sie, was unsere Kunden über unsere IT-Dienstleistungen sagen. Wir sind stolz darauf, mit Privatpersonen und Unternehmen verschiedener Grössen und Branchen zusammenzuarbeiten.
             </p>
           </div>
         </div>
@@ -238,7 +244,8 @@ const References = () => {
                     className="h-full max-h-16 w-auto object-contain"
                   />
                 </div>
-                <h3 className="text-xl font-bold text-foreground">{partner.name}</h3>
+                <h3 className="text-xl font-bold text-foreground mb-2">{partner.name}</h3>
+                <p className="text-muted-foreground">{partner.description}</p>
               </div>
             ))}
           </div>
