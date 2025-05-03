@@ -13,6 +13,17 @@ interface BlogContentProps {
 }
 
 const BlogContent: React.FC<BlogContentProps> = ({ content }) => {
+  // Check if the content is from Ghost (single HTML content)
+  if (content.length === 1 && content[0].type === "paragraph" && content[0].text?.includes("<")) {
+    return (
+      <div 
+        className="prose prose-invert dark:prose-invert max-w-none ghostContent"
+        dangerouslySetInnerHTML={{ __html: content[0].text || '' }}
+      />
+    );
+  }
+
+  // Default rendering for Contentful structured content format
   return (
     <div className="prose prose-invert dark:prose-invert max-w-none">
       {content.map((section, index) => {
