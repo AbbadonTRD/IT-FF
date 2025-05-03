@@ -94,7 +94,7 @@ const References = () => {
   // Use fallback data if needed
   const displayTestimonials = testimonials.length > 0 ? testimonials : fallbackTestimonials;
   
-  // Updated technology partners with OpenAI instead of IONOS and no descriptions
+  // Updated technology partners with Hostinger using the uploaded image
   const technologyPartners = [
     {
       name: "Microsoft",
@@ -114,7 +114,7 @@ const References = () => {
     },
     {
       name: "Hostinger",
-      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Hostinger_logo.svg/2560px-Hostinger_logo.svg.png"
+      logo: "/lovable-uploads/a2e24ac7-4169-497e-9be8-253e97d3eeb5.png"
     },
     {
       name: "OpenAI",
