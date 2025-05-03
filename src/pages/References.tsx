@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
-import { Star, Award, Building, Users, CheckCircle, MoveRight } from "lucide-react";
+import { Star, Award, Building, Users, CheckCircle, MoveRight, Upload, PlusCircle, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import SectionDivider from "@/components/SectionDivider";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -8,9 +8,75 @@ import { useToast } from "@/hooks/use-toast";
 import { getAllTestimonials } from "@/services/referencesService";
 import { Testimonial } from "@/types/contentful";
 import { useQuery } from "@tanstack/react-query";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Form, FormControl, FormField, FormItem, FormLabel } from "@/components/ui/form";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 const References = () => {
   const { toast } = useToast();
+  const [customPartners, setCustomPartners] = useState<{name: string, logo: string}[]>([]);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  
+  // Form schema for logo upload
+  const uploadSchema = z.object({
+    name: z.string().min(1, "Company name is required"),
+    logo: z.instanceof(File).optional(),
+  });
+  
+  const form = useForm<z.infer<typeof uploadSchema>>({
+    resolver: zodResolver(uploadSchema),
+    defaultValues: {
+      name: "",
+    },
+  });
+  
+  // Handle file selection
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      const file = e.target.files[0];
+      setSelectedFile(file);
+      
+      // Create preview URL
+      const reader = new FileReader();
+      reader.onload = () => {
+        setPreviewUrl(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+  
+  // Handle form submission
+  const onSubmit = (data: z.infer<typeof uploadSchema>) => {
+    if (!previewUrl) {
+      toast({
+        title: "Error",
+        description: "Please select a logo image",
+        variant: "destructive",
+      });
+      return;
+    }
+    
+    // Add the new partner with custom logo
+    setCustomPartners([...customPartners, {
+      name: data.name,
+      logo: previewUrl
+    }]);
+    
+    // Reset form and preview
+    form.reset();
+    setSelectedFile(null);
+    setPreviewUrl(null);
+    
+    toast({
+      title: "Success",
+      description: "Your logo has been added",
+    });
+  };
   
   // Scroll to top on page load
   useEffect(() => {
@@ -94,7 +160,7 @@ const References = () => {
   // Use fallback data if needed
   const displayTestimonials = testimonials.length > 0 ? testimonials : fallbackTestimonials;
   
-  // Updated technology partners with OpenAI instead of IONOS and no descriptions
+  // Technology partners with OpenAI instead of IONOS and no descriptions
   const technologyPartners = [
     {
       name: "Microsoft",
@@ -122,6 +188,10 @@ const References = () => {
     }
   ];
   
+  // Combined partners (predefined + custom)
+  const allPartners = [...technologyPartners, ...customPartners];
+  
+  // Client logos
   const clientLogos = [
     {
       name: "Müller GmbH",
@@ -149,6 +219,7 @@ const References = () => {
     }
   ];
   
+  // Stats
   const stats = [
     {
       icon: <CheckCircle size={32} />,
@@ -219,10 +290,94 @@ const References = () => {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-foreground mb-2">Technology Partners</h2>
+            <div className="flex justify-center mt-4">
+              <Dialog>
+                <DialogTrigger asChild>
+                  <Button variant="outline" className="flex items-center gap-2">
+                    <PlusCircle size={16} />
+                    Add Your Logo
+                  </Button>
+                </DialogTrigger>
+                <DialogContent>
+                  <DialogHeader>
+                    <DialogTitle>Add Custom Partner Logo</DialogTitle>
+                  </DialogHeader>
+                  <Form {...form}>
+                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                      <FormField
+                        control={form.control}
+                        name="name"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Company Name</FormLabel>
+                            <FormControl>
+                              <Input placeholder="Enter company name" {...field} />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                      
+                      <FormItem>
+                        <FormLabel>Company Logo</FormLabel>
+                        <FormControl>
+                          <div className="flex flex-col items-center gap-4">
+                            <div 
+                              className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-6 w-full flex flex-col items-center justify-center cursor-pointer hover:border-primary"
+                              onClick={() => document.getElementById('logo-upload')?.click()}
+                            >
+                              <Input 
+                                id="logo-upload"
+                                type="file" 
+                                accept="image/*"
+                                className="hidden"
+                                onChange={handleFileChange}
+                              />
+                              <Upload className="h-10 w-10 text-muted-foreground mb-2" />
+                              <p className="text-sm text-muted-foreground">
+                                Click to upload or drag and drop
+                              </p>
+                              <p className="text-xs text-muted-foreground">
+                                SVG, PNG, JPG or GIF (max. 2MB)
+                              </p>
+                            </div>
+                            
+                            {previewUrl && (
+                              <div className="relative w-full max-w-xs">
+                                <img 
+                                  src={previewUrl} 
+                                  alt="Preview" 
+                                  className="w-full h-auto max-h-32 object-contain rounded-lg"
+                                />
+                                <Button
+                                  type="button"
+                                  variant="destructive"
+                                  size="icon"
+                                  className="absolute -top-2 -right-2 h-8 w-8 rounded-full"
+                                  onClick={() => {
+                                    setSelectedFile(null);
+                                    setPreviewUrl(null);
+                                  }}
+                                >
+                                  <Trash2 size={14} />
+                                </Button>
+                              </div>
+                            )}
+                          </div>
+                        </FormControl>
+                      </FormItem>
+                      
+                      <Button type="submit" disabled={!previewUrl}>
+                        Add Partner
+                      </Button>
+                    </form>
+                  </Form>
+                </DialogContent>
+              </Dialog>
+            </div>
           </div>
           
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
-            {technologyPartners.map((partner, index) => (
+            {allPartners.map((partner, index) => (
               <div 
                 key={index} 
                 className="glassmorphism p-6 flex flex-col items-center text-center animate-fade-in"
