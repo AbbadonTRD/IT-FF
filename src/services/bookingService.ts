@@ -1,4 +1,3 @@
-
 import { supabase } from "@/integrations/supabase/client";
 
 // Interface for available slots
@@ -70,6 +69,9 @@ export const createAppointment = async (appointmentData: AppointmentData): Promi
       const { error: slotError } = await supabase.rpc('decrement_slot', {
         slot_day: appointmentData.appointment_date,
         slot_field: slotField
+      } as {
+        slot_day: string;
+        slot_field: string;
       });
       
       if (slotError) {
