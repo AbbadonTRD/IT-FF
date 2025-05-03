@@ -4,6 +4,18 @@ import { Download, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const RemoteSupportOptions = () => {
+  const handleTeamViewerDownload = () => {
+    window.open("https://www.teamviewer.com/de/download/", "_blank", "noopener,noreferrer");
+  };
+
+  const handleSplashtopDownload = () => {
+    window.open("https://my.splashtop.eu/sos/packages/download/TP44XPWJXKZ5EU", "_blank", "noopener,noreferrer");
+  };
+
+  const handlePhoneCall = () => {
+    window.location.href = "tel:+41123456789";
+  };
+
   return <div className="py-8">
       <div className="text-center mb-8">
         <h3 className="text-2xl font-bold text-foreground mb-2">Fernwartungsoptionen</h3>
@@ -25,7 +37,10 @@ const RemoteSupportOptions = () => {
             Sicheren Fernzugriff für schnelle Hilfe erlauben. TeamViewer ist eine sichere Software, die wir für den Remote-Support verwenden.
           </p>
           <div className="mt-auto w-full">
-            <Button className="flex items-center gap-2 w-full" onClick={() => window.open("https://www.teamviewer.com/de/download/", "_blank")}>
+            <Button 
+              className="flex items-center gap-2 w-full" 
+              onClick={handleTeamViewerDownload}
+            >
               <Download size={16} />
               TeamViewer herunterladen
               <ExternalLink size={14} className="ml-1" />
@@ -45,7 +60,10 @@ const RemoteSupportOptions = () => {
             Alternative Remote-Support-Lösung für schnelle und sichere Hilfe. Kein Konto erforderlich.
           </p>
           <div className="mt-auto w-full">
-            <Button className="flex items-center gap-2 w-full" onClick={() => window.open("https://my.splashtop.eu/sos/packages/download/TP44XPWJXKZ5EU", "_blank")}>
+            <Button 
+              className="flex items-center gap-2 w-full" 
+              onClick={handleSplashtopDownload}
+            >
               <Download size={16} />
               Splashtop SOS herunterladen
               <ExternalLink size={14} className="ml-1" />
@@ -59,7 +77,11 @@ const RemoteSupportOptions = () => {
         <p className="text-muted-foreground mb-4">
           Falls Sie lieber telefonischen Support wünschen, können Sie uns direkt anrufen
         </p>
-        <Button variant="outline" className="flex items-center gap-2 mx-auto border-blue-500 hover:bg-blue-600/20" onClick={() => window.location.href = "tel:+41123456789"}>
+        <Button 
+          variant="outline" 
+          className="flex items-center gap-2 mx-auto border-blue-500 hover:bg-blue-600/20" 
+          onClick={handlePhoneCall}
+        >
           <span className="text-lg font-semibold">+41 123 456 789</span>
         </Button>
       </div>
