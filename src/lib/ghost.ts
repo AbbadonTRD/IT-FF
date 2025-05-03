@@ -1,0 +1,19 @@
+
+import GhostContentAPI from "@tryghost/content-api";
+
+// Use environment variables if available, fallback to default values
+const API_URL = import.meta.env.VITE_GHOST_API_URL || 'https://srv814005.hstgr.cloud';
+const CONTENT_API_KEY = import.meta.env.VITE_GHOST_CONTENT_API_KEY || '9e587393b9915cdd46f5de83d7';
+
+// Create a single instance of the Ghost client to use across the application
+export const ghostClient = new GhostContentAPI({
+  url: API_URL,
+  key: CONTENT_API_KEY,
+  version: 'v5.0'
+});
+
+// Supported content types
+export const CONTENT_TYPE_POST = 'post';
+export const CONTENT_TYPE_PAGE = 'page';
+export const CONTENT_TYPE_TAG = 'tag';
+export const CONTENT_TYPE_AUTHOR = 'author';

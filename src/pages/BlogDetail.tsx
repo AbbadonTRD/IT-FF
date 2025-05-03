@@ -8,7 +8,7 @@ import RelatedPosts from "@/components/blog/RelatedPosts";
 import ShareSection from "@/components/blog/ShareSection";
 import FeaturedImage from "@/components/blog/FeaturedImage";
 import { useQuery } from "@tanstack/react-query";
-import { getBlogPostBySlug, getAllBlogPosts } from "@/services/contentfulService";
+import { getBlogPostBySlug, getAllBlogPosts } from "@/services/ghostService";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
 import SectionDivider from "@/components/SectionDivider";

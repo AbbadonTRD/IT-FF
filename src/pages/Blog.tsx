@@ -5,7 +5,7 @@ import BlogHero from "@/components/blog/BlogHero";
 import BlogPostsList from "@/components/blog/BlogPostsList";
 import NewsletterSection from "@/components/blog/NewsletterSection";
 import { useQuery } from "@tanstack/react-query";
-import { getAllBlogPosts } from "@/services/contentfulService";
+import { getAllBlogPosts, getAllTags } from "@/services/ghostService";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
 import SectionDivider from "@/components/SectionDivider";
@@ -23,6 +23,24 @@ const Blog = () => {
     queryKey: ['blogPosts'],
     queryFn: getAllBlogPosts,
   });
+
+  const { data: tags } = useQuery({
+    queryKey: ['blogTags'],
+    queryFn: getAllTags,
+  });
+  
+  // Extract unique categories from Ghost tags
+  const ghostCategories = React.useMemo(() => {
+    const allCategories = ["Alle"];
+    if (tags && tags.length > 0) {
+      tags.forEach(tag => {
+        if (tag.name && !allCategories.includes(tag.name)) {
+          allCategories.push(tag.name);
+        }
+      });
+    }
+    return allCategories.length > 1 ? allCategories : categories; // Fallback to static categories if no tags
+  }, [tags]);
 
   // Show error toast if fetching fails
   useEffect(() => {
@@ -47,7 +65,7 @@ const Blog = () => {
       <BlogHero 
         searchTerm={searchTerm}
         setSearchTerm={setSearchTerm}
-        categories={categories}
+        categories={ghostCategories}
         activeCategory={activeCategory}
         setActiveCategory={setActiveCategory}
       />
