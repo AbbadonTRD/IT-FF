@@ -1,4 +1,3 @@
-
 import { supabase } from "@/integrations/supabase/client";
 
 // Interface for available slots
@@ -66,14 +65,11 @@ export const createAppointment = async (appointmentData: AppointmentData): Promi
     
     // Update available slots if we have a valid slot field
     if (slotField) {
-      // Use a simple object for parameters
-      const { error: slotError } = await supabase.rpc(
-        'decrement_slot', 
-        {
-          slot_day: appointmentData.appointment_date,
-          slot_field: slotField
-        }
-      );
+      // Fix: Use the RPC call without type parameters, let TypeScript infer types
+      const { error: slotError } = await supabase.rpc('decrement_slot', {
+        slot_day: appointmentData.appointment_date,
+        slot_field: slotField
+      });
       
       if (slotError) {
         console.error("Error updating available slot:", slotError);
