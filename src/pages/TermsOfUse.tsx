@@ -52,7 +52,7 @@ const TermsOfUse = () => {
                   <h3>1.1. Geltungsbereich</h3>
                   <p>
                     Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Geschäftsbeziehungen zwischen 
-                    LocalSupport (Frauenfeld) und ihren Kunden. Maßgebend ist jeweils die zum Zeitpunkt des Vertragsschlusses 
+                    LocalSupport (Frauenfeld) und ihren Kunden. Massgebend ist jeweils die zum Zeitpunkt des Vertragsschlusses 
                     gültige Fassung.
                   </p>
                   
@@ -143,7 +143,7 @@ const TermsOfUse = () => {
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                      <span>seine Daten regelmäßig und anwendungsadäquat zu sichern und damit für den Fall eines Datenverlustes vorzusorgen.</span>
+                      <span>seine Daten regelmässig und anwendungsadäquat zu sichern und damit für den Fall eines Datenverlustes vorzusorgen.</span>
                     </li>
                   </ul>
                 </div>
