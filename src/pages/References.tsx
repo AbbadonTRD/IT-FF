@@ -114,7 +114,7 @@ const References = () => {
     },
     {
       name: "Hostinger",
-      logo: "https://assets.hostinger.com/images/logo-hostinger-7e0c5f7932.svg"
+      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Hostinger_logo.svg/2560px-Hostinger_logo.svg.png"
     },
     {
       name: "OpenAI",
