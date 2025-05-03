@@ -1,3 +1,4 @@
+
 import React, { useEffect } from "react";
 import { Monitor, Shield, Cpu, Laptop, Server, Code, Wrench, HardDrive, MoveRight } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -15,7 +16,7 @@ const Services = () => {
       icon: <Monitor size={32} />,
       title: "IT Support",
       description: "Umfassender IT-Support für Unternehmen und Privatpersonen. Wir beheben Hardware-Probleme, Software-Probleme und bieten allgemeine Fehlersuche, um Ihre Technologie reibungslos am Laufen zu halten.",
-      image: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&q=80",
+      image: "https://images.unsplash.com/photo-1531297484001-80022131f5a1",
       features: [
         "Hardware-Diagnose und Reparatur",
         "Software-Fehlerbehebung",
