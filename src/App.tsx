@@ -14,6 +14,8 @@ import BlogDetail from "./pages/BlogDetail";
 import References from "./pages/References";
 import Booking from "./pages/Booking";
 import NotFound from "./pages/NotFound";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsOfUse from "./pages/TermsOfUse";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 
@@ -32,6 +34,8 @@ function AnimatedRoutes() {
           <Route path="/blog/:id" element={<BlogDetail />} />
           <Route path="/references" element={<References />} />
           <Route path="/booking" element={<Booking />} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
+          <Route path="/terms" element={<TermsOfUse />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </AnimatedPage>

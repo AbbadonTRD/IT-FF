@@ -1,13 +1,13 @@
+
 import React, { useEffect, useState } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
-import { Star, Award, Building, Users, CheckCircle, MoveRight, ExternalLink } from "lucide-react";
+import { Star, Award, Building, Users, CheckCircle, MoveRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import SectionDivider from "@/components/SectionDivider";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
-import { getAllTestimonials, getAllCaseStudies } from "@/services/referencesService";
-import { Testimonial, CaseStudy } from "@/types/contentful";
+import { getAllTestimonials } from "@/services/referencesService";
+import { Testimonial } from "@/types/contentful";
 import { useQuery } from "@tanstack/react-query";
 
 const References = () => {
@@ -28,16 +28,6 @@ const References = () => {
     queryFn: getAllTestimonials,
   });
 
-  // Fetch case studies data
-  const { 
-    data: caseStudies = [], 
-    isLoading: isLoadingCaseStudies,
-    error: caseStudiesError
-  } = useQuery({
-    queryKey: ['caseStudies'],
-    queryFn: getAllCaseStudies,
-  });
-
   useEffect(() => {
     if (testimonialsError) {
       toast({
@@ -46,15 +36,7 @@ const References = () => {
         variant: "destructive",
       });
     }
-    
-    if (caseStudiesError) {
-      toast({
-        title: "Fehler beim Laden der Fallstudien",
-        description: "Bitte versuchen Sie es später erneut.",
-        variant: "destructive",
-      });
-    }
-  }, [testimonialsError, caseStudiesError, toast]);
+  }, [testimonialsError, toast]);
 
   // Fallback testimonials data if loading fails
   const fallbackTestimonials = [
@@ -63,7 +45,7 @@ const References = () => {
       name: "Sarah Müller",
       position: "IT-Managerin",
       company: "Müller GmbH",
-      testimonial: "Das TechSOS Team hat unsere IT-Probleme schnell und effizient gelöst. Die Servicequalität war ausgezeichnet und die Kommunikation immer professionell. Wir können ihre Dienstleistungen nur empfehlen.",
+      testimonial: "Das LocalSupport (Frauenfeld) Team hat unsere IT-Probleme schnell und effizient gelöst. Die Servicequalität war ausgezeichnet und die Kommunikation immer professionell. Wir können ihre Dienstleistungen nur empfehlen.",
       rating: 5,
       imageSrc: "https://randomuser.me/api/portraits/women/32.jpg"
     },
@@ -72,7 +54,7 @@ const References = () => {
       name: "Markus Weber",
       position: "Geschäftsführer",
       company: "Weber & Partner",
-      testimonial: "Wir arbeiten seit Jahren mit TechSOS zusammen und sind immer wieder begeistert von ihrer Kompetenz und Zuverlässigkeit. Egal ob Hardware-Probleme oder Netzwerkoptimierung, das Team findet stets die richtige Lösung.",
+      testimonial: "Wir arbeiten seit Jahren mit LocalSupport (Frauenfeld) zusammen und sind immer wieder begeistert von ihrer Kompetenz und Zuverlässigkeit. Egal ob Hardware-Probleme oder Netzwerkoptimierung, das Team findet stets die richtige Lösung.",
       rating: 5,
       imageSrc: "https://randomuser.me/api/portraits/men/57.jpg"
     },
@@ -80,7 +62,7 @@ const References = () => {
       name: "Emma Schmidt",
       position: "Büroleiterin",
       company: "Schmidt Consulting",
-      testimonial: "Nachdem unser alter IT-Dienstleister uns im Stich gelassen hatte, kam TechSOS zur Rettung. Sie haben nicht nur die akuten Probleme behoben, sondern auch langfristige Lösungen implementiert, die unsere IT-Infrastruktur deutlich verbessert haben.",
+      testimonial: "Nachdem unser alter IT-Dienstleister uns im Stich gelassen hatte, kam LocalSupport (Frauenfeld) zur Rettung. Sie haben nicht nur die akuten Probleme behoben, sondern auch langfristige Lösungen implementiert, die unsere IT-Infrastruktur deutlich verbessert haben.",
       rating: 4,
       imageSrc: "https://randomuser.me/api/portraits/women/45.jpg"
     },
@@ -88,7 +70,7 @@ const References = () => {
       name: "Jan Becker",
       position: "Inhaber",
       company: "Becker Elektronik",
-      testimonial: "Die Umstellung auf ein neues Netzwerksystem war dank TechSOS völlig problemlos. Die Beratung war kompetent und die Umsetzung erfolgte schnell und ohne Unterbrechung unseres Tagesgeschäfts.",
+      testimonial: "Die Umstellung auf ein neues Netzwerksystem war dank LocalSupport (Frauenfeld) völlig problemlos. Die Beratung war kompetent und die Umsetzung erfolgte schnell und ohne Unterbrechung unseres Tagesgeschäfts.",
       rating: 5,
       imageSrc: "https://randomuser.me/api/portraits/men/23.jpg"
     },
@@ -96,7 +78,7 @@ const References = () => {
       name: "Lisa Chen",
       position: "Marketing Direktorin",
       company: "Chen Solutions GmbH",
-      testimonial: "Unser jährliches Firmenevent benötigte eine besondere technische Unterstützung, und TechSOS hat unsere Erwartungen übertroffen. Die Präsentationstechnik funktionierte einwandfrei und das Team stand für Fragen jederzeit zur Verfügung.",
+      testimonial: "Unser jährliches Firmenevent benötigte eine besondere technische Unterstützung, und LocalSupport (Frauenfeld) hat unsere Erwartungen übertroffen. Die Präsentationstechnik funktionierte einwandfrei und das Team stand für Fragen jederzeit zur Verfügung.",
       rating: 5,
       imageSrc: "https://randomuser.me/api/portraits/women/69.jpg"
     },
@@ -104,43 +86,47 @@ const References = () => {
       name: "David Hoffmann",
       position: "IT-Koordinator",
       company: "Hoffmann Logistik",
-      testimonial: "Die regelmäßige Wartung unserer IT-Systeme durch TechSOS hat die Anzahl der Ausfälle drastisch reduziert. Der Support ist schnell erreichbar und kompetent - genau das, was wir brauchen.",
+      testimonial: "Die regelmäßige Wartung unserer IT-Systeme durch LocalSupport (Frauenfeld) hat die Anzahl der Ausfälle drastisch reduziert. Der Support ist schnell erreichbar und kompetent - genau das, was wir brauchen.",
       rating: 4,
       imageSrc: "https://randomuser.me/api/portraits/men/72.jpg"
     }
   ];
   
-  // Fallback case studies if loading fails
-  const fallbackCaseStudies = [
-    {
-      id: "cs1",
-      title: "Netzwerkmodernisierung für mittelständisches Unternehmen",
-      description: "Komplette Überarbeitung der Netzwerkinfrastruktur mit sicherer VPN-Lösung und optimiertem WLAN für 50+ Mitarbeiter.",
-      imageSrc: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80",
-      tags: ["Netzwerk", "Sicherheit", "WLAN"],
-      readMoreLink: "#"
-    },
-    {
-      id: "cs2",
-      title: "Cloud-Migration für Steuerkanzlei",
-      description: "Sichere Migration aller Daten und Anwendungen in die Cloud mit besonderem Fokus auf Datenschutz und Verfügbarkeit.",
-      imageSrc: "https://images.unsplash.com/photo-1544890225-2f3faec4cd60?auto=format&fit=crop&q=80",
-      tags: ["Cloud", "Datenschutz", "Migration"],
-      readMoreLink: "#"
-    },
-    {
-      id: "cs3",
-      title: "IT-Support für Einzelhandelsgruppe",
-      description: "Fortlaufende IT-Betreuung von 12 Filialen mit zentraler Verwaltung, Kassensystemen und Warenwirtschaft.",
-      imageSrc: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&q=80",
-      tags: ["Support", "Handel", "Kassensysteme"],
-      readMoreLink: "#"
-    }
-  ];
-  
   // Use fallback data if needed
   const displayTestimonials = testimonials.length > 0 ? testimonials : fallbackTestimonials;
-  const displayCaseStudies = caseStudies.length > 0 ? caseStudies : fallbackCaseStudies;
+  
+  const technologyPartners = [
+    {
+      name: "Microsoft",
+      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Microsoft_logo.svg/512px-Microsoft_logo.svg.png",
+      description: "Offizieller Microsoft-Partner für Cloud-Lösungen und Microsoft 365 Implementierungen."
+    },
+    {
+      name: "Cisco",
+      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Cisco_logo_blue_2016.svg/1200px-Cisco_logo_blue_2016.svg.png",
+      description: "Zertifizierter Partner für Netzwerklösungen und Sicherheitsinfrastruktur."
+    },
+    {
+      name: "HP",
+      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/HP_logo_2012.svg/1200px-HP_logo_2012.svg.png",
+      description: "Autorisierter Händler und Servicepartner für HP Hardware und Drucklösungen."
+    },
+    {
+      name: "Dell",
+      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Dell_Logo.svg/1200px-Dell_Logo.svg.png",
+      description: "Partner für Server, Storage und Workstation-Lösungen für Unternehmen jeder Größe."
+    },
+    {
+      name: "Adobe",
+      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Adobe_Corporate_logo.png/1200px-Adobe_Corporate_logo.png",
+      description: "Lizenzierungspartner für kreative und Dokumenten-Management-Lösungen."
+    },
+    {
+      name: "VMware",
+      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/VMware_logo.svg/1200px-VMware_logo.svg.png",
+      description: "Spezialist für Virtualisierungslösungen und Cloud-Infrastruktur."
+    }
+  ];
   
   const clientLogos = [
     {
@@ -231,77 +217,42 @@ const References = () => {
         </div>
       </section>
       
-      {/* Add Section Divider before Case Studies */}
+      {/* Add Section Divider before Technology Partners */}
       <SectionDivider position="top" />
       
-      {/* Case Studies Section */}
+      {/* Technology Partners Section */}
       <section className="py-16 px-6 md:px-12 bg-secondary/50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-foreground mb-2">Ausgewählte Projekte</h2>
+            <h2 className="text-3xl font-bold text-foreground mb-2">Technology Partners</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Beispiele unserer erfolgreichen IT-Lösungen und Implementierungen
+              Wir arbeiten mit führenden Technologieanbietern zusammen, um Ihnen die besten Lösungen zu bieten
             </p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {isLoadingCaseStudies ? (
-              // Show skeletons while loading
-              Array(3).fill(0).map((_, index) => (
-                <div key={`skeleton-${index}`} className="glassmorphism overflow-hidden rounded-xl border border-blue-300/50 dark:border-blue-500/10 h-full flex flex-col">
-                  <div className="h-48 md:h-56">
-                    <Skeleton className="h-full w-full" />
-                  </div>
-                  <div className="p-6 flex flex-col flex-grow">
-                    <Skeleton className="h-7 w-3/4 mb-2" />
-                    <Skeleton className="h-20 mb-4" />
-                    <Skeleton className="h-5 w-32 mt-auto" />
-                  </div>
+            {technologyPartners.map((partner, index) => (
+              <div 
+                key={index} 
+                className="glassmorphism p-6 flex flex-col items-center text-center animate-fade-in"
+                style={{ animationDelay: `${index * 100}ms` }}
+              >
+                <div className="h-20 flex items-center justify-center mb-6">
+                  <img 
+                    src={partner.logo} 
+                    alt={partner.name} 
+                    className="h-full object-contain"
+                  />
                 </div>
-              ))
-            ) : (
-              displayCaseStudies.map((caseStudy, index) => (
-                <div 
-                  key={caseStudy.id} 
-                  className="glassmorphism overflow-hidden rounded-xl border border-blue-300/50 dark:border-blue-500/10 h-full flex flex-col animate-fade-in"
-                  style={{ animationDelay: `${index * 100}ms` }}
-                >
-                  <div className="h-48 md:h-56 overflow-hidden relative">
-                    <img 
-                      src={caseStudy.imageSrc} 
-                      alt={caseStudy.title} 
-                      className="object-cover h-full w-full transition-transform duration-500 hover:scale-110"
-                    />
-                    <div className="absolute top-4 left-4 flex gap-2 flex-wrap">
-                      {caseStudy.tags.map((tag, tagIndex) => (
-                        <span 
-                          key={tagIndex} 
-                          className="bg-blue-600 dark:bg-blue-500 px-3 py-1 text-xs font-medium text-white rounded-full"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="p-6 flex flex-col flex-grow">
-                    <h3 className="text-xl font-bold text-foreground mb-2">{caseStudy.title}</h3>
-                    <p className="text-muted-foreground mb-4 flex-grow">{caseStudy.description}</p>
-                    <a 
-                      href={caseStudy.readMoreLink} 
-                      className="inline-flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-500 transition-colors mt-auto"
-                    >
-                      Mehr erfahren
-                      <ExternalLink className="ml-1 h-4 w-4" />
-                    </a>
-                  </div>
-                </div>
-              ))
-            )}
+                <h3 className="text-xl font-bold text-foreground mb-2">{partner.name}</h3>
+                <p className="text-muted-foreground">{partner.description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
       
-      {/* Add Section Divider after Case Studies */}
+      {/* Add Section Divider after Technology Partners */}
       <SectionDivider position="bottom" />
       
       {/* Testimonials Section */}

@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, Instagram, Facebook, Linkedin } from 'lucide-react';
 
 const Footer = () => {
@@ -12,7 +12,8 @@ const Footer = () => {
           <div className="space-y-4">
             <div className="flex items-center space-x-2">
               <h2 className="text-2xl font-bold text-blue-600 dark:text-blue-400">
-                Tech<span className="text-foreground">SOS</span>
+                Local<span className="text-foreground">Support</span>
+                <span className="ml-1 text-sm text-muted-foreground">(Frauenfeld)</span>
               </h2>
             </div>
             <p className="text-muted-foreground max-w-md">
@@ -107,7 +108,7 @@ const Footer = () => {
               </li>
               <li className="flex items-center space-x-3 text-muted-foreground">
                 <Mail size={16} className="text-blue-600 dark:text-blue-400" />
-                <span>info@techsos.ch</span>
+                <span>info@localsupport.ch</span>
               </li>
               <li className="flex items-start space-x-3 text-muted-foreground">
                 <MapPin size={16} className="text-blue-600 dark:text-blue-400 mt-1" />
@@ -119,15 +120,15 @@ const Footer = () => {
 
         <div className="border-t border-border mt-12 pt-6 flex flex-col md:flex-row justify-between items-center">
           <p className="text-muted-foreground text-sm">
-            © {new Date().getFullYear()} TechSOS. Alle Rechte vorbehalten.
+            © {new Date().getFullYear()} LocalSupport (Frauenfeld). Alle Rechte vorbehalten.
           </p>
           <div className="flex space-x-6 mt-4 md:mt-0">
-            <a href="#" className="text-muted-foreground hover:text-blue-600 dark:hover:text-blue-400 text-sm transition-colors">
+            <Link to="/privacy" className="text-muted-foreground hover:text-blue-600 dark:hover:text-blue-400 text-sm transition-colors">
               Datenschutzerklärung
-            </a>
-            <a href="#" className="text-muted-foreground hover:text-blue-600 dark:hover:text-blue-400 text-sm transition-colors">
+            </Link>
+            <Link to="/terms" className="text-muted-foreground hover:text-blue-600 dark:hover:text-blue-400 text-sm transition-colors">
               Nutzungsbedingungen
-            </a>
+            </Link>
           </div>
         </div>
       </div>
