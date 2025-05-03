@@ -1,4 +1,3 @@
-
 import React, { useEffect } from "react";
 import { Monitor, Shield, Cpu, Laptop, Server, Code, Wrench, HardDrive, MoveRight } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -31,7 +30,7 @@ const Services = () => {
       icon: <Shield size={32} />,
       title: "Netzwerklösungen",
       description: "Einrichtung, Wartung und Fehlerbehebung von Heim- und Unternehmensnetzwerken. Von einfacher WLAN-Optimierung bis hin zu komplexen Unternehmensnetzwerken sorgen wir für zuverlässige und sichere Konnektivität.",
-      image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80",
+      image: "https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&q=80",
       features: [
         "WLAN-Installation und Optimierung",
         "Netzwerksicherheitsbewertung",
@@ -45,7 +44,7 @@ const Services = () => {
       id: "pc-building",
       icon: <Cpu size={32} />,
       title: "Individueller PC-Bau",
-      description: "Masgeschneiderte Computer, die auf Ihre spezifischen Bedürfnisse zugeschnitten sind. Egal, ob Sie einen High-End-Gaming-PC, eine Workstation für professionelle Anwendungen oder einen zuverlässigen Bürocomputer benötigen, wir bauen ihn nach Ihren Vorgaben.",
+      description: "Maßgeschneiderte Computer, die auf Ihre spezifischen Bedürfnisse zugeschnitten sind. Egal, ob Sie einen High-End-Gaming-PC, eine Workstation für professionelle Anwendungen oder einen zuverlässigen Bürocomputer benötigen, wir bauen ihn nach Ihren Vorgaben.",
       image: "https://images.unsplash.com/photo-1587202372616-b43abea06c2a?auto=format&fit=crop&q=80",
       features: [
         "Individuelle Builds für jeden Zweck",
@@ -67,7 +66,7 @@ const Services = () => {
     {
       icon: <Code size={24} />,
       title: "Softwareentwicklung",
-      description: "Masgeschneiderte Softwarelösungen für Unternehmen."
+      description: "Kleinere Massgeschneiderte Softwarelösungen für Unternehmen. In Partnerschaft mit LT&M"
     },
     {
       icon: <HardDrive size={24} />,
@@ -82,12 +81,12 @@ const Services = () => {
     {
       icon: <Laptop size={24} />,
       title: "Business IT-Lösungen",
-      description: "Umfassendes IT-Management für Unternehmen."
+      description: "Umfassendes IT-Management für Unternehmen wie All in One CRM's. In Partnerschaft mit LT&M"
     },
     {
       icon: <Shield size={24} />,
       title: "Cybersicherheit",
-      description: "Schutz vor digitalen Bedrohungen und Sicherheitslücken."
+      description: "Schutz vor digitalen Bedrohungen und Sicherheitslücken. In Partnerschaft mit LT&M"
     }
   ];
 
