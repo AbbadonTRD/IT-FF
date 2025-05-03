@@ -179,13 +179,8 @@ const Services = () => {
       <SectionDivider position="top" />
       
       {/* Additional Services */}
-      <section className="py-20 px-6 md:px-12 bg-secondary/50" style={{ 
-        backgroundImage: `url('https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&q=80')`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center'
-      }}>
+      <section className="py-20 px-6 md:px-12 bg-secondary/50">
         <div className="max-w-7xl mx-auto relative z-10">
-          <div className="absolute inset-0 bg-background/80 backdrop-blur-sm -z-10 rounded-xl"></div>
           <div className="text-center mb-16 p-6">
             <h2 className="text-3xl font-bold text-foreground mb-2">Zusätzliche Dienstleistungen</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
