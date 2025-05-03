@@ -4,7 +4,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import ThemeToggle from '@/components/ThemeToggle';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -104,37 +104,38 @@ const Navbar = () => {
       </div>
 
       {/* Mobile Navigation Menu */}
-      <motion.div 
-        className={cn('fixed inset-0 z-40 glassmorphism pt-24 px-8 transition-all duration-300 ease-in-out transform md:hidden', isOpen ? 'translate-x-0' : 'translate-x-full')}
-        initial={false}
-        animate={isOpen ? "open" : "closed"}
-        variants={{
-          open: { x: 0, opacity: 1 },
-          closed: { x: "100%", opacity: 0 }
-        }}
-        transition={{ duration: 0.3, ease: "easeInOut" }}
-      >
-        <button 
-          className="absolute top-6 right-6 text-foreground hover:text-blue-400 transition-colors" 
-          onClick={closeMenu}
-          aria-label="Menü schliessen"
-        >
-          <X size={24} />
-        </button>
-        
-        <div className="flex flex-col space-y-4">
-          {navLinks.map(link => (
-            <NavLink 
-              key={link.path} 
-              to={link.path} 
-              className={({isActive}) => cn('text-foreground hover:text-blue-400 py-2 text-xl transition-colors duration-300', isActive && 'text-blue-500')}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div 
+            className="fixed inset-0 z-40 bg-background/95 dark:bg-background/98 backdrop-blur-md pt-24 px-8 md:hidden"
+            initial={{ x: "100%", opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: "100%", opacity: 0 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+          >
+            <button 
+              className="absolute top-6 right-6 text-foreground hover:text-blue-400 transition-colors" 
               onClick={closeMenu}
+              aria-label="Menü schliessen"
             >
-              {link.name}
-            </NavLink>
-          ))}
-        </div>
-      </motion.div>
+              <X size={24} />
+            </button>
+            
+            <div className="flex flex-col space-y-4">
+              {navLinks.map(link => (
+                <NavLink 
+                  key={link.path} 
+                  to={link.path} 
+                  className={({isActive}) => cn('text-foreground hover:text-blue-400 py-2 text-xl transition-colors duration-300', isActive && 'text-blue-500')}
+                  onClick={closeMenu}
+                >
+                  {link.name}
+                </NavLink>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 };
