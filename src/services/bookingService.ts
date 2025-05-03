@@ -78,8 +78,8 @@ export const createAppointment = async (appointmentData: AppointmentData): Promi
         slot_field: slotField
       };
       
-      // Use the correct typing for the RPC function call
-      const { error: slotError } = await supabase.rpc('decrement_slot', params);
+      // Use explicitly typed RPC call
+      const { error: slotError } = await supabase.rpc<void>('decrement_slot', params);
       
       if (slotError) {
         console.error("Error updating available slot:", slotError);
