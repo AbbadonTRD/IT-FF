@@ -29,6 +29,11 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({
   const isMobile = useIsMobile();
   const { availabilityData, loading, refetchAvailabilityData } = useAvailabilityData();
 
+  useEffect(() => {
+    // Log calendar interaction events
+    console.log("CalendarSection rendered with:", { date, timeSlot, availabilityDataCount: availabilityData.length });
+  }, [date, timeSlot, availabilityData]);
+
   // Reset time slot if it's not available for the selected date
   useEffect(() => {
     if (date && timeSlot) {
@@ -38,14 +43,17 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({
       if (slotData) {
         if (timeSlot === '18:00 Uhr' && slotData.slots_18_00 <= 0) {
           setTimeSlot('');
+          console.log("Resetting time slot 18:00 as it's no longer available");
         } else if (timeSlot === '19:00 Uhr' && slotData.slots_19_00 <= 0) {
           setTimeSlot('');
+          console.log("Resetting time slot 19:00 as it's no longer available");
         }
       }
     }
   }, [date, timeSlot, availabilityData, setTimeSlot]);
 
   const handleDateSelect = (newDate: Date | undefined) => {
+    console.log("Date selected in CalendarSection:", newDate);
     setDate(newDate);
     // Reset time slot when date changes
     setTimeSlot('');
@@ -57,7 +65,7 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({
     : "";
 
   return (
-    <div className="glassmorphism p-4 md:p-6 animate-fade-in">
+    <div className="glassmorphism p-4 md:p-6 animate-fade-in pointer-events-auto" style={{ zIndex: 20 }}>
       <div className="flex items-center space-x-2 mb-4">
         <CalendarClock className="h-5 w-5 text-blue-500" />
         <h3 className="text-xl font-medium">Datum & Uhrzeit wählen</h3>

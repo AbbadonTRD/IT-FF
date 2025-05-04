@@ -22,8 +22,28 @@ export interface AppointmentData {
   service_type: string;
 }
 
+// Swiss holidays (simplified list - can be expanded)
+const SWISS_HOLIDAYS = [
+  { day: 1, month: 1, name: "New Year's Day" },
+  { day: 2, month: 1, name: "Berchtold's Day" },
+  { day: 1, month: 5, name: "Labor Day" },
+  { day: 1, month: 8, name: "Swiss National Day" },
+  { day: 25, month: 12, name: "Christmas" },
+  { day: 26, month: 12, name: "St. Stephen's Day" },
+  // Easter and other moving holidays would need special calculation
+];
+
+// Check if a date is a holiday
+export const isHoliday = (date: Date): boolean => {
+  const day = date.getDate();
+  const month = date.getMonth() + 1; // JavaScript months are 0-indexed
+  
+  return SWISS_HOLIDAYS.some(holiday => holiday.day === day && holiday.month === month);
+};
+
 // Get all available slots
 export const getAvailableSlots = async (): Promise<AvailableSlot[]> => {
+  console.log("Fetching available slots from database");
   try {
     const { data, error } = await supabase
       .from('available_slots')
@@ -36,6 +56,7 @@ export const getAvailableSlots = async (): Promise<AvailableSlot[]> => {
       throw error;
     }
     
+    console.log(`Retrieved ${data?.length || 0} slot records from database`);
     return data || [];
   } catch (error) {
     console.error("Error in getAvailableSlots:", error);
@@ -46,6 +67,7 @@ export const getAvailableSlots = async (): Promise<AvailableSlot[]> => {
 // Create a new appointment
 export const createAppointment = async (appointmentData: AppointmentData): Promise<{ success: boolean; error?: any }> => {
   try {
+    console.log("Creating appointment:", appointmentData);
     // Insert the appointment
     const { error: appointmentError } = await supabase
       .from('appointments')
@@ -96,6 +118,7 @@ export const createAppointment = async (appointmentData: AppointmentData): Promi
       }
     }
     
+    console.log("Appointment created successfully");
     return { success: true };
   } catch (error) {
     console.error("Error in createAppointment:", error);

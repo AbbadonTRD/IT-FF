@@ -1,7 +1,7 @@
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { format } from 'date-fns';
-import { AvailableSlot } from '@/services/bookingService';
+import { AvailableSlot, isHoliday } from '@/services/bookingService';
 import { 
   Select,
   SelectContent,
@@ -30,14 +30,24 @@ const TimeSlotSelector: React.FC<TimeSlotSelectorProps> = ({
   isLoading,
   className = ""
 }) => {
+  useEffect(() => {
+    // Log component mounting and props
+    console.log("TimeSlotSelector rendered:", { date, timeSlot, availabilityCount: availabilityData.length });
+  }, [date, timeSlot, availabilityData]);
+
   // Check if a time slot is available for the selected date
   const isTimeSlotAvailable = (time: string): boolean => {
     if (!date) return false;
     
+    // Check for holiday
+    if (isHoliday(date)) return false;
+    
     const dateString = format(date, 'yyyy-MM-dd');
     const slotData = availabilityData.find(slot => slot.day === dateString);
     
-    if (!slotData) return true; // No data means we don't know yet
+    // If no explicit data for this date, assume available
+    // This allows year-round booking even for dates not in the database
+    if (!slotData) return true;
     
     if (time === '18:00 Uhr') {
       return slotData.slots_18_00 > 0;
@@ -48,10 +58,15 @@ const TimeSlotSelector: React.FC<TimeSlotSelectorProps> = ({
     return false;
   };
 
+  const handleTimeSlotChange = (value: string) => {
+    console.log("Time slot selected:", value);
+    onTimeSlotChange(value);
+  };
+
   return (
     <div className="mb-4">
       <label className="block text-foreground font-medium mb-2">Uhrzeit wählen</label>
-      <div className="relative">
+      <div className="relative pointer-events-auto" style={{ zIndex: 10 }}>
         {isLoading && (
           <div className="absolute inset-0 flex items-center justify-center bg-background/40 z-10 rounded-md">
             <div className="animate-spin h-5 w-5 border-2 border-blue-500 border-t-transparent rounded-full"></div>
@@ -59,7 +74,7 @@ const TimeSlotSelector: React.FC<TimeSlotSelectorProps> = ({
         )}
         <Select 
           value={timeSlot} 
-          onValueChange={onTimeSlotChange} 
+          onValueChange={handleTimeSlotChange} 
           disabled={!date || isLoading}
         >
           <SelectTrigger className={`bg-background border-blue-500/50 pointer-events-auto ${className}`}>
@@ -74,7 +89,7 @@ const TimeSlotSelector: React.FC<TimeSlotSelectorProps> = ({
                   key={time} 
                   value={time}
                   disabled={!isAvailable}
-                  className="text-base py-2.5"
+                  className="text-base py-2.5 pointer-events-auto"
                 >
                   {time} {!isAvailable ? '(Ausgebucht)' : ''}
                 </SelectItem>
