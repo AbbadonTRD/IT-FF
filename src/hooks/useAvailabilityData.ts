@@ -6,15 +6,20 @@ import { toast } from '@/hooks/use-toast';
 export const useAvailabilityData = () => {
   const [availabilityData, setAvailabilityData] = useState<AvailableSlot[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<Error | null>(null);
 
   const fetchAvailabilityData = async () => {
     setLoading(true);
+    setError(null);
+    
     try {
+      console.log("Fetching availability data...");
       const data = await getAvailableSlots();
       console.log("Fetched availability data:", data);
       setAvailabilityData(data);
     } catch (error) {
       console.error("Error fetching availability data:", error);
+      setError(error instanceof Error ? error : new Error('Unknown error fetching availability data'));
       toast({
         title: "Fehler",
         description: "Die Verfügbarkeitsdaten konnten nicht geladen werden. Bitte versuchen Sie es später erneut.",
@@ -27,12 +32,24 @@ export const useAvailabilityData = () => {
 
   // Fetch availability data on component mount
   useEffect(() => {
+    console.log("useAvailabilityData hook mounted");
     fetchAvailabilityData();
+    
+    // Set up periodic refresh every 5 minutes
+    const refreshInterval = setInterval(() => {
+      console.log("Refreshing availability data...");
+      fetchAvailabilityData();
+    }, 5 * 60 * 1000);
+    
+    return () => {
+      clearInterval(refreshInterval);
+    };
   }, []);
 
   return {
     availabilityData,
     loading,
+    error,
     refetchAvailabilityData: fetchAvailabilityData
   };
 };
