@@ -1,9 +1,9 @@
 
 import React, { useEffect } from 'react';
-import { format, isEqual, isWeekend, isToday, isSunday } from 'date-fns';
+import { format, isEqual, isWeekend, isToday, isSunday, addYears } from 'date-fns';
 import { de } from 'date-fns/locale';
 import { Calendar } from '@/components/ui/calendar';
-import { Info } from 'lucide-react';
+import { Info, CalendarIcon } from 'lucide-react';
 import { AvailableSlot, getAvailabilityColor, isHoliday } from '@/services/bookingService';
 
 interface DateSelectorProps {
@@ -21,7 +21,11 @@ const DateSelector: React.FC<DateSelectorProps> = ({
 }) => {
   useEffect(() => {
     // Log to verify component mounts and props
-    console.log("DateSelector rendered:", { availabilityData, isLoading, selectedDate: date });
+    console.log("DateSelector rendered:", { 
+      availabilityDataLength: availabilityData.length, 
+      isLoading, 
+      selectedDate: date 
+    });
   }, [availabilityData, isLoading, date]);
 
   // Function to check if a day is fully booked
@@ -41,13 +45,13 @@ const DateSelector: React.FC<DateSelectorProps> = ({
     
     // Check if it's a holiday
     if (isHoliday(date)) {
-      return 'bg-red-100 dark:bg-red-900/20'; // Holiday - no availability
+      return 'bg-red-200 dark:bg-red-800/30 text-red-800 dark:text-red-200'; // Holiday - no availability
     }
     
     if (!slotData) {
       // For dates not in database, defaults based on day
       if (isWeekend(date) && !isSunday(date)) {
-        return 'bg-yellow-100 dark:bg-yellow-900/20'; // Limited availability on Saturdays
+        return 'bg-amber-100 dark:bg-amber-800/20 text-amber-800 dark:text-amber-200'; // Limited availability on Saturdays
       }
       return ''; // Regular availability for non-specified dates
     }
@@ -65,52 +69,70 @@ const DateSelector: React.FC<DateSelectorProps> = ({
     const isTodayDate = isToday(day);
     
     return (
-      <div className={`h-full w-full flex items-center justify-center rounded-full
-        ${isSelected ? 'bg-primary text-primary-foreground' : availabilityColor}
-        ${isTodayDate && !isSelected ? 'ring-2 ring-primary' : ''}
-        pointer-events-auto`}>
+      <div className={`h-9 w-9 rounded-full flex items-center justify-center
+        ${isSelected ? 'bg-primary text-primary-foreground ring-2 ring-primary' : availabilityColor}
+        ${isTodayDate && !isSelected ? 'ring-2 ring-blue-500 font-bold' : ''}
+        hover:bg-blue-100 dark:hover:bg-blue-800/30 transition-colors
+        pointer-events-auto cursor-pointer`}>
         {dateString}
       </div>
     );
   };
 
   const handleSelectDate = (date: Date | undefined) => {
-    console.log("Date selected:", date);
+    console.log("Date selected in DateSelector:", date);
     onDateChange(date);
   };
+
+  // Calculate start date (today) and end date (2 years from now)
+  const today = new Date();
+  const twoYearsLater = addYears(today, 2);
 
   return (
     <div className="mb-6">
       <label className="block text-foreground font-medium mb-2">Datum wählen</label>
       
-      <div className={`calendar-container pointer-events-auto relative ${isLoading ? 'opacity-60' : ''}`} style={{ zIndex: 30 }}>
+      <div className="calendar-container pointer-events-auto relative" style={{ zIndex: 50 }}>
         {isLoading && (
-          <div className="absolute inset-0 flex items-center justify-center bg-background/40 z-40 rounded-md">
+          <div className="absolute inset-0 flex items-center justify-center bg-background/40 z-50 rounded-md">
             <div className="animate-spin h-6 w-6 border-2 border-blue-500 border-t-transparent rounded-full"></div>
           </div>
         )}
-        <Calendar
-          mode="single"
-          selected={date}
-          onSelect={handleSelectDate}
-          locale={de}
-          disabled={(date) => {
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
-            const sixMonthsLater = new Date();
-            sixMonthsLater.setMonth(sixMonthsLater.getMonth() + 24); // Extended to 2 years
-            
-            return date < today || date > sixMonthsLater || isSunday(date) || (isFullyBooked(date) && isHoliday(date));
-          }}
-          className="rounded-md border border-blue-500/50 bg-background w-full pointer-events-auto z-20"
-          components={{
-            Day: ({ date: dayDate, selected }) => renderDay(dayDate, selected ? new Date(selected) : undefined)
-          }}
-        />
+        
+        <div className="glassmorphism p-4 rounded-lg border border-blue-500/30 shadow-lg pointer-events-auto">
+          <Calendar
+            mode="single"
+            selected={date}
+            onSelect={handleSelectDate}
+            locale={de}
+            disabled={(date) => {
+              // Disable dates before today, after 2 years later, Sundays, or fully booked days
+              return date < today || 
+                    date > twoYearsLater || 
+                    isSunday(date) || 
+                    (isFullyBooked(date) && isHoliday(date));
+            }}
+            className="rounded-md w-full pointer-events-auto z-50"
+            components={{
+              Day: ({ date: dayDate, selected }) => renderDay(dayDate, selected ? new Date(selected) : undefined)
+            }}
+            showOutsideDays={true}
+          />
+        </div>
 
-        <div className="mt-2 flex items-center text-sm text-muted-foreground">
-          <Info className="h-4 w-4 mr-1" />
-          <span>Hinweis: Gelb = begrenzte Verfügbarkeit, Rot = ausgebucht/Feiertag, Sonntags geschlossen</span>
+        <div className="mt-4 flex flex-col sm:flex-row gap-2 sm:gap-4 text-sm text-muted-foreground">
+          <div className="flex items-center">
+            <div className="h-3 w-3 rounded-full bg-amber-100 dark:bg-amber-800/20 mr-1.5"></div>
+            <span>Begrenzte Verfügbarkeit</span>
+          </div>
+          <div className="flex items-center">
+            <div className="h-3 w-3 rounded-full bg-red-200 dark:bg-red-800/30 mr-1.5"></div>
+            <span>Ausgebucht/Feiertag</span>
+          </div>
+          <div className="flex items-center">
+            <div className="h-3 w-3 rounded-full ring-2 ring-blue-500 mr-1.5"></div>
+            <span>Heute</span>
+          </div>
         </div>
       </div>
     </div>
