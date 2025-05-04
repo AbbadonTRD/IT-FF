@@ -177,14 +177,13 @@ export const createAppointment = async (appointmentData: AppointmentData): Promi
   }
 };
 
-// Function to get availability color for a specific day
+// Function to get availability color for a specific day - modified to use only real data
 export const getAvailabilityColor = (slots18: number, slots19: number): string => {
   const totalSlots = slots18 + slots19;
   
   if (totalSlots <= 0) {
     return 'bg-red-200 dark:bg-red-800/30 text-red-800 dark:text-red-200'; // No availability
-  } else if (totalSlots <= 2) {
-    return 'bg-amber-100 dark:bg-amber-800/20 text-amber-800 dark:text-amber-200'; // Limited availability
   }
-  return ''; // Regular availability
+  
+  return ''; // Regular availability - no special color
 };
