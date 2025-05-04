@@ -66,9 +66,9 @@ const TimeSlotSelector: React.FC<TimeSlotSelectorProps> = ({
   return (
     <div className="mb-4">
       <label className="block text-foreground font-medium mb-2">Uhrzeit wählen</label>
-      <div className="relative pointer-events-auto" style={{ zIndex: 10 }}>
+      <div className="relative pointer-events-auto">
         {isLoading && (
-          <div className="absolute inset-0 flex items-center justify-center bg-background/40 z-10 rounded-md">
+          <div className="absolute inset-0 flex items-center justify-center bg-background/40 rounded-md">
             <div className="animate-spin h-5 w-5 border-2 border-blue-500 border-t-transparent rounded-full"></div>
           </div>
         )}
@@ -80,7 +80,7 @@ const TimeSlotSelector: React.FC<TimeSlotSelectorProps> = ({
           <SelectTrigger className={`bg-background border-blue-500/50 pointer-events-auto ${className}`}>
             <SelectValue placeholder="Wählen Sie eine Uhrzeit" />
           </SelectTrigger>
-          <SelectContent className="bg-popover border-blue-500/50 z-50 pointer-events-auto">
+          <SelectContent className="bg-popover border-blue-500/50 pointer-events-auto">
             {availableTimeSlots.map(time => {
               const isAvailable = isTimeSlotAvailable(time);
               
