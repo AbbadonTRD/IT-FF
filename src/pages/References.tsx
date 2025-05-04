@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { Star, Award, Building, Users, CheckCircle, MoveRight } from "lucide-react";
@@ -94,7 +95,7 @@ const References = () => {
   // Use fallback data if needed
   const displayTestimonials = testimonials.length > 0 ? testimonials : fallbackTestimonials;
   
-  // Updated technology partners with Hostinger using the uploaded image
+  // Updated technology partners with Hostinger using the newly uploaded image
   const technologyPartners = [
     {
       name: "Microsoft",
@@ -114,7 +115,7 @@ const References = () => {
     },
     {
       name: "Hostinger",
-      logo: "/lovable-uploads/a2e24ac7-4169-497e-9be8-253e97d3eeb5.png"
+      logo: "/lovable-uploads/2d80ad5d-d396-4bf8-b917-bbd916b42a15.png"
     },
     {
       name: "OpenAI",
