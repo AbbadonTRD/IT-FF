@@ -7,6 +7,7 @@ export const useAvailabilityData = () => {
   const [availabilityData, setAvailabilityData] = useState<AvailableSlot[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<Error | null>(null);
+  const [lastFetch, setLastFetch] = useState<Date>(new Date());
 
   const fetchAvailabilityData = async () => {
     setLoading(true);
@@ -16,7 +17,10 @@ export const useAvailabilityData = () => {
       console.log("Fetching availability data...");
       const data = await getAvailableSlots();
       console.log("Fetched availability data:", data);
+      
+      // Update the data and last fetch time
       setAvailabilityData(data);
+      setLastFetch(new Date());
     } catch (error) {
       console.error("Error fetching availability data:", error);
       setError(error instanceof Error ? error : new Error('Unknown error fetching availability data'));
@@ -50,6 +54,7 @@ export const useAvailabilityData = () => {
     availabilityData,
     loading,
     error,
+    lastFetch,
     refetchAvailabilityData: fetchAvailabilityData
   };
 };
