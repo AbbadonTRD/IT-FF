@@ -88,14 +88,14 @@ const DateSelector: React.FC<DateSelectorProps> = ({
     <div className="mb-6">
       <label className="block text-foreground font-medium mb-2">Datum wählen</label>
       
-      <div className="calendar-container" style={{ position: 'relative' }}>
+      <div className="calendar-container">
         {isLoading && (
-          <div className="absolute inset-0 flex items-center justify-center bg-background/40 z-[100] rounded-md">
+          <div className="absolute inset-0 flex items-center justify-center bg-background/40 rounded-md">
             <div className="animate-spin h-6 w-6 border-2 border-blue-500 border-t-transparent rounded-full"></div>
           </div>
         )}
         
-        <div className="glassmorphism p-4 rounded-lg border border-blue-500/30 shadow-lg" style={{ position: 'relative', zIndex: 60 }}>
+        <div className="glassmorphism p-4 rounded-lg border border-blue-500/30 shadow-lg">
           <Calendar
             mode="single"
             selected={date}
@@ -109,7 +109,6 @@ const DateSelector: React.FC<DateSelectorProps> = ({
                     isFullyBooked(date);
             }}
             className="rounded-md w-full pointer-events-auto"
-            style={{ zIndex: 70 }}
             components={{
               Day: ({ date: dayDate, selected }) => renderDay(dayDate, selected ? new Date(selected) : undefined)
             }}
