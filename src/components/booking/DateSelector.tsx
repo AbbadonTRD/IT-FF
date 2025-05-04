@@ -69,7 +69,7 @@ const DateSelector: React.FC<DateSelectorProps> = ({
         ${isSelected ? 'bg-primary text-primary-foreground ring-2 ring-primary' : availabilityColor}
         ${isTodayDate && !isSelected ? 'ring-2 ring-blue-500 font-bold' : ''}
         hover:bg-blue-100 dark:hover:bg-blue-800/30 transition-colors
-        cursor-pointer`}>
+        pointer-events-auto cursor-pointer`}>
         {dateString}
       </div>
     );
@@ -88,14 +88,14 @@ const DateSelector: React.FC<DateSelectorProps> = ({
     <div className="mb-6">
       <label className="block text-foreground font-medium mb-2">Datum wählen</label>
       
-      <div className="calendar-container relative z-50 pointer-events-auto">
+      <div className="calendar-container" style={{ position: 'relative' }}>
         {isLoading && (
-          <div className="absolute inset-0 flex items-center justify-center bg-background/40 z-50 rounded-md">
+          <div className="absolute inset-0 flex items-center justify-center bg-background/40 z-[100] rounded-md">
             <div className="animate-spin h-6 w-6 border-2 border-blue-500 border-t-transparent rounded-full"></div>
           </div>
         )}
         
-        <div className="glassmorphism p-4 rounded-lg border border-blue-500/30 shadow-lg relative z-50 pointer-events-auto">
+        <div className="glassmorphism p-4 rounded-lg border border-blue-500/30 shadow-lg" style={{ position: 'relative', zIndex: 60 }}>
           <Calendar
             mode="single"
             selected={date}
@@ -108,7 +108,8 @@ const DateSelector: React.FC<DateSelectorProps> = ({
                     isSunday(date) || 
                     isFullyBooked(date);
             }}
-            className="rounded-md w-full pointer-events-auto z-50"
+            className="rounded-md w-full pointer-events-auto"
+            style={{ zIndex: 70 }}
             components={{
               Day: ({ date: dayDate, selected }) => renderDay(dayDate, selected ? new Date(selected) : undefined)
             }}
