@@ -4,6 +4,8 @@ import { BlogPost } from '@/types/contentful';
 
 // Transform Ghost post to our BlogPost format
 export const transformGhostPost = (post: any): BlogPost => {
+  console.log('Transforming Ghost post:', post.id, post.slug);
+  
   return {
     id: post.id,
     title: post.title || '',
@@ -41,6 +43,7 @@ export const getAllBlogPosts = async (): Promise<BlogPost[]> => {
 // Get blog post by slug
 export const getBlogPostBySlug = async (slug: string): Promise<BlogPost | null> => {
   try {
+    console.log('Fetching post by slug:', slug);
     const post = await ghostClient.posts.read({
       slug: slug
     }, {
@@ -48,6 +51,7 @@ export const getBlogPostBySlug = async (slug: string): Promise<BlogPost | null> 
     });
     
     if (!post) {
+      console.log('Post not found for slug:', slug);
       return null;
     }
     

@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 interface BlogPost {
   id: string;
   title: string;
-  slug?: string;
+  slug: string;
   excerpt?: string;
   date: string;
   readTime: string;
@@ -29,7 +29,7 @@ const RelatedPosts: React.FC<RelatedPostsProps> = ({ posts, ids }) => {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {posts.map((post, index) => (
           <div key={index} className="glassmorphism overflow-hidden card-hover">
-            <Link to={`/blog/${ids[index]}`} className="block">
+            <Link to={`/blog/${post.slug}`} className="block">
               <div className="p-6">
                 <h4 className="text-lg font-medium text-white mb-2 hover:text-psyco-green-light transition-colors">
                   {post.title}

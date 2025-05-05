@@ -5,6 +5,12 @@ import GhostContentAPI from "@tryghost/content-api";
 const API_URL = import.meta.env.VITE_GHOST_API_URL || 'https://srv814005.hstgr.cloud';
 const CONTENT_API_KEY = import.meta.env.VITE_GHOST_CONTENT_API_KEY || '9e587393b9915cdd46f5de83d7';
 
+// Log configuration at startup
+console.log('Ghost CMS Configuration:', { 
+  url: API_URL,
+  key: CONTENT_API_KEY ? '****' + CONTENT_API_KEY.substring(CONTENT_API_KEY.length - 4) : 'Missing'
+});
+
 // Create a single instance of the Ghost client to use across the application
 export const ghostClient = new GhostContentAPI({
   url: API_URL,
