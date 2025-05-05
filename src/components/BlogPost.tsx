@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils';
 
 interface BlogPostProps {
   id: string;
+  slug: string;
   title: string;
   excerpt: string;
   date: string;
@@ -20,6 +21,7 @@ interface BlogPostProps {
 
 const BlogPost = ({
   id,
+  slug,
   title,
   excerpt,
   date,
@@ -40,7 +42,7 @@ const BlogPost = ({
       )}
       style={style}
     >
-      <Link to={`/blog/${id}`}>
+      <Link to={`/blog/${slug}`}>
         <div className="relative h-52 overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-t from-psyco-black-DEFAULT to-transparent z-10"></div>
           <img 
@@ -57,7 +59,7 @@ const BlogPost = ({
       </Link>
       
       <div className="p-6">
-        <Link to={`/blog/${id}`}>
+        <Link to={`/blog/${slug}`}>
           <h3 className="text-xl font-semibold text-foreground mb-2 hover:text-techsos-blue-light transition-colors">
             {title}
           </h3>

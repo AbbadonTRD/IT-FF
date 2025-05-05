@@ -14,20 +14,21 @@ import { toast } from "sonner";
 import SectionDivider from "@/components/SectionDivider";
 
 const BlogDetail: React.FC = () => {
-  const { id } = useParams<{ id: string }>();
+  const { slug } = useParams<{ slug: string }>();
   
   const { data: post, isLoading: isLoadingPost, error: postError } = useQuery({
-    queryKey: ['blogPost', id],
-    queryFn: () => getBlogPostBySlug(id || ''),
-    enabled: !!id,
+    queryKey: ['blogPost', slug],
+    queryFn: () => getBlogPostBySlug(slug || ''),
+    enabled: !!slug,
   });
   
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [id]);
+  }, [slug]);
   
   useEffect(() => {
     if (postError) {
+      console.error('Error fetching blog post:', postError);
       toast.error("Fehler beim Laden des Blog-Beitrags");
     }
   }, [postError]);
@@ -82,6 +83,7 @@ const BlogDetail: React.FC = () => {
     return (
       <div className="pt-32 pb-16 px-6 md:px-12 text-center">
         <h1 className="text-2xl font-bold text-foreground mb-4">Blog post not found</h1>
+        <p className="mb-4 text-muted-foreground">The blog post you're looking for could not be found.</p>
         <Link to="/blog" className="text-psyco-green-DEFAULT hover:text-psyco-green-light">
           Return to blog
         </Link>
