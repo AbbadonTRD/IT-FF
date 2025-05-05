@@ -18,33 +18,6 @@ export const ghostClient = new GhostContentAPI({
   version: 'v5.0'
 });
 
-// Add request logging wrapper for debugging
-const originalBrowse = ghostClient.posts.browse;
-ghostClient.posts.browse = async function(...args: any[]) {
-  console.log('Ghost API request (browse):', JSON.stringify(args));
-  try {
-    const result = await originalBrowse.apply(this, args);
-    console.log(`Ghost API response (browse): ${result?.length || 0} posts found`);
-    return result;
-  } catch (error) {
-    console.error('Ghost API error (browse):', error);
-    throw error;
-  }
-};
-
-const originalRead = ghostClient.posts.read;
-ghostClient.posts.read = async function(...args: any[]) {
-  console.log('Ghost API request (read):', JSON.stringify(args));
-  try {
-    const result = await originalRead.apply(this, args);
-    console.log('Ghost API response (read):', result ? `Post found: ${result.slug}` : 'No post found');
-    return result;
-  } catch (error) {
-    console.error('Ghost API error (read):', error);
-    throw error;
-  }
-};
-
 // Supported content types
 export const CONTENT_TYPE_POST = 'post';
 export const CONTENT_TYPE_PAGE = 'page';
