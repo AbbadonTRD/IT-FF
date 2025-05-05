@@ -26,7 +26,7 @@ const HeroSection = () => {
   }, []);
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+    <div className="relative min-h-screen flex items-center justify-center overflow-hidden pt-28 md:pt-16">
       {/* Background Elements */}
       <div 
         ref={backgroundRef}
@@ -71,8 +71,8 @@ const HeroSection = () => {
       <div className="container mx-auto px-6 relative z-10 flex flex-col md:flex-row items-center">
         <div className="flex flex-col items-center md:items-start md:w-1/2">
           <SlideIn delay={1}>
-            <div className="flex items-center mb-4">
-              <div className="bg-blue-500/20 text-blue-600 dark:text-blue-400 rounded-full px-4 py-1 text-sm font-medium inline-flex items-center">
+            <div className="flex items-center mb-4 mt-8 md:mt-0">
+              <div className="z-10 bg-blue-500/20 text-blue-600 dark:text-blue-400 rounded-full px-4 py-1 text-sm font-medium inline-flex items-center">
                 <Sparkles className="h-3.5 w-3.5 mr-1" />
                 IT Support Frauenfeld & Umgebung
               </div>

@@ -13,14 +13,13 @@ const Footer = () => {
             <div className="flex items-center space-x-2">
               <img 
                 src="/lovable-uploads/0449c1c9-624d-45b2-b131-54e2cf29432c.png" 
-                alt="LocalSupport Logo" 
+                alt="IT-Frauenfeld Logo" 
                 className="h-14 w-auto object-contain" 
               />
               <div>
                 <h2 className="text-2xl font-bold text-blue-600 dark:text-blue-400">
-                  Local<span className="text-foreground">Support</span>
+                  IT-<span className="text-foreground">Frauenfeld</span>
                 </h2>
-                <span className="text-sm text-muted-foreground">(Frauenfeld)</span>
               </div>
             </div>
             <p className="text-muted-foreground max-w-md">
@@ -118,7 +117,7 @@ const Footer = () => {
               </li>
               <li className="flex items-center space-x-3 text-muted-foreground">
                 <Mail size={16} className="text-blue-600 dark:text-blue-400 flex-shrink-0" />
-                <span>info@localsupport.ch</span>
+                <span>info@it-frauenfeld.ch</span>
               </li>
               <li className="flex items-start space-x-3 text-muted-foreground">
                 <MapPin size={16} className="text-blue-600 dark:text-blue-400 mt-1 flex-shrink-0" />
@@ -130,7 +129,7 @@ const Footer = () => {
 
         <div className="border-t border-border mt-12 pt-6 flex flex-col md:flex-row justify-between items-center">
           <p className="text-muted-foreground text-sm">
-            © {new Date().getFullYear()} LocalSupport (Frauenfeld). Alle Rechte vorbehalten.
+            © {new Date().getFullYear()} IT-Frauenfeld. Alle Rechte vorbehalten.
           </p>
           <div className="flex space-x-6 mt-4 md:mt-0">
             <Link to="/privacy" className="text-muted-foreground hover:text-blue-600 dark:hover:text-blue-400 text-sm transition-colors">
