@@ -22,21 +22,29 @@ const Blog = () => {
   const { data: blogPosts, isLoading, error } = useQuery({
     queryKey: ['blogPosts'],
     queryFn: getAllBlogPosts,
-    retry: 3,
-    onError: (err) => {
-      console.error('Blog posts query error:', err);
-      toast.error("Fehler beim Laden der Blog-Beiträge");
-    }
+    retry: 3
   });
 
-  const { data: tags } = useQuery({
+  // Handle error with useEffect instead of onError callback
+  useEffect(() => {
+    if (error) {
+      console.error('Blog posts query error:', error);
+      toast.error("Fehler beim Laden der Blog-Beiträge");
+    }
+  }, [error]);
+
+  const { data: tags, error: tagsError } = useQuery({
     queryKey: ['blogTags'],
     queryFn: getAllTags,
-    retry: 3,
-    onError: (err) => {
-      console.error('Blog tags query error:', err);
-    }
+    retry: 3
   });
+  
+  // Handle tags error
+  useEffect(() => {
+    if (tagsError) {
+      console.error('Blog tags query error:', tagsError);
+    }
+  }, [tagsError]);
   
   // Extract unique categories from Ghost tags
   const ghostCategories = React.useMemo(() => {
@@ -51,14 +59,6 @@ const Blog = () => {
     return allCategories.length > 1 ? allCategories : categories; // Fallback to static categories if no tags
   }, [tags]);
 
-  // Show error toast if fetching fails
-  useEffect(() => {
-    if (error) {
-      console.error('Blog posts error detected:', error);
-      toast.error("Fehler beim Laden der Blog-Beiträge");
-    }
-  }, [error]);
-  
   // Log when blogPosts changes
   useEffect(() => {
     console.log('Blog posts data:', blogPosts ? `${blogPosts.length} posts` : 'No posts');

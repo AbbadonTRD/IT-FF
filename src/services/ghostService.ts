@@ -35,9 +35,24 @@ export const getAllBlogPosts = async (): Promise<BlogPost[]> => {
     });
     
     console.log(`Retrieved ${posts.length} posts from Ghost`);
+    
+    if (posts.length === 0) {
+      console.warn('WARNING: No posts returned from Ghost API');
+    } else {
+      console.log('First post title:', posts[0].title);
+    }
+    
     return posts.map(transformGhostPost);
   } catch (error) {
     console.error('Error fetching blog posts:', error);
+    
+    // More detailed error logging
+    if (error instanceof Error) {
+      console.error(`Error type: ${error.name}, Message: ${error.message}`);
+      console.error('Stack trace:', error.stack);
+    }
+    
+    // Return empty array instead of throwing
     return [];
   }
 };
@@ -57,18 +72,22 @@ export const getBlogPostBySlug = async (slug: string): Promise<BlogPost | null> 
       return null;
     }
     
+    console.log('Post found:', post.id, post.title);
     const transformedPost = transformGhostPost(post);
     
     // Fetch related posts based on primary tag
     if (post.primary_tag) {
       try {
+        console.log(`Fetching related posts for tag: ${post.primary_tag.slug}`);
         const relatedPosts = await ghostClient.posts.browse({
           filter: `tag:${post.primary_tag.slug}+id:-${post.id}`, // Same tag but not the current post
           limit: 3,
           include: ['tags', 'authors']
         });
         
+        console.log(`Found ${relatedPosts.length} related posts`);
         transformedPost.relatedPosts = relatedPosts.map(related => related.id);
+        console.log('Related post IDs:', transformedPost.relatedPosts);
       } catch (err) {
         console.error('Error fetching related posts:', err);
       }
@@ -77,6 +96,13 @@ export const getBlogPostBySlug = async (slug: string): Promise<BlogPost | null> 
     return transformedPost;
   } catch (error) {
     console.error(`Error fetching blog post with slug "${slug}":`, error);
+    
+    // More detailed error logging
+    if (error instanceof Error) {
+      console.error(`Error type: ${error.name}, Message: ${error.message}`);
+      console.error('Stack trace:', error.stack);
+    }
+    
     return null;
   }
 };
@@ -84,6 +110,7 @@ export const getBlogPostBySlug = async (slug: string): Promise<BlogPost | null> 
 // Get blog post by ID
 export const getBlogPostById = async (id: string): Promise<BlogPost | null> => {
   try {
+    console.log('Fetching post by ID:', id);
     const post = await ghostClient.posts.read({
       id: id
     }, {
@@ -105,9 +132,23 @@ export const getAllTags = async () => {
       limit: 'all'
     });
     console.log(`Retrieved ${tags.length} tags from Ghost`);
+    
+    if (tags.length === 0) {
+      console.warn('WARNING: No tags returned from Ghost API');
+    } else {
+      console.log('Sample tags:', tags.slice(0, 3).map(t => t.name).join(', '));
+    }
+    
     return tags;
   } catch (error) {
     console.error('Error fetching tags:', error);
+    
+    // More detailed error logging
+    if (error instanceof Error) {
+      console.error(`Error type: ${error.name}, Message: ${error.message}`);
+      console.error('Stack trace:', error.stack);
+    }
+    
     return [];
   }
 };

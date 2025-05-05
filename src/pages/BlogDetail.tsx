@@ -36,14 +36,27 @@ const BlogDetail: React.FC = () => {
   const { data: allPosts } = useQuery({
     queryKey: ['blogPosts'],
     queryFn: getAllBlogPosts,
-    enabled: !!post?.relatedPosts && post.relatedPosts.length > 0
+    enabled: !!(post?.relatedPosts && post.relatedPosts.length > 0)
   });
 
-  const relatedPosts = post?.relatedPosts && allPosts 
-    ? post.relatedPosts
+  // Log related posts data
+  useEffect(() => {
+    if (post?.relatedPosts) {
+      console.log(`Related posts IDs: ${post.relatedPosts.join(', ')}`);
+      console.log(`All posts available: ${allPosts ? allPosts.length : 0}`);
+    }
+  }, [post, allPosts]);
+
+  const relatedPosts = React.useMemo(() => {
+    if (!post?.relatedPosts || !allPosts) return [];
+    
+    const matched = post.relatedPosts
       .map(relId => allPosts.find(p => p.id === relId))
-      .filter(p => p !== undefined)
-    : [];
+      .filter(Boolean);
+    
+    console.log(`Found ${matched.length} related posts matching IDs`);
+    return matched;
+  }, [post?.relatedPosts, allPosts]);
 
   if (isLoadingPost) {
     return (
@@ -122,7 +135,7 @@ const BlogDetail: React.FC = () => {
         
         <ShareSection />
         
-        {post.relatedPosts && post.relatedPosts.length > 0 && relatedPosts.length > 0 && (
+        {relatedPosts.length > 0 && (
           <RelatedPosts posts={relatedPosts} ids={post.relatedPosts} />
         )}
       </article>
