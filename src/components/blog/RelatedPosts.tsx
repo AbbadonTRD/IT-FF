@@ -21,9 +21,14 @@ interface RelatedPostsProps {
 }
 
 const RelatedPosts: React.FC<RelatedPostsProps> = ({ posts, ids }) => {
-  console.log('Related posts rendering:', { postsCount: posts?.length, idsCount: ids?.length });
+  console.log('Related posts rendering:', { 
+    postsCount: posts?.length, 
+    idsCount: ids?.length,
+    postIds: posts?.map(p => p.id).join(', ')
+  });
   
-  if (!ids || ids.length === 0 || !posts || posts.length === 0) {
+  // Safe check for empty data
+  if (!posts || posts.length === 0) {
     console.log('No related posts to display');
     return null;
   }
@@ -33,7 +38,7 @@ const RelatedPosts: React.FC<RelatedPostsProps> = ({ posts, ids }) => {
       <h3 className="text-xl font-bold text-white mb-6">Related Articles</h3>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {posts.map((post, index) => (
-          <div key={index} className="glassmorphism overflow-hidden card-hover">
+          <div key={post.id || index} className="glassmorphism overflow-hidden card-hover">
             <Link to={`/blog/${post.slug}`} className="block">
               <div className="p-6">
                 <h4 className="text-lg font-medium text-white mb-2 hover:text-psyco-green-light transition-colors break-words">

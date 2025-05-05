@@ -22,10 +22,26 @@ interface BlogPostsListProps {
 const BlogPostsList = ({ posts }: BlogPostsListProps) => {
   console.log('BlogPostsList rendering with', posts?.length || 0, 'posts');
   
+  // If posts is undefined, return a loading state
+  if (posts === undefined) {
+    return (
+      <section className="py-16 px-6 md:px-12">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center">
+            <p>Loading posts...</p>
+          </div>
+        </div>
+      </section>
+    );
+  }
+  
+  // Check if posts array is empty
+  const noPosts = !posts || posts.length === 0;
+  
   return (
     <section className="py-16 px-6 md:px-12">
       <div className="max-w-7xl mx-auto">
-        {posts && posts.length > 0 ? (
+        {!noPosts ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {posts.map((post, index) => (
               <BlogPost
