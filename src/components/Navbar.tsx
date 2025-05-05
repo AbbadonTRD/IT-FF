@@ -46,10 +46,6 @@ const Navbar = () => {
       path: '/references'
     },
     {
-      name: 'Karriere',
-      path: '/career'
-    },
-    {
       name: 'Termin buchen',
       path: '/booking'
     }
@@ -67,7 +63,7 @@ const Navbar = () => {
         <NavLink to="/" className="flex items-center">
           <div className="flex items-center gap-2">
             <img 
-              alt="IT-Frauenfeld Logo" 
+              alt="LocalSupport Logo" 
               className="h-14 w-auto object-contain" 
               src="/lovable-uploads/0449c1c9-624d-45b2-b131-54e2cf29432c.png" 
             />
@@ -111,7 +107,7 @@ const Navbar = () => {
       <AnimatePresence>
         {isOpen && (
           <motion.div 
-            className="fixed inset-0 z-40 bg-background pt-24 px-8 md:hidden overflow-y-auto overflow-x-hidden"
+            className="fixed inset-0 z-40 bg-background pt-24 px-8 md:hidden"
             initial={{ x: "100%", opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: "100%", opacity: 0 }}

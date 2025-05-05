@@ -31,7 +31,7 @@ const RelatedPosts: React.FC<RelatedPostsProps> = ({ posts, ids }) => {
           <div key={index} className="glassmorphism overflow-hidden card-hover">
             <Link to={`/blog/${post.slug}`} className="block">
               <div className="p-6">
-                <h4 className="text-lg font-medium text-white mb-2 hover:text-psyco-green-light transition-colors line-clamp-2">
+                <h4 className="text-lg font-medium text-white mb-2 hover:text-psyco-green-light transition-colors">
                   {post.title}
                 </h4>
               </div>

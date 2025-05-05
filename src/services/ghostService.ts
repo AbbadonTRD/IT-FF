@@ -31,7 +31,6 @@ export const getAllBlogPosts = async (): Promise<BlogPost[]> => {
     const posts = await ghostClient.posts.browse({
       limit: 'all',
       include: ['tags', 'authors'],
-      filter: 'tag:-career' // Exclude posts with career tag
     });
     
     return posts.map(transformGhostPost);
@@ -62,7 +61,7 @@ export const getBlogPostBySlug = async (slug: string): Promise<BlogPost | null> 
     if (post.primary_tag) {
       try {
         const relatedPosts = await ghostClient.posts.browse({
-          filter: `tag:${post.primary_tag.slug}+id:-${post.id}+tag:-career`, // Same tag but not the current post and not career
+          filter: `tag:${post.primary_tag.slug}+id:-${post.id}`, // Same tag but not the current post
           limit: 3,
           include: ['tags', 'authors']
         });
@@ -112,7 +111,7 @@ export const getAllTags = async () => {
 export const getPostsByTag = async (tag: string): Promise<BlogPost[]> => {
   try {
     const posts = await ghostClient.posts.browse({
-      filter: `tag:${tag}+tag:-career`,
+      filter: `tag:${tag}`,
       include: ['tags', 'authors']
     });
     
@@ -120,68 +119,5 @@ export const getPostsByTag = async (tag: string): Promise<BlogPost[]> => {
   } catch (error) {
     console.error(`Error fetching posts with tag "${tag}":`, error);
     return [];
-  }
-};
-
-// ---- Career specific functions ----
-
-// Transform Ghost post to Job listing format
-export const transformGhostPostToJob = (post: any): any => {
-  return {
-    id: post.id,
-    title: post.title || '',
-    slug: post.slug || '',
-    excerpt: post.excerpt || post.meta_description || '',
-    date: post.published_at ? new Date(post.published_at).toLocaleDateString('de-DE') : '',
-    location: post.primary_tag?.name || 'Frauenfeld',
-    department: post.tags?.find((tag: any) => tag.name !== 'career')?.name || 'Allgemein',
-    imageSrc: post.feature_image || 'https://via.placeholder.com/800x400',
-    featured: post.featured || false,
-    content: post.html || '',
-  };
-};
-
-// Get all career posts
-export const getAllCareerPosts = async () => {
-  try {
-    const posts = await ghostClient.posts.browse({
-      limit: 'all',
-      include: ['tags', 'authors'],
-      filter: 'tag:career' // Only get posts with career tag
-    });
-    
-    return posts.map(transformGhostPostToJob);
-  } catch (error) {
-    console.error('Error fetching career posts:', error);
-    return [];
-  }
-};
-
-// Get career post by slug
-export const getCareerPostBySlug = async (slug: string) => {
-  try {
-    console.log('Fetching career post by slug:', slug);
-    const post = await ghostClient.posts.read({
-      slug: slug
-    }, {
-      include: ['tags', 'authors']
-    });
-    
-    if (!post) {
-      console.log('Career post not found for slug:', slug);
-      return null;
-    }
-    
-    // Check if it has the career tag
-    const isCareerPost = post.tags?.some((tag: any) => tag.slug === 'career');
-    if (!isCareerPost) {
-      console.log('Post is not a career post:', slug);
-      return null;
-    }
-    
-    return transformGhostPostToJob(post);
-  } catch (error) {
-    console.error(`Error fetching career post with slug "${slug}":`, error);
-    return null;
   }
 };
