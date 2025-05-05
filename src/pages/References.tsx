@@ -45,7 +45,7 @@ const References = () => {
       name: "Sarah Müller",
       position: "IT-Managerin",
       company: "Müller GmbH",
-      testimonial: "Das LocalSupport (Frauenfeld) Team hat unsere IT-Probleme schnell und effizient gelöst. Die Servicequalität war ausgezeichnet und die Kommunikation immer professionell. Wir können ihre Dienstleistungen nur empfehlen.",
+      testimonial: "Das IT-Frauenfeld Team hat unsere IT-Probleme schnell und effizient gelöst. Die Servicequalität war ausgezeichnet und die Kommunikation immer professionell. Wir können ihre Dienstleistungen nur empfehlen.",
       rating: 5,
       imageSrc: "https://randomuser.me/api/portraits/women/32.jpg"
     },
@@ -54,7 +54,7 @@ const References = () => {
       name: "Markus Weber",
       position: "Geschäftsführer",
       company: "Weber & Partner",
-      testimonial: "Wir arbeiten seit Jahren mit LocalSupport (Frauenfeld) zusammen und sind immer wieder begeistert von ihrer Kompetenz und Zuverlässigkeit. Egal ob Hardware-Probleme oder Netzwerkoptimierung, das Team findet stets die richtige Lösung.",
+      testimonial: "Wir arbeiten seit Jahren mit IT-Frauenfeld zusammen und sind immer wieder begeistert von ihrer Kompetenz und Zuverlässigkeit. Egal ob Hardware-Probleme oder Netzwerkoptimierung, das Team findet stets die richtige Lösung.",
       rating: 5,
       imageSrc: "https://randomuser.me/api/portraits/men/57.jpg"
     },
@@ -62,7 +62,7 @@ const References = () => {
       name: "Emma Schmidt",
       position: "Büroleiterin",
       company: "Schmidt Consulting",
-      testimonial: "Nachdem unser alter IT-Dienstleister uns im Stich gelassen hatte, kam LocalSupport (Frauenfeld) zur Rettung. Sie haben nicht nur die akuten Probleme behoben, sondern auch langfristige Lösungen implementiert, die unsere IT-Infrastruktur deutlich verbessert haben.",
+      testimonial: "Nachdem unser alter IT-Dienstleister uns im Stich gelassen hatte, kam IT-Frauenfeld zur Rettung. Sie haben nicht nur die akuten Probleme behoben, sondern auch langfristige Lösungen implementiert, die unsere IT-Infrastruktur deutlich verbessert haben.",
       rating: 4,
       imageSrc: "https://randomuser.me/api/portraits/women/45.jpg"
     },
@@ -70,7 +70,7 @@ const References = () => {
       name: "Jan Becker",
       position: "Inhaber",
       company: "Becker Elektronik",
-      testimonial: "Die Umstellung auf ein neues Netzwerksystem war dank LocalSupport (Frauenfeld) völlig problemlos. Die Beratung war kompetent und die Umsetzung erfolgte schnell und ohne Unterbrechung unseres Tagesgeschäfts.",
+      testimonial: "Die Umstellung auf ein neues Netzwerksystem war dank IT-Frauenfeld völlig problemlos. Die Beratung war kompetent und die Umsetzung erfolgte schnell und ohne Unterbrechung unseres Tagesgeschäfts.",
       rating: 5,
       imageSrc: "https://randomuser.me/api/portraits/men/23.jpg"
     },
@@ -78,7 +78,7 @@ const References = () => {
       name: "Lisa Chen",
       position: "Marketing Direktorin",
       company: "Chen Solutions GmbH",
-      testimonial: "Unser jährliches Firmenevent benötigte eine besondere technische Unterstützung, und LocalSupport (Frauenfeld) hat unsere Erwartungen übertroffen. Die Präsentationstechnik funktionierte einwandfrei und das Team stand für Fragen jederzeit zur Verfügung.",
+      testimonial: "Unser jährliches Firmenevent benötigte eine besondere technische Unterstützung, und IT-Frauenfeld hat unsere Erwartungen übertroffen. Die Präsentationstechnik funktionierte einwandfrei und das Team stand für Fragen jederzeit zur Verfügung.",
       rating: 5,
       imageSrc: "https://randomuser.me/api/portraits/women/69.jpg"
     },
@@ -86,7 +86,7 @@ const References = () => {
       name: "David Hoffmann",
       position: "IT-Koordinator",
       company: "Hoffmann Logistik",
-      testimonial: "Die regelmäßige Wartung unserer IT-Systeme durch LocalSupport (Frauenfeld) hat die Anzahl der Ausfälle drastisch reduziert. Der Support ist schnell erreichbar und kompetent - genau das, was wir brauchen.",
+      testimonial: "Die regelmäßige Wartung unserer IT-Systeme durch IT-Frauenfeld hat die Anzahl der Ausfälle drastisch reduziert. Der Support ist schnell erreichbar und kompetent - genau das, was wir brauchen.",
       rating: 4,
       imageSrc: "https://randomuser.me/api/portraits/men/72.jpg"
     }
@@ -120,33 +120,6 @@ const References = () => {
     {
       name: "OpenAI",
       logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/OpenAI_Logo.svg/1024px-OpenAI_Logo.svg.png"
-    }
-  ];
-  
-  const clientLogos = [
-    {
-      name: "Müller GmbH",
-      logo: "https://via.placeholder.com/150x80/1E1E1E/10B981?text=Müller"
-    },
-    {
-      name: "Weber & Partner",
-      logo: "https://via.placeholder.com/150x80/1E1E1E/10B981?text=Weber"
-    },
-    {
-      name: "Schmidt Consulting",
-      logo: "https://via.placeholder.com/150x80/1E1E1E/10B981?text=Schmidt"
-    },
-    {
-      name: "Becker Elektronik",
-      logo: "https://via.placeholder.com/150x80/1E1E1E/10B981?text=Becker"
-    },
-    {
-      name: "Chen Solutions GmbH",
-      logo: "https://via.placeholder.com/150x80/1E1E1E/10B981?text=Chen"
-    },
-    {
-      name: "Hoffmann Logistik",
-      logo: "https://via.placeholder.com/150x80/1E1E1E/10B981?text=Hoffmann"
     }
   ];
   
@@ -187,7 +160,7 @@ const References = () => {
         </div>
       </section>
       
-      {/* Stats Section */}
+      {/* Stats Section - Fixed for mobile */}
       <section className="py-16 px-6 md:px-12 relative overflow-hidden">
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute w-96 h-96 bg-blue-500/10 rounded-full blur-3xl top-1/2 right-0 transform translate-x-1/2 -translate-y-1/2"></div>
@@ -198,14 +171,14 @@ const References = () => {
             {stats.map((stat, index) => (
               <div
                 key={index}
-                className="glassmorphism p-6 text-center animate-fade-in"
+                className="glassmorphism p-4 md:p-6 text-center animate-fade-in"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
-                <div className="text-blue-600 dark:text-blue-400 mb-4 flex justify-center">
+                <div className="text-blue-600 dark:text-blue-400 mb-2 md:mb-4 flex justify-center">
                   {stat.icon}
                 </div>
-                <div className="text-3xl font-bold text-foreground mb-2">{stat.value}</div>
-                <div className="text-muted-foreground">{stat.label}</div>
+                <div className="text-2xl md:text-3xl font-bold text-foreground mb-1 md:mb-2">{stat.value}</div>
+                <div className="text-sm md:text-base text-muted-foreground break-words">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -215,7 +188,7 @@ const References = () => {
       {/* Add Section Divider before Technology Partners */}
       <SectionDivider position="top" />
       
-      {/* Technology Partners Section - Updated to show only logos and names */}
+      {/* Technology Partners Section */}
       <section className="py-16 px-6 md:px-12 bg-secondary/50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
@@ -285,36 +258,6 @@ const References = () => {
           </div>
         </div>
       </section>
-      
-      {/* Add Section Divider before Clients Section */}
-      <SectionDivider position="top" />
-      
-      {/* Clients Section */}
-      <section className="py-16 px-6 md:px-12 bg-secondary/50">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-foreground mb-2">Unsere Kunden</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Wir sind stolz auf das Vertrauen dieser Unternehmen
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
-            {clientLogos.map((client, index) => (
-              <div
-                key={index}
-                className="glassmorphism p-4 flex items-center justify-center h-24 animate-fade-in card-hover"
-                style={{ animationDelay: `${index * 50}ms` }}
-              >
-                <img src={client.logo} alt={client.name} className="max-h-12 max-w-full" />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-      
-      {/* Add Section Divider before CTA Section */}
-      <SectionDivider position="bottom" />
       
       {/* CTA Section */}
       <section className="py-16 px-6 md:px-12">

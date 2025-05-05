@@ -57,18 +57,18 @@ const Navbar = () => {
 
   return (
     <nav className={cn('fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6 md:px-12', 
-      scrolled ? 'bg-background shadow-md' : 'bg-background/80 backdrop-blur-md'
+      'bg-background shadow-md' // Always use solid background with shadow
     )}>
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <NavLink to="/" className="flex items-center">
           <div className="flex items-center gap-2">
             <img 
-              alt="LocalSupport Logo" 
+              alt="IT-Frauenfeld Logo" 
               className="h-14 w-auto object-contain" 
               src="/lovable-uploads/0449c1c9-624d-45b2-b131-54e2cf29432c.png" 
             />
             <div>
-              <span className="text-sm text-muted-foreground block">(Frauenfeld)</span>
+              <span className="text-sm text-muted-foreground block">(IT-Frauenfeld)</span>
             </div>
           </div>
         </NavLink>

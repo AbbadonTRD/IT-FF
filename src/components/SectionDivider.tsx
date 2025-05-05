@@ -18,8 +18,8 @@ const SectionDivider = ({
 }: SectionDividerProps) => {
   const { theme } = useTheme();
   
-  // Default fill color based on theme if not provided
-  const defaultFillColor = theme === 'dark' ? "#232c3d" : "#f1f5f9"; // Updated dark theme color
+  // Use the exact secondary color from CSS variables for perfect matching
+  const defaultFillColor = theme === 'dark' ? "hsl(var(--secondary))" : "hsl(var(--secondary))";
   const actualFillColor = fillColor || defaultFillColor;
   
   return (
