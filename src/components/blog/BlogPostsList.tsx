@@ -20,14 +20,16 @@ interface BlogPostsListProps {
 }
 
 const BlogPostsList = ({ posts }: BlogPostsListProps) => {
+  console.log('BlogPostsList rendering with', posts?.length || 0, 'posts');
+  
   return (
     <section className="py-16 px-6 md:px-12">
       <div className="max-w-7xl mx-auto">
-        {posts.length > 0 ? (
+        {posts && posts.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {posts.map((post, index) => (
               <BlogPost
-                key={post.id}
+                key={post.id || index}
                 {...post}
                 className={`animate-fade-in ${post.featured ? "md:col-span-2" : ""}`}
                 style={{ animationDelay: `${index * 100}ms` }}
