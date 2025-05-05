@@ -22,11 +22,20 @@ const Blog = () => {
   const { data: blogPosts, isLoading, error } = useQuery({
     queryKey: ['blogPosts'],
     queryFn: getAllBlogPosts,
+    retry: 3,
+    onError: (err) => {
+      console.error('Blog posts query error:', err);
+      toast.error("Fehler beim Laden der Blog-Beiträge");
+    }
   });
 
   const { data: tags } = useQuery({
     queryKey: ['blogTags'],
     queryFn: getAllTags,
+    retry: 3,
+    onError: (err) => {
+      console.error('Blog tags query error:', err);
+    }
   });
   
   // Extract unique categories from Ghost tags
@@ -45,19 +54,29 @@ const Blog = () => {
   // Show error toast if fetching fails
   useEffect(() => {
     if (error) {
+      console.error('Blog posts error detected:', error);
       toast.error("Fehler beim Laden der Blog-Beiträge");
     }
   }, [error]);
   
-  const filteredPosts = blogPosts ? blogPosts.filter(post => {
-    const matchesSearch = post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      post.excerpt.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      post.author.toLowerCase().includes(searchTerm.toLowerCase());
-      
-    const matchesCategory = activeCategory === "Alle" || post.category === activeCategory;
+  // Log when blogPosts changes
+  useEffect(() => {
+    console.log('Blog posts data:', blogPosts ? `${blogPosts.length} posts` : 'No posts');
+  }, [blogPosts]);
+  
+  const filteredPosts = React.useMemo(() => {
+    if (!blogPosts) return [];
     
-    return matchesSearch && matchesCategory;
-  }) : [];
+    return blogPosts.filter(post => {
+      const matchesSearch = post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        post.excerpt.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        post.author.toLowerCase().includes(searchTerm.toLowerCase());
+        
+      const matchesCategory = activeCategory === "Alle" || post.category === activeCategory;
+      
+      return matchesSearch && matchesCategory;
+    });
+  }, [blogPosts, searchTerm, activeCategory]);
 
   return (
     <div className="pt-20">
@@ -97,8 +116,25 @@ const Blog = () => {
           </div>
         </div>
       ) : (
-        /* Blog Posts List */
-        <BlogPostsList posts={filteredPosts} />
+        <div>
+          {error ? (
+            <div className="py-16 px-6 md:px-12 text-center">
+              <div className="max-w-7xl mx-auto">
+                <h3 className="text-xl text-foreground mb-2">Fehler beim Laden der Beiträge</h3>
+                <p className="text-muted-foreground mb-4">Bitte versuchen Sie es später erneut</p>
+                <button 
+                  onClick={() => window.location.reload()}
+                  className="bg-psyco-green-DEFAULT text-white px-4 py-2 rounded-md"
+                >
+                  Seite neu laden
+                </button>
+              </div>
+            </div>
+          ) : (
+            /* Blog Posts List */
+            <BlogPostsList posts={filteredPosts} />
+          )}
+        </div>
       )}
       
       {/* Section Divider before Newsletter */}

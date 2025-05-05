@@ -28,11 +28,13 @@ export const transformGhostPost = (post: any): BlogPost => {
 // Get all blog posts
 export const getAllBlogPosts = async (): Promise<BlogPost[]> => {
   try {
+    console.log('Fetching all blog posts...');
     const posts = await ghostClient.posts.browse({
       limit: 'all',
       include: ['tags', 'authors'],
     });
     
+    console.log(`Retrieved ${posts.length} posts from Ghost`);
     return posts.map(transformGhostPost);
   } catch (error) {
     console.error('Error fetching blog posts:', error);
@@ -98,9 +100,12 @@ export const getBlogPostById = async (id: string): Promise<BlogPost | null> => {
 // Get all tags
 export const getAllTags = async () => {
   try {
-    return await ghostClient.tags.browse({
+    console.log('Fetching all tags from Ghost...');
+    const tags = await ghostClient.tags.browse({
       limit: 'all'
     });
+    console.log(`Retrieved ${tags.length} tags from Ghost`);
+    return tags;
   } catch (error) {
     console.error('Error fetching tags:', error);
     return [];
