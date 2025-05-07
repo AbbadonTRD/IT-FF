@@ -43,7 +43,7 @@ const Index = () => {
               <div>
                 <h2 className="text-3xl font-bold text-foreground mb-2">Unsere Dienste</h2>
                 <p className="text-muted-foreground max-w-2xl">
-                  Professionelle IT-Support-Dienste von erfahrenen Technikern für alle Ihre Technologiebedürfnisse
+                  Professionelle IT-Support-Dienste für alle Ihre Technologiebedürfnisse
                 </p>
               </div>
             </FadeIn>
@@ -127,7 +127,7 @@ const Index = () => {
               
               <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 relative z-10">Benötigen Sie IT-Hilfe?</h2>
               <p className="text-muted-foreground max-w-2xl mx-auto mb-8 relative z-10">
-                Lassen Sie unser Team von erfahrenen IT-Fachleuten Ihre Technologieprobleme schnell und effizient lösen. Kontaktieren Sie uns noch heute.
+                Lassen Sie unser Team, Ihre Technologieprobleme schnell und effizient lösen. Kontaktieren Sie uns noch heute.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center relative z-10">
                 <Link to="/booking" className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 flex items-center justify-center btn-glow">
