@@ -113,15 +113,15 @@ const Footer = () => {
             <ul className="space-y-4">
               <li className="flex items-center space-x-3 text-muted-foreground">
                 <Phone size={16} className="text-blue-600 dark:text-blue-400 flex-shrink-0" />
-                <span>+41 123 456 7890</span>
+                <span>+052 720 56 70</span>
               </li>
               <li className="flex items-center space-x-3 text-muted-foreground">
                 <Mail size={16} className="text-blue-600 dark:text-blue-400 flex-shrink-0" />
-                <span>info@it-frauenfeld.ch</span>
+                <span>support@it-frauenfeld.ch</span>
               </li>
               <li className="flex items-start space-x-3 text-muted-foreground">
                 <MapPin size={16} className="text-blue-600 dark:text-blue-400 mt-1 flex-shrink-0" />
-                <span>Bahnhofstrasse 123, 8500 Frauenfeld, Schweiz</span>
+                <span>Ziegeleistrasse 18, 8500 Frauenfeld, Schweiz</span>
               </li>
             </ul>
           </div>
