@@ -64,7 +64,7 @@ const Index = () => {
       <SectionDivider position="top" />
       
       {/* Service Types Section - With fixed background color */}
-      <section className="py-20 px-6 md:px-12 bg-slate-700">
+      <section className="py-20 px-6 md:px-12 bg-[#404454]">
         <div className="max-w-7xl mx-auto">
           <FadeIn>
             <div className="text-center mb-12">
