@@ -5,11 +5,13 @@ import { Link } from "react-router-dom";
 import { Monitor, Shield, Cpu, Laptop, MoveRight, CalendarDays } from "lucide-react";
 import { FadeIn, ScaleIn } from "@/components/ui/animated-element";
 import SectionDivider from "@/components/SectionDivider";
+
 const Index = () => {
   // Scroll to top on page load
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
   const featuredServices = [{
     title: "IT Support",
     description: "Umfassende IT-Support-Dienste für Unternehmen und Privatpersonen. Hardware, Software und Netzwerk-Fehlerbehebung.",
@@ -29,6 +31,7 @@ const Index = () => {
     imageSrc: "https://images.unsplash.com/photo-1587202372616-b43abea06c2a?auto=format&fit=crop&q=80",
     link: "/services#pc-building"
   }];
+
   return <div>
       <HeroSection />
       
@@ -63,8 +66,8 @@ const Index = () => {
       {/* Section Divider - Only before the Services Types section */}
       <SectionDivider position="top" />
       
-      {/* Service Types Section - With fixed background color */}
-      <section className="py-20 px-6 md:px-12 bg-[#404454]">
+      {/* Service Types Section - Using the variable color instead of hardcoded color */}
+      <section className="py-20 px-6 md:px-12 bg-[hsl(var(--secondary))]">
         <div className="max-w-7xl mx-auto">
           <FadeIn>
             <div className="text-center mb-12">
@@ -141,4 +144,5 @@ const Index = () => {
       </section>
     </div>;
 };
+
 export default Index;
