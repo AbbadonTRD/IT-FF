@@ -32,7 +32,7 @@ const PrivacyPolicy = () => {
         </div>
       </section>
 
-      <section className="py-12 px-6 md:px-12 overflow-hidden">
+      <section className="py-12 px-6 md:px-12">
         <div className="max-w-4xl mx-auto">
           <Card className="p-8 rounded-lg mb-12 shadow-md">
             <div className="flex items-center gap-3 mb-4">
@@ -46,7 +46,7 @@ const PrivacyPolicy = () => {
             </p>
           </Card>
           
-          <Tabs defaultValue="overview" className="mb-8 overflow-hidden">
+          <Tabs defaultValue="overview" className="mb-8">
             <TabsList className="flex w-full h-auto mb-6 overflow-x-auto">
               <TabsTrigger value="overview">Überblick</TabsTrigger>
               <TabsTrigger value="details">Details</TabsTrigger>

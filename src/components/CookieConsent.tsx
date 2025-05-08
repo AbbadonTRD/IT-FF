@@ -161,7 +161,7 @@ const CookieConsent = () => {
 
       {/* Detailed Cookie Settings Dialog */}
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-w-2xl">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Cookie className="h-5 w-5" />
@@ -262,7 +262,7 @@ const CookieConsent = () => {
           variant="outline"
           size="sm"
           onClick={() => setOpen(true)}
-          className="rounded-full h-10 w-10 p-0 shadow-md bg-background/70 backdrop-blur-sm border-border hover:bg-background"
+          className="rounded-full h-10 w-10 p-0 shadow-md bg-background/70 backdrop-blur-sm border-border hover:bg-background overflow-hidden"
           aria-label="Cookie-Einstellungen"
         >
           <Cookie className="h-5 w-5" />

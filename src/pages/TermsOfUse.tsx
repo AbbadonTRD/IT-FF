@@ -2,7 +2,6 @@
 import React, { useEffect } from 'react';
 import { FileText, CheckCircle, Info, HelpCircle } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Separator } from "@/components/ui/separator";
 import { Card } from "@/components/ui/card";
 
 const TermsOfUse = () => {
@@ -26,7 +25,7 @@ const TermsOfUse = () => {
         </div>
       </section>
 
-      <section className="py-12 px-6 md:px-12 overflow-hidden">
+      <section className="py-12 px-6 md:px-12">
         <div className="max-w-4xl mx-auto">
           <Card className="p-8 rounded-lg mb-12 shadow-md">
             <div className="flex items-center gap-3 mb-4">

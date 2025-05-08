@@ -100,7 +100,7 @@
   
   /* Keep the rest of the component styles */
   .btn-glow {
-    @apply relative overflow-hidden;
+    @apply relative overflow-visible;
   }
   
   .btn-glow::after {
@@ -198,63 +198,83 @@
   :root:not(.dark) .text-muted-foreground {
     @apply text-gray-600;
   }
+}
 
-  /* Enhanced animations */
-  .fade-in {
-    @apply motion-safe:animate-fade-in;
+/* Animation utilities */
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 
-  .slide-in {
-    @apply motion-safe:animate-slide-in;
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
   }
 
-  .bounce-in {
-    animation: bounceIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  .animate-slide-in {
+    animation: slideIn 0.5s ease-out forwards;
   }
 
-  @keyframes bounceIn {
-    0% { 
-      opacity: 0;
-      transform: scale(0.3);
-    }
-    50% {
-      opacity: 1;
-      transform: scale(1.05);
-    }
-    70% { transform: scale(0.9); }
-    100% { transform: scale(1); }
+  .animation-delay-100 {
+    animation-delay: 100ms;
   }
 
-  /* Improved button readability across platforms */
-  button, 
-  .btn,
-  [type="button"],
-  [type="submit"] {
-    @apply font-medium;
+  .animation-delay-200 {
+    animation-delay: 200ms;
   }
 
-  /* Mobile optimization for buttons and form controls */
-  @media (max-width: 768px) {
-    button, 
-    .btn,
-    [type="button"],
-    [type="submit"],
-    .select-trigger,
-    input,
-    select,
-    textarea {
-      @apply text-base py-3 px-4 min-h-[48px];
-    }
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+}
 
-    .select-content .select-item {
-      @apply text-base py-2.5;
-    }
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 
 /* Fix text overflow */
 p, h1, h2, h3, h4, h5, h6, span {
-  @apply break-words overflow-hidden;
+  @apply break-words;
+}
+
+/* Fix for Accordion content overflow */
+.accordion-content {
+  @apply overflow-visible;
+}
+
+/* Fix for cards and containers that might cause overflow */
+.card, section, div {
+  @apply overflow-visible;
+}
+
+button, 
+.btn,
+[type="button"],
+[type="submit"] {
+  @apply overflow-visible;
 }
 
 /* Calendar styles - FIXED for proper interaction */
@@ -314,76 +334,6 @@ p, h1, h2, h3, h4, h5, h6, span {
   @apply bg-blue-500 transition-colors duration-500;
 }
 
-/* No scrollbar utility */
-@layer utilities {
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-  
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
-  /* Animation utilities */
-  .animate-fade-in {
-    animation: fadeIn 0.5s ease-out forwards;
-  }
-
-  .animate-slide-in {
-    animation: slideIn 0.5s ease-out forwards;
-  }
-
-  .animation-delay-100 {
-    animation-delay: 100ms;
-  }
-
-  .animation-delay-200 {
-    animation-delay: 200ms;
-  }
-
-  .animation-delay-300 {
-    animation-delay: 300ms;
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateX(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-/* Dropdown improvements */
-.SelectContent {
-  @apply z-[100] bg-white dark:bg-gray-800 border border-blue-500/10 shadow-lg;
-  overflow: hidden;
-}
-
-/* Dropdown and select improvements - ensure proper z-index without blocking clicks */
-.rdp, 
-.select-content,
-.SelectContent,
-.popover-content,
-.dropdown-menu {
-  @apply z-50 bg-white/95 dark:bg-gray-800/95 backdrop-blur-sm pointer-events-auto;
-}
-
 /* Theme transition improvements */
 .dark-toggle {
   @apply transition-all duration-500 ease-in-out;
@@ -391,19 +341,4 @@ p, h1, h2, h3, h4, h5, h6, span {
 
 .theme-transition {
   @apply transition-colors duration-500 ease-in-out;
-}
-
-/* Fix for overflow issues in ScrollArea component */
-.scroll-area-viewport {
-  @apply overflow-x-hidden;
-}
-
-/* Fix for Accordion content overflow */
-.accordion-content {
-  @apply overflow-x-hidden;
-}
-
-/* Fix for cards and containers that might cause overflow */
-.card, section, div {
-  @apply overflow-x-hidden;
 }

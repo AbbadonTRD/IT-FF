@@ -179,7 +179,7 @@ const Services = () => {
       <SectionDivider position="top" />
       
       {/* Additional Services */}
-      <section className="py-20 px-6 md:px-12 bg-[hsl(var(--secondary))]/50">
+      <section className="py-20 px-6 md:px-12 bg-[hsl(var(--secondary))]">
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="text-center mb-16 p-6">
             <h2 className="text-3xl font-bold text-foreground mb-2">Zusätzliche Dienstleistungen</h2>
@@ -226,14 +226,14 @@ const Services = () => {
                 to="/booking"
                 className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 flex items-center justify-center btn-glow"
               >
-                Kontaktieren Sie uns
+                Jetzt kontaktieren
                 <MoveRight className="ml-2 h-5 w-5" />
               </Link>
               <Link
-                to="/references"
+                to="/services"
                 className="bg-transparent border border-blue-600 text-blue-600 dark:text-blue-400 hover:bg-blue-500/10 font-medium py-3 px-8 rounded-lg transition-all duration-300 flex items-center justify-center"
               >
-                Unsere Referenzen ansehen
+                Dienste ansehen
               </Link>
             </div>
           </div>
