@@ -1,12 +1,11 @@
+
 import React from 'react';
 import { cn } from '@/lib/utils';
-import { useTheme } from '@/context/ThemeContext';
 
 interface SectionDividerProps {
   position: 'top' | 'bottom';
   className?: string;
   invertColors?: boolean;
-  // no need for fillColor prop anymore ↓
 }
 
 const SectionDivider = ({

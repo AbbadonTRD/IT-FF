@@ -15,8 +15,17 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     // Check if theme is stored in localStorage
     const savedTheme = localStorage.getItem('theme') as Theme | null;
     
-    // If no saved theme, default to light (changed from previous behavior)
-    return savedTheme || 'light';
+    if (savedTheme) {
+      return savedTheme;
+    }
+    
+    // If no saved theme, check system preference
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      return 'dark';
+    }
+    
+    // Default to light if no preference detected
+    return 'light';
   });
 
   useEffect(() => {
@@ -30,6 +39,24 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       document.documentElement.classList.remove('dark');
     }
   }, [theme]);
+
+  // Add listener for system preference changes
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    
+    const handleChange = (e: MediaQueryListEvent) => {
+      // Only change theme if user hasn't explicitly set a preference
+      if (!localStorage.getItem('theme')) {
+        setTheme(e.matches ? 'dark' : 'light');
+      }
+    };
+    
+    mediaQuery.addEventListener('change', handleChange);
+    
+    return () => {
+      mediaQuery.removeEventListener('change', handleChange);
+    };
+  }, []);
 
   const toggleTheme = () => {
     setTheme(prevTheme => (prevTheme === 'dark' ? 'light' : 'dark'));
