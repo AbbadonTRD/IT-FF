@@ -1,7 +1,6 @@
 
 import React, { useEffect } from 'react';
 import { CalendarClock } from 'lucide-react';
-import { getAvailableSlots, AvailableSlot } from '@/services/bookingService';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { toast } from '@/hooks/use-toast';
 import { useAvailabilityData } from '@/hooks/useAvailabilityData';
@@ -65,7 +64,7 @@ const CalendarSection: React.FC<CalendarSectionProps> = ({
     : "";
 
   return (
-    <div className="glassmorphism p-4 md:p-6 animate-fade-in pointer-events-auto" style={{ zIndex: 20 }}>
+    <div className="glassmorphism p-4 md:p-6 animate-fade-in pointer-events-auto overflow-hidden" style={{ zIndex: 20 }}>
       <div className="flex items-center space-x-2 mb-4">
         <CalendarClock className="h-5 w-5 text-blue-500" />
         <h3 className="text-xl font-medium">Datum & Uhrzeit wählen</h3>

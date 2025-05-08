@@ -12,19 +12,25 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setTheme] = useState<Theme>(() => {
-    // Check if theme is stored in localStorage
-    const savedTheme = localStorage.getItem('theme') as Theme | null;
-    
-    if (savedTheme) {
-      return savedTheme;
+    // Check if we're in a browser environment
+    if (typeof window !== 'undefined') {
+      // Check if theme is stored in localStorage
+      const savedTheme = localStorage.getItem('theme') as Theme | null;
+      
+      if (savedTheme) {
+        return savedTheme;
+      }
+      
+      // If no saved theme, check system preference
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        return 'dark';
+      }
+      
+      // Default to light if no preference detected
+      return 'light';
     }
     
-    // If no saved theme, check system preference
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
-    }
-    
-    // Default to light if no preference detected
+    // Default for SSR
     return 'light';
   });
 

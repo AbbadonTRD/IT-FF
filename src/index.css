@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -70,12 +71,12 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased font-inter transition-colors duration-500;
+    @apply bg-background text-foreground antialiased font-inter transition-colors duration-500 overflow-x-hidden;
     font-feature-settings: "ss01", "ss02", "cv01", "cv02", "cv03";
   }
 
   html {
-    @apply scroll-smooth font-inter;
+    @apply scroll-smooth font-inter overflow-x-hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -251,6 +252,11 @@
   }
 }
 
+/* Fix text overflow */
+p, h1, h2, h3, h4, h5, h6, span {
+  @apply break-words overflow-hidden;
+}
+
 /* Calendar styles - FIXED for proper interaction */
 .calendar-container .rdp {
   @apply bg-background p-4 rounded-lg border border-blue-500/10;
@@ -385,4 +391,19 @@
 
 .theme-transition {
   @apply transition-colors duration-500 ease-in-out;
+}
+
+/* Fix for overflow issues in ScrollArea component */
+.scroll-area-viewport {
+  @apply overflow-x-hidden;
+}
+
+/* Fix for Accordion content overflow */
+.accordion-content {
+  @apply overflow-x-hidden;
+}
+
+/* Fix for cards and containers that might cause overflow */
+.card, section, div {
+  @apply overflow-x-hidden;
 }

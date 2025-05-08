@@ -4,7 +4,7 @@ import { format, isEqual, isWeekend, isToday, isSunday, addYears } from 'date-fn
 import { de } from 'date-fns/locale';
 import { Calendar } from '@/components/ui/calendar';
 import { Info, CalendarIcon } from 'lucide-react';
-import { AvailableSlot, getAvailabilityColor, isHoliday } from '@/services/bookingService';
+import { AvailableSlot, isHoliday } from '@/services/bookingService';
 
 interface DateSelectorProps {
   date: Date | undefined;
@@ -88,9 +88,9 @@ const DateSelector: React.FC<DateSelectorProps> = ({
     <div className="mb-6">
       <label className="block text-foreground font-medium mb-2">Datum wählen</label>
       
-      <div className="calendar-container">
+      <div className="calendar-container relative">
         {isLoading && (
-          <div className="absolute inset-0 flex items-center justify-center bg-background/40 rounded-md">
+          <div className="absolute inset-0 flex items-center justify-center bg-background/40 rounded-md z-10">
             <div className="animate-spin h-6 w-6 border-2 border-blue-500 border-t-transparent rounded-full"></div>
           </div>
         )}

@@ -1,3 +1,4 @@
+
 import React, { useEffect } from "react";
 import HeroSection from "@/components/HeroSection";
 import ServiceCard from "@/components/ServiceCard";
@@ -32,7 +33,8 @@ const Index = () => {
     link: "/services#pc-building"
   }];
 
-  return <div>
+  return (
+    <div className="overflow-x-hidden">
       <HeroSection />
       
       {/* Services Section */}
@@ -56,9 +58,11 @@ const Index = () => {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {featuredServices.map((service, index) => <FadeIn key={index} delay={index + 2}>
+            {featuredServices.map((service, index) => (
+              <FadeIn key={index} delay={index + 2}>
                 <ServiceCard {...service} className="h-full" />
-              </FadeIn>)}
+              </FadeIn>
+            ))}
           </div>
         </div>
       </section>
@@ -91,7 +95,8 @@ const Index = () => {
           }, {
             name: "Beratung",
             icon: <CalendarDays size={32} />
-          }].map((service, index) => <ScaleIn key={index} delay={index}>
+          }].map((service, index) => (
+              <ScaleIn key={index} delay={index}>
                 <div className="bg-white dark:bg-white/10 backdrop-blur-sm flex flex-col items-center justify-center py-8 px-4 text-center card-hover rounded-xl border border-blue-200 dark:border-white/20 text-gray-800 dark:text-white">
                   <div className="text-blue-600 dark:text-blue-400 mb-4">
                     {service.icon}
@@ -100,7 +105,8 @@ const Index = () => {
                     {service.name}
                   </h3>
                 </div>
-              </ScaleIn>)}
+              </ScaleIn>
+            ))}
           </div>
           
           <FadeIn delay={6}>
@@ -118,7 +124,7 @@ const Index = () => {
       <SectionDivider position="bottom" />
       
       {/* CTA Section - Moved background circle effect inside the content */}
-      <section className="py-20 px-6 md:px-12 relative">
+      <section className="py-20 px-6 md:px-12 relative overflow-hidden">
         <div className="max-w-7xl mx-auto relative z-10">
           <FadeIn>
             <div className="text-center relative">
@@ -142,7 +148,8 @@ const Index = () => {
           </FadeIn>
         </div>
       </section>
-    </div>;
+    </div>
+  );
 };
 
 export default Index;
