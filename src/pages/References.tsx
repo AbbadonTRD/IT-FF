@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { Star, Award, Building, Users, CheckCircle, MoveRight } from "lucide-react";
@@ -148,8 +147,7 @@ const References = () => {
 
   return (
     <div className="pt-20">
-      {/* Hero Section */}
-      <section className="bg-secondary/50 py-16 px-6 md:px-12">
+      {/* Hero Section */}      <section className="bg-[#f2f5f8] dark:bg-[#3a4151] py-16 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 animate-fade-in">Unsere Referenzen</h1>
@@ -157,8 +155,10 @@ const References = () => {
               Entdecken Sie, was unsere Kunden über unsere IT-Dienstleistungen sagen. Wir sind stolz darauf, mit Privatpersonen und Unternehmen verschiedener Grössen und Branchen zusammenzuarbeiten.
             </p>
           </div>
-        </div>
-      </section>
+        </div>      </section>
+      
+      {/* Section Divider after Hero */}
+      <SectionDivider position="bottom" fillClass="fill-divider-color dark:fill-divider-color-dark" />
       
       {/* Stats Section - Fixed for mobile */}
       <section className="py-16 px-6 md:px-12 relative overflow-hidden">
@@ -181,15 +181,12 @@ const References = () => {
                 <div className="text-sm md:text-base text-muted-foreground break-words">{stat.label}</div>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-      
-      {/* Add Section Divider before Technology Partners */}
-      <SectionDivider position="top" />
+          </div>        </div>
+      </section>      {/* Add Section Divider before Technology Partners */}
+      <SectionDivider position="top" fillClass="fill-divider-color dark:fill-divider-color-dark" />
       
       {/* Technology Partners Section */}
-      <section className="py-16 px-6 md:px-12 bg-secondary/50">
+      <section className="py-16 px-6 md:px-12 bg-[#f2f5f8] dark:bg-[#3a4151]">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-foreground mb-2">Technology Partners</h2>
@@ -211,13 +208,11 @@ const References = () => {
                 </div>
                 <h3 className="text-xl font-bold text-foreground">{partner.name}</h3>
               </div>
-            ))}
-          </div>
-        </div>
+            ))}          </div>        </div>
       </section>
       
       {/* Add Section Divider after Technology Partners */}
-      <SectionDivider position="bottom" />
+      <SectionDivider position="bottom" fillClass="fill-divider-color dark:fill-divider-color-dark" />
       
       {/* Testimonials Section */}
       <section className="py-16 px-6 md:px-12">

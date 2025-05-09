@@ -61,11 +61,10 @@ const Navbar = () => {
     )}>
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <NavLink to="/" className="flex items-center">
-          <div className="flex items-center gap-2">
-            <img 
+          <div className="flex items-center gap-2">          <img 
               alt="IT-Frauenfeld Logo" 
               className="h-14 w-auto object-contain" 
-              src="/lovable-uploads/0449c1c9-624d-45b2-b131-54e2cf29432c.png" 
+              src="/favicon.png" 
             />
             <div>
               <span className="text-sm text-muted-foreground block">(IT-Frauenfeld)</span>

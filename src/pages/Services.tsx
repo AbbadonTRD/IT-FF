@@ -88,12 +88,8 @@ const Services = () => {
       title: "Cybersicherheit",
       description: "Schutz vor digitalen Bedrohungen und Sicherheitslücken. In Partnerschaft mit LT&M"
     }
-  ];
-
-  return (
-    <div className="pt-20">
-      {/* Hero Section */}
-      <section className="bg-[hsl(var(--secondary))]/50 py-20 px-6 md:px-12 relative overflow-hidden">
+  ];  return (    <div className="pt-20">      {/* Hero Section */}
+      <section className="bg-[hsl(var(--secondary))]/50 dark:bg-[#3a4151] py-20 px-6 md:px-12 relative overflow-hidden">
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute w-96 h-96 bg-blue-500/10 rounded-full blur-3xl top-1/2 right-0 transform translate-x-1/2 -translate-y-1/2"></div>
         </div>
@@ -103,20 +99,18 @@ const Services = () => {
             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 animate-fade-in">Unsere Dienstleistungen</h1>
             <p className="text-xl text-muted-foreground mb-8 animate-fade-in animation-delay-100">
               Professioneller IT-Support und Dienstleistungen für Unternehmen und Privatpersonen. Von technischem Support über individuellen PC-Bau und Netzwerklösungen bis hin zu weiteren Dienstleistungen.
-            </p>
-            <Link
+            </p>            <Link
               to="/booking"
-              className="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 btn-glow animate-fade-in animation-delay-200"
+              className="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 animate-fade-in animation-delay-200"
             >
               Support erhalten
               <MoveRight className="ml-2 h-5 w-5" />
             </Link>
           </div>
-        </div>
-      </section>
+        </div>      </section>
 
       {/* Section Divider */}
-      <SectionDivider position="bottom" />
+      <SectionDivider position="bottom" fillClass="fill-divider-color dark:fill-divider-color-dark" />
 
       {/* Main Services */}
       <section className="py-20 px-6 md:px-12">
@@ -151,10 +145,9 @@ const Services = () => {
                 <div className="text-blue-600 dark:text-blue-400 mb-4">
                   {service.icon}
                 </div>
-                <h3 className="text-2xl font-semibold text-foreground mb-4">{service.title}</h3>
-                <p className="text-muted-foreground mb-6">{service.description}</p>
+                <h3 className="text-2xl font-semibold text-foreground mb-4">{service.title}</h3>                <p className="text-muted-foreground mb-6">{service.description}</p>
                 
-                <div className="bg-secondary/50 rounded-xl p-6">
+                <div className="bg-[#f2f5f8]/50 dark:bg-[#3a4151]/50 rounded-xl p-6">
                   <h4 className="text-lg font-medium text-foreground mb-4">Das ist inklusive:</h4>
                   <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {service.features.map((feature, idx) => (
@@ -172,14 +165,11 @@ const Services = () => {
               </div>
             </div>
           ))}
-        </div>
-      </section>
-      
-      {/* Section Divider - Top of Additional Services */}
-      <SectionDivider position="top" />
+        </div>      </section>      {/* Section Divider - Top of Additional Services */}
+      <SectionDivider position="top" fillClass="fill-divider-color dark:fill-divider-color-dark" />
       
       {/* Additional Services */}
-      <section className="py-20 px-6 md:px-12 bg-[hsl(var(--secondary))]">
+      <section className="py-20 px-6 md:px-12 bg-[#f2f5f8] dark:bg-[#3a4151]">
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="text-center mb-16 p-6">
             <h2 className="text-3xl font-bold text-foreground mb-2">Zusätzliche Dienstleistungen</h2>
@@ -202,12 +192,10 @@ const Services = () => {
                 <p className="text-muted-foreground">{service.description}</p>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
+          </div>        </div>      </section>
       
       {/* Section Divider - Bottom of Additional Services */}
-      <SectionDivider position="bottom" />
+      <SectionDivider position="bottom" fillClass="fill-divider-color dark:fill-divider-color-dark" />
       
       {/* CTA Section */}
       <section className="py-20 px-6 md:px-12 relative overflow-hidden">
@@ -224,7 +212,7 @@ const Services = () => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 to="/booking"
-                className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 flex items-center justify-center btn-glow"
+                className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 flex items-center justify-center"
               >
                 Jetzt kontaktieren
                 <MoveRight className="ml-2 h-5 w-5" />

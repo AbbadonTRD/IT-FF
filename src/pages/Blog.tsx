@@ -86,11 +86,10 @@ const Blog = () => {
         setSearchTerm={setSearchTerm}
         categories={ghostCategories}
         activeCategory={activeCategory}
-        setActiveCategory={setActiveCategory}
-      />
+        setActiveCategory={setActiveCategory}      />
       
       {/* Section Divider */}
-      <SectionDivider position="bottom" />
+      <SectionDivider position="bottom" fillClass="fill-divider-color dark:fill-divider-color-dark" />
       
       {/* Loading State or Blog Posts List */}
       {isLoading ? (
@@ -134,14 +133,15 @@ const Blog = () => {
             /* Blog Posts List */
             <BlogPostsList posts={filteredPosts} />
           )}
-        </div>
-      )}
+        </div>      )}
       
       {/* Section Divider before Newsletter */}
-      <SectionDivider position="top" />
-      
-      {/* Newsletter Section */}
+      <SectionDivider position="top" fillClass="fill-divider-color dark:fill-divider-color-dark" />
+        {/* Newsletter Section */}
       <NewsletterSection />
+      
+      {/* Section Divider at bottom of page */}
+      <SectionDivider position="bottom" fillClass="fill-divider-color dark:fill-divider-color-dark" />
     </div>
   );
 };

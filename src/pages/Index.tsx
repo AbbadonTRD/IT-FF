@@ -63,15 +63,13 @@ const Index = () => {
                 <ServiceCard {...service} className="h-full" />
               </FadeIn>
             ))}
-          </div>
-        </div>
-      </section>
+          </div>        </div>      </section>
       
       {/* Section Divider - Only before the Services Types section */}
-      <SectionDivider position="top" />
+      <SectionDivider position="top" fillClass="fill-divider-color dark:fill-divider-color-dark" />
       
       {/* Service Types Section - Using the variable color instead of hardcoded color */}
-      <section className="py-20 px-6 md:px-12 bg-[hsl(var(--secondary))]">
+      <section className="py-20 px-6 md:px-12 bg-[#f2f5f8] dark:bg-[#3a4151]">
         <div className="max-w-7xl mx-auto">
           <FadeIn>
             <div className="text-center mb-12">
@@ -108,20 +106,17 @@ const Index = () => {
               </ScaleIn>
             ))}
           </div>
-          
-          <FadeIn delay={6}>
+            <FadeIn delay={6}>
             <div className="mt-12 text-center">
-              <Link to="/booking" className="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 btn-glow">
+              <Link to="/booking" className="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg transition-all duration-300">
                 Beratung buchen
                 <MoveRight className="ml-2 h-5 w-5" />
               </Link>
             </div>
-          </FadeIn>
-        </div>
-      </section>
+          </FadeIn></div>      </section>
       
       {/* Section Divider - After Service Types Section */}
-      <SectionDivider position="bottom" />
+      <SectionDivider position="bottom" fillClass="fill-divider-color dark:fill-divider-color-dark" />
       
       {/* CTA Section - Moved background circle effect inside the content */}
       <section className="py-20 px-6 md:px-12 relative overflow-hidden">
@@ -135,8 +130,7 @@ const Index = () => {
               <p className="text-muted-foreground max-w-2xl mx-auto mb-8 relative z-10">
                 Lassen Sie unser Team, Ihre Technologieprobleme schnell und effizient lösen. Kontaktieren Sie uns noch heute.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center relative z-10">
-                <Link to="/booking" className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 flex items-center justify-center btn-glow">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center relative z-10">                <Link to="/booking" className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 flex items-center justify-center">
                   Jetzt kontaktieren
                   <MoveRight className="ml-2 h-5 w-5" />
                 </Link>

@@ -26,13 +26,16 @@ export default {
 			fontFamily: {
 				sans: ['Inter', 'sans-serif'],
 				inter: ['Inter', 'sans-serif'],
-			},
-			colors: {
+			},			colors: {
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',
 				background: 'hsl(var(--background))',
 				foreground: 'hsl(var(--foreground))',
+				'divider-color': {
+					DEFAULT: '#f2f5f8', // Light mode divider color
+					dark: '#3a4151', // Dark mode divider color
+				},
 				techsos: {
 					blue: {
 						DEFAULT: '#2563EB', // Primary blue

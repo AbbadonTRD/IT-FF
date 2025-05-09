@@ -4,6 +4,7 @@ import { MoveRight, Sparkles, Laptop, Shield } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { FadeIn, SlideIn } from './ui/animated-element';
 import { motion } from 'framer-motion';
+import SectionDivider from './SectionDivider';
 
 const HeroSection = () => {
   const backgroundRef = useRef<HTMLDivElement>(null);
@@ -23,12 +24,10 @@ const HeroSection = () => {
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
     };
-  }, []);
-
-  return (
+  }, []);  return (
     <div className="relative min-h-screen flex items-center justify-center overflow-hidden pt-28 md:pt-16">
       {/* Background Elements */}
-      <div 
+      <div
         ref={backgroundRef}
         className="absolute inset-0 z-0 transition-transform duration-500 ease-out"
         style={{ willChange: 'transform' }}
@@ -128,8 +127,7 @@ const HeroSection = () => {
                 alt="IT Support Team" 
                 className="w-full h-full object-contain rounded-xl"
               />
-            </div>
-          </motion.div>
+            </div>          </motion.div>
         </FadeIn>
       </div>
     </div>
