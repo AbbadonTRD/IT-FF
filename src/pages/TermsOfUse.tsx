@@ -1,6 +1,6 @@
 
 import React, { useEffect } from 'react';
-import { FileText, CheckCircle, Info, HelpCircle } from 'lucide-react';
+import { FileText, Info, HelpCircle, ChevronDown } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Card } from "@/components/ui/card";
 
@@ -29,7 +29,7 @@ const TermsOfUse = () => {
         <div className="max-w-4xl mx-auto">
           <Card className="p-8 rounded-lg mb-12 shadow-md">
             <div className="flex items-center gap-3 mb-4">
-              <CheckCircle className="h-6 w-6 text-green-500 flex-shrink-0" />
+              <Info className="h-6 w-6 text-green-500 flex-shrink-0" />
               <h2 className="text-xl font-medium">Kurzübersicht</h2>
             </div>
             <p className="text-muted-foreground">
@@ -39,16 +39,16 @@ const TermsOfUse = () => {
             </p>
           </Card>
           
-          <div className="border rounded-md p-4">
+          <div>
             <Accordion type="single" collapsible className="w-full">
-              <AccordionItem value="item-1" className="border-b">
-                <AccordionTrigger className="hover:no-underline">
-                  <span className="flex items-center gap-2">
-                    <Info className="h-5 w-5 text-blue-600 dark:text-blue-400 flex-shrink-0" />
-                    <span className="font-medium">1. Geltungsbereich & Vertragspartner</span>
+              <AccordionItem value="item-1" className="terms-accordion-item">
+                <AccordionTrigger className="terms-accordion-trigger">
+                  <span className="terms-section-title">
+                    <Info className="h-5 w-5 text-blue-500 flex-shrink-0" />
+                    <span>1. Geltungsbereich & Vertragspartner</span>
                   </span>
                 </AccordionTrigger>
-                <AccordionContent className="pt-2 pb-4">
+                <AccordionContent className="terms-accordion-content">
                   <div className="space-y-4">
                     <h3 className="text-xl font-medium">1.1. Geltungsbereich</h3>
                     <p className="text-muted-foreground">
@@ -65,16 +65,16 @@ const TermsOfUse = () => {
                 </AccordionContent>
               </AccordionItem>
               
-              <AccordionItem value="item-2" className="border-b">
-                <AccordionTrigger className="hover:no-underline">
-                  <span className="flex items-center gap-2">
-                    <Info className="h-5 w-5 text-blue-600 dark:text-blue-400 flex-shrink-0" />
-                    <span className="font-medium">2. Leistungsumfang</span>
+              <AccordionItem value="item-2" className="terms-accordion-item">
+                <AccordionTrigger className="terms-accordion-trigger">
+                  <span className="terms-section-title">
+                    <Info className="h-5 w-5 text-blue-500 flex-shrink-0" />
+                    <span>2. Leistungsumfang</span>
                   </span>
                 </AccordionTrigger>
-                <AccordionContent className="pt-2 pb-4">
+                <AccordionContent className="terms-accordion-content">
                   <div className="space-y-4">
-                    <p className="text-muted-foreground break-words">
+                    <p className="text-muted-foreground">
                       Der Umfang der Leistungen bestimmt sich nach der jeweiligen Leistungsbeschreibung im Angebot, im Vertrag 
                       oder in der Auftragsbestätigung. IT-Frauenfeld erbringt seine Dienstleistungen nach dem aktuellen 
                       Stand der Technik. Die Leistungen werden grundsätzlich zu den üblichen Geschäftszeiten erbracht, soweit 
@@ -82,7 +82,7 @@ const TermsOfUse = () => {
                     </p>
                     
                     <h3 className="text-xl font-medium mt-4">2.1 IT-Support und Beratung</h3>
-                    <p className="text-muted-foreground break-words">
+                    <p className="text-muted-foreground">
                       IT-Frauenfeld bietet IT-Supportleistungen und Beratungsdienstleistungen im Bereich der 
                       Informationstechnologie an. Diese umfassen unter anderem die Installation, Konfiguration und Wartung 
                       von Hardware und Software, die Behebung von Störungen und Problemen, die Unterstützung bei der Nutzung 
@@ -90,7 +90,7 @@ const TermsOfUse = () => {
                     </p>
                     
                     <h3 className="text-xl font-medium mt-4">2.2 Remote-Support</h3>
-                    <p className="text-muted-foreground break-words">
+                    <p className="text-muted-foreground">
                       Bei Remote-Support-Leistungen erfolgt die Unterstützung durch Fernzugriff auf die IT-Systeme des Kunden. 
                       Der Kunde ist verpflichtet, die hierfür erforderlichen technischen Voraussetzungen zu schaffen und 
                       IT-Frauenfeld den Zugriff auf seine Systeme zu ermöglichen.
@@ -116,34 +116,34 @@ const TermsOfUse = () => {
                 </AccordionContent>
               </AccordionItem>
               
-              <AccordionItem value="item-3" className="border-b">
-                <AccordionTrigger className="hover:no-underline">
-                  <span className="flex items-center gap-2">
-                    <Info className="h-5 w-5 text-blue-600 dark:text-blue-400 flex-shrink-0" />
-                    <span className="font-medium">3. Mitwirkungspflichten des Kunden</span>
+              <AccordionItem value="item-3" className="terms-accordion-item">
+                <AccordionTrigger className="terms-accordion-trigger">
+                  <span className="terms-section-title">
+                    <Info className="h-5 w-5 text-blue-500 flex-shrink-0" />
+                    <span>3. Mitwirkungspflichten des Kunden</span>
                   </span>
                 </AccordionTrigger>
-                <AccordionContent className="pt-2 pb-4">
+                <AccordionContent className="terms-accordion-content">
                   <div className="space-y-4">
-                    <p className="text-muted-foreground break-words">
+                    <p className="text-muted-foreground">
                       Der Kunde ist verpflichtet, die für die Leistungserbringung notwendigen Mitwirkungshandlungen vorzunehmen. 
                       Insbesondere hat er:
                     </p>
                     <ul className="space-y-2">
                       <li className="flex items-start gap-2">
-                        <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                        <Info className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                         <span className="text-muted-foreground">alle für die Leistungserbringung notwendigen Informationen rechtzeitig zur Verfügung zu stellen,</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                        <Info className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                         <span className="text-muted-foreground">bei Vor-Ort-Terminen den Zugang zu den entsprechenden Räumlichkeiten und Systemen zu gewährleisten,</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                        <Info className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                         <span className="text-muted-foreground">bei Fernwartungen die Verbindung zum System entsprechend den Vorgaben von IT-Frauenfeld herzustellen,</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                        <Info className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                         <span className="text-muted-foreground">seine Daten regelmässig und anwendungsadäquat zu sichern und damit für den Fall eines Datenverlustes vorzusorgen.</span>
                       </li>
                     </ul>
@@ -151,55 +151,55 @@ const TermsOfUse = () => {
                 </AccordionContent>
               </AccordionItem>
               
-              <AccordionItem value="item-4" className="border-b">
-                <AccordionTrigger className="hover:no-underline">
-                  <span className="flex items-center gap-2">
-                    <Info className="h-5 w-5 text-blue-600 dark:text-blue-400 flex-shrink-0" />
-                    <span className="font-medium">4. Vergütung und Zahlungsbedingungen</span>
+              <AccordionItem value="item-4" className="terms-accordion-item">
+                <AccordionTrigger className="terms-accordion-trigger">
+                  <span className="terms-section-title">
+                    <Info className="h-5 w-5 text-blue-500 flex-shrink-0" />
+                    <span>4. Vergütung und Zahlungsbedingungen</span>
                   </span>
                 </AccordionTrigger>
-                <AccordionContent className="pt-2 pb-4">
+                <AccordionContent className="terms-accordion-content">
                   <div className="space-y-4">
-                    <p className="text-muted-foreground break-words">
+                    <p className="text-muted-foreground">
                       Sofern keine anderen schriftlichen Vereinbarungen getroffen wurden, erfolgt die Vergütung der 
                       Leistungen nach Aufwand zu den zum Zeitpunkt der Leistungserbringung gültigen Preisen von 
                       IT-Frauenfeld. Die Abrechnung erfolgt in der Regel monatlich nachträglich.
                     </p>
-                    <p className="text-muted-foreground break-words">
+                    <p className="text-muted-foreground">
                       Rechnungen sind ohne Abzug innerhalb von 14 Tagen ab Rechnungsdatum zur Zahlung fällig. 
                       Skonto wird nicht gewährt.
                     </p>
-                    <p className="text-muted-foreground break-words">
+                    <p className="text-muted-foreground">
                       Bei Zahlungsverzug ist IT-Frauenfeld berechtigt, Verzugszinsen in gesetzlicher Höhe zu verlangen.
                     </p>
                   </div>
                 </AccordionContent>
               </AccordionItem>
               
-              <AccordionItem value="item-5" className="border-b">
-                <AccordionTrigger className="hover:no-underline">
-                  <span className="flex items-center gap-2">
-                    <Info className="h-5 w-5 text-blue-600 dark:text-blue-400 flex-shrink-0" />
-                    <span className="font-medium">5. Haftung</span>
+              <AccordionItem value="item-5" className="terms-accordion-item">
+                <AccordionTrigger className="terms-accordion-trigger">
+                  <span className="terms-section-title">
+                    <Info className="h-5 w-5 text-blue-500 flex-shrink-0" />
+                    <span>5. Haftung</span>
                   </span>
                 </AccordionTrigger>
-                <AccordionContent className="pt-2 pb-4">
-                  <p className="text-muted-foreground break-words">
+                <AccordionContent className="terms-accordion-content">
+                  <p className="text-muted-foreground">
                     IT-Frauenfeld haftet für Schäden, die vorsätzlich oder grob fahrlässig verursacht wurden. 
                     Bei leichter Fahrlässigkeit haftet IT-Frauenfeld nur für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit sowie für Schäden aus der Verletzung wesentlicher Vertragspflichten.
                   </p>
                 </AccordionContent>
               </AccordionItem>
               
-              <AccordionItem value="item-6" className="border-b">
-                <AccordionTrigger className="hover:no-underline">
-                  <span className="flex items-center gap-2">
-                    <Info className="h-5 w-5 text-blue-600 dark:text-blue-400 flex-shrink-0" />
-                    <span className="font-medium">6. Datenschutz und Geheimhaltung</span>
+              <AccordionItem value="item-6" className="terms-accordion-item">
+                <AccordionTrigger className="terms-accordion-trigger">
+                  <span className="terms-section-title">
+                    <Info className="h-5 w-5 text-blue-500 flex-shrink-0" />
+                    <span>6. Datenschutz und Geheimhaltung</span>
                   </span>
                 </AccordionTrigger>
-                <AccordionContent className="pt-2 pb-4">
-                  <p className="text-muted-foreground break-words">
+                <AccordionContent className="terms-accordion-content">
+                  <p className="text-muted-foreground">
                     IT-Frauenfeld verpflichtet sich, die geltenden Datenschutzbestimmungen einzuhalten und 
                     vom Kunden überlassene Daten nur im Rahmen der Leistungserbringung zu nutzen. Weitere Informationen 
                     sind der Datenschutzerklärung zu entnehmen.
@@ -207,15 +207,15 @@ const TermsOfUse = () => {
                 </AccordionContent>
               </AccordionItem>
               
-              <AccordionItem value="item-7" className="border-b">
-                <AccordionTrigger className="hover:no-underline">
-                  <span className="flex items-center gap-2">
-                    <Info className="h-5 w-5 text-blue-600 dark:text-blue-400 flex-shrink-0" />
-                    <span className="font-medium">7. Schlussbestimmungen</span>
+              <AccordionItem value="item-7" className="terms-accordion-item">
+                <AccordionTrigger className="terms-accordion-trigger">
+                  <span className="terms-section-title">
+                    <Info className="h-5 w-5 text-blue-500 flex-shrink-0" />
+                    <span>7. Schlussbestimmungen</span>
                   </span>
                 </AccordionTrigger>
-                <AccordionContent className="pt-2 pb-4">
-                  <p className="text-muted-foreground break-words">
+                <AccordionContent className="terms-accordion-content">
+                  <p className="text-muted-foreground">
                     Änderungen und Ergänzungen dieser AGB bedürfen der Schriftform. Dies gilt auch für die Änderung dieser 
                     Schriftformklausel. Sollten einzelne Bestimmungen dieser AGB unwirksam sein oder werden, so wird die 
                     Wirksamkeit der übrigen Bestimmungen hiervon nicht berührt.
@@ -223,15 +223,15 @@ const TermsOfUse = () => {
                 </AccordionContent>
               </AccordionItem>
               
-              <AccordionItem value="item-8" className="border-b">
-                <AccordionTrigger className="hover:no-underline">
-                  <span className="flex items-center gap-2">
-                    <Info className="h-5 w-5 text-blue-600 dark:text-blue-400 flex-shrink-0" />
-                    <span className="font-medium">8. Anwendbares Recht und Gerichtsstand</span>
+              <AccordionItem value="item-8" className="terms-accordion-item">
+                <AccordionTrigger className="terms-accordion-trigger">
+                  <span className="terms-section-title">
+                    <Info className="h-5 w-5 text-blue-500 flex-shrink-0" />
+                    <span>8. Anwendbares Recht und Gerichtsstand</span>
                   </span>
                 </AccordionTrigger>
-                <AccordionContent className="pt-2 pb-4">
-                  <p className="text-muted-foreground break-words">
+                <AccordionContent className="terms-accordion-content">
+                  <p className="text-muted-foreground">
                     Es gilt das Recht der Schweizerischen Eidgenossenschaft. Gerichtsstand für alle Streitigkeiten aus oder im 
                     Zusammenhang mit diesem Vertrag ist Frauenfeld, sofern der Kunde Kaufmann ist oder keinen allgemeinen 
                     Gerichtsstand in der Schweiz hat.

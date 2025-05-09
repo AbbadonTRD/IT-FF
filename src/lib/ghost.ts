@@ -1,9 +1,9 @@
 
 import GhostContentAPI from "@tryghost/content-api";
 
-// Use environment variables if available, fallback to default values
+// Updated API key and URL from the user
 const API_URL = import.meta.env.VITE_GHOST_API_URL || 'https://srv814005.hstgr.cloud';
-const CONTENT_API_KEY = import.meta.env.VITE_GHOST_CONTENT_API_KEY || '9e587393b9915cdd46f5de83d7';
+const CONTENT_API_KEY = import.meta.env.VITE_GHOST_CONTENT_API_KEY || '9adee71f0e5ac3f8d69de2c37c';
 
 // Log configuration at startup
 console.log('Ghost CMS Configuration:', { 
