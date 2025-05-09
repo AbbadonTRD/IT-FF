@@ -1,6 +1,6 @@
 
 import React, { useEffect } from 'react';
-import { FileText, Info, HelpCircle, ChevronDown } from 'lucide-react';
+import { FileText, Info, HelpCircle } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Card } from "@/components/ui/card";
 
@@ -15,8 +15,8 @@ const TermsOfUse = () => {
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl">
             <div className="flex items-center gap-3 mb-4">
-              <FileText className="h-8 w-8 text-blue-600 dark:text-blue-400" />
-              <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-2 animate-fade-in">Nutzungsbedingungen</h1>
+              <FileText className="h-8 w-8 text-primary" />
+              <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2 animate-fade-in">Nutzungsbedingungen</h1>
             </div>
             <p className="text-lg text-muted-foreground">
               Allgemeine Geschäftsbedingungen für die Nutzung der Dienstleistungen von IT-Frauenfeld
@@ -27,28 +27,28 @@ const TermsOfUse = () => {
 
       <section className="py-12 px-6 md:px-12">
         <div className="max-w-4xl mx-auto">
-          <Card className="p-8 rounded-lg mb-12 shadow-md">
+          <Card className="p-6 md:p-8 rounded-lg mb-12">
             <div className="flex items-center gap-3 mb-4">
               <Info className="h-6 w-6 text-green-500 flex-shrink-0" />
               <h2 className="text-xl font-medium">Kurzübersicht</h2>
             </div>
-            <p className="text-muted-foreground">
+            <p className="text-muted-foreground text-left">
               Diese Nutzungsbedingungen regeln die Geschäftsbeziehung zwischen Ihnen und 
               IT-Frauenfeld. Mit der Nutzung unserer Dienstleistungen akzeptieren Sie 
               diese Bedingungen. Bitte lesen Sie sie sorgfältig durch.
             </p>
           </Card>
           
-          <div>
-            <Accordion type="single" collapsible className="w-full">
-              <AccordionItem value="item-1" className="terms-accordion-item">
-                <AccordionTrigger className="terms-accordion-trigger">
-                  <span className="terms-section-title">
-                    <Info className="h-5 w-5 text-blue-500 flex-shrink-0" />
-                    <span>1. Geltungsbereich & Vertragspartner</span>
-                  </span>
+          <div className="text-left">
+            <Accordion type="single" collapsible className="w-full space-y-4">
+              <AccordionItem value="item-1" className="border rounded-lg overflow-hidden">
+                <AccordionTrigger className="px-6 py-4 hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <Info className="h-5 w-5 text-primary flex-shrink-0" />
+                    <span className="text-lg font-medium">1. Geltungsbereich & Vertragspartner</span>
+                  </div>
                 </AccordionTrigger>
-                <AccordionContent className="terms-accordion-content">
+                <AccordionContent className="px-6 pb-6">
                   <div className="space-y-4">
                     <h3 className="text-xl font-medium">1.1. Geltungsbereich</h3>
                     <p className="text-muted-foreground">
@@ -65,14 +65,14 @@ const TermsOfUse = () => {
                 </AccordionContent>
               </AccordionItem>
               
-              <AccordionItem value="item-2" className="terms-accordion-item">
-                <AccordionTrigger className="terms-accordion-trigger">
-                  <span className="terms-section-title">
-                    <Info className="h-5 w-5 text-blue-500 flex-shrink-0" />
-                    <span>2. Leistungsumfang</span>
-                  </span>
+              <AccordionItem value="item-2" className="border rounded-lg overflow-hidden">
+                <AccordionTrigger className="px-6 py-4 hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <Info className="h-5 w-5 text-primary flex-shrink-0" />
+                    <span className="text-lg font-medium">2. Leistungsumfang</span>
+                  </div>
                 </AccordionTrigger>
-                <AccordionContent className="terms-accordion-content">
+                <AccordionContent className="px-6 pb-6">
                   <div className="space-y-4">
                     <p className="text-muted-foreground">
                       Der Umfang der Leistungen bestimmt sich nach der jeweiligen Leistungsbeschreibung im Angebot, im Vertrag 
@@ -116,14 +116,14 @@ const TermsOfUse = () => {
                 </AccordionContent>
               </AccordionItem>
               
-              <AccordionItem value="item-3" className="terms-accordion-item">
-                <AccordionTrigger className="terms-accordion-trigger">
-                  <span className="terms-section-title">
-                    <Info className="h-5 w-5 text-blue-500 flex-shrink-0" />
-                    <span>3. Mitwirkungspflichten des Kunden</span>
-                  </span>
+              <AccordionItem value="item-3" className="border rounded-lg overflow-hidden">
+                <AccordionTrigger className="px-6 py-4 hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <Info className="h-5 w-5 text-primary flex-shrink-0" />
+                    <span className="text-lg font-medium">3. Mitwirkungspflichten des Kunden</span>
+                  </div>
                 </AccordionTrigger>
-                <AccordionContent className="terms-accordion-content">
+                <AccordionContent className="px-6 pb-6">
                   <div className="space-y-4">
                     <p className="text-muted-foreground">
                       Der Kunde ist verpflichtet, die für die Leistungserbringung notwendigen Mitwirkungshandlungen vorzunehmen. 
@@ -151,14 +151,14 @@ const TermsOfUse = () => {
                 </AccordionContent>
               </AccordionItem>
               
-              <AccordionItem value="item-4" className="terms-accordion-item">
-                <AccordionTrigger className="terms-accordion-trigger">
-                  <span className="terms-section-title">
-                    <Info className="h-5 w-5 text-blue-500 flex-shrink-0" />
-                    <span>4. Vergütung und Zahlungsbedingungen</span>
-                  </span>
+              <AccordionItem value="item-4" className="border rounded-lg overflow-hidden">
+                <AccordionTrigger className="px-6 py-4 hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <Info className="h-5 w-5 text-primary flex-shrink-0" />
+                    <span className="text-lg font-medium">4. Vergütung und Zahlungsbedingungen</span>
+                  </div>
                 </AccordionTrigger>
-                <AccordionContent className="terms-accordion-content">
+                <AccordionContent className="px-6 pb-6">
                   <div className="space-y-4">
                     <p className="text-muted-foreground">
                       Sofern keine anderen schriftlichen Vereinbarungen getroffen wurden, erfolgt die Vergütung der 
@@ -176,14 +176,14 @@ const TermsOfUse = () => {
                 </AccordionContent>
               </AccordionItem>
               
-              <AccordionItem value="item-5" className="terms-accordion-item">
-                <AccordionTrigger className="terms-accordion-trigger">
-                  <span className="terms-section-title">
-                    <Info className="h-5 w-5 text-blue-500 flex-shrink-0" />
-                    <span>5. Haftung</span>
-                  </span>
+              <AccordionItem value="item-5" className="border rounded-lg overflow-hidden">
+                <AccordionTrigger className="px-6 py-4 hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <Info className="h-5 w-5 text-primary flex-shrink-0" />
+                    <span className="text-lg font-medium">5. Haftung</span>
+                  </div>
                 </AccordionTrigger>
-                <AccordionContent className="terms-accordion-content">
+                <AccordionContent className="px-6 pb-6">
                   <p className="text-muted-foreground">
                     IT-Frauenfeld haftet für Schäden, die vorsätzlich oder grob fahrlässig verursacht wurden. 
                     Bei leichter Fahrlässigkeit haftet IT-Frauenfeld nur für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit sowie für Schäden aus der Verletzung wesentlicher Vertragspflichten.
@@ -191,14 +191,14 @@ const TermsOfUse = () => {
                 </AccordionContent>
               </AccordionItem>
               
-              <AccordionItem value="item-6" className="terms-accordion-item">
-                <AccordionTrigger className="terms-accordion-trigger">
-                  <span className="terms-section-title">
-                    <Info className="h-5 w-5 text-blue-500 flex-shrink-0" />
-                    <span>6. Datenschutz und Geheimhaltung</span>
-                  </span>
+              <AccordionItem value="item-6" className="border rounded-lg overflow-hidden">
+                <AccordionTrigger className="px-6 py-4 hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <Info className="h-5 w-5 text-primary flex-shrink-0" />
+                    <span className="text-lg font-medium">6. Datenschutz und Geheimhaltung</span>
+                  </div>
                 </AccordionTrigger>
-                <AccordionContent className="terms-accordion-content">
+                <AccordionContent className="px-6 pb-6">
                   <p className="text-muted-foreground">
                     IT-Frauenfeld verpflichtet sich, die geltenden Datenschutzbestimmungen einzuhalten und 
                     vom Kunden überlassene Daten nur im Rahmen der Leistungserbringung zu nutzen. Weitere Informationen 
@@ -207,14 +207,14 @@ const TermsOfUse = () => {
                 </AccordionContent>
               </AccordionItem>
               
-              <AccordionItem value="item-7" className="terms-accordion-item">
-                <AccordionTrigger className="terms-accordion-trigger">
-                  <span className="terms-section-title">
-                    <Info className="h-5 w-5 text-blue-500 flex-shrink-0" />
-                    <span>7. Schlussbestimmungen</span>
-                  </span>
+              <AccordionItem value="item-7" className="border rounded-lg overflow-hidden">
+                <AccordionTrigger className="px-6 py-4 hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <Info className="h-5 w-5 text-primary flex-shrink-0" />
+                    <span className="text-lg font-medium">7. Schlussbestimmungen</span>
+                  </div>
                 </AccordionTrigger>
-                <AccordionContent className="terms-accordion-content">
+                <AccordionContent className="px-6 pb-6">
                   <p className="text-muted-foreground">
                     Änderungen und Ergänzungen dieser AGB bedürfen der Schriftform. Dies gilt auch für die Änderung dieser 
                     Schriftformklausel. Sollten einzelne Bestimmungen dieser AGB unwirksam sein oder werden, so wird die 
@@ -223,14 +223,14 @@ const TermsOfUse = () => {
                 </AccordionContent>
               </AccordionItem>
               
-              <AccordionItem value="item-8" className="terms-accordion-item">
-                <AccordionTrigger className="terms-accordion-trigger">
-                  <span className="terms-section-title">
-                    <Info className="h-5 w-5 text-blue-500 flex-shrink-0" />
-                    <span>8. Anwendbares Recht und Gerichtsstand</span>
-                  </span>
+              <AccordionItem value="item-8" className="border rounded-lg overflow-hidden">
+                <AccordionTrigger className="px-6 py-4 hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <Info className="h-5 w-5 text-primary flex-shrink-0" />
+                    <span className="text-lg font-medium">8. Anwendbares Recht und Gerichtsstand</span>
+                  </div>
                 </AccordionTrigger>
-                <AccordionContent className="terms-accordion-content">
+                <AccordionContent className="px-6 pb-6">
                   <p className="text-muted-foreground">
                     Es gilt das Recht der Schweizerischen Eidgenossenschaft. Gerichtsstand für alle Streitigkeiten aus oder im 
                     Zusammenhang mit diesem Vertrag ist Frauenfeld, sofern der Kunde Kaufmann ist oder keinen allgemeinen 
@@ -246,7 +246,7 @@ const TermsOfUse = () => {
       <section className="py-6 px-6 md:px-12 bg-[hsl(var(--secondary))]">
         <div className="max-w-4xl mx-auto text-center">
           <div className="flex items-center justify-center gap-2 mb-4">
-            <HelpCircle className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+            <HelpCircle className="h-5 w-5 text-primary" />
             <p className="text-muted-foreground">Haben Sie Fragen zu unseren Nutzungsbedingungen?</p>
           </div>
           <p className="text-sm text-muted-foreground mb-4">

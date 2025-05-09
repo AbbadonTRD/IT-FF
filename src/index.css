@@ -198,23 +198,6 @@
   :root:not(.dark) .text-muted-foreground {
     @apply text-gray-600;
   }
-  
-  /* Terms page specific styles */
-  .terms-accordion-item {
-    @apply rounded-xl overflow-hidden mb-3 border dark:border-blue-500/10 border-blue-300/30;
-  }
-  
-  .terms-accordion-trigger {
-    @apply p-4 w-full flex items-center justify-between hover:no-underline;
-  }
-  
-  .terms-accordion-content {
-    @apply p-5 pt-1 pb-6 text-muted-foreground;
-  }
-  
-  .terms-section-title {
-    @apply flex items-center gap-2 text-lg md:text-xl font-medium;
-  }
 }
 
 /* Animation utilities */
