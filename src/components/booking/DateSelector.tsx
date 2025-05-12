@@ -1,117 +1,91 @@
+"use client"
 
-import React, { useEffect } from 'react';
-import { format, isEqual, isWeekend, isToday, isSunday, addYears } from 'date-fns';
-import { de } from 'date-fns/locale';
-import { Calendar } from '@/components/ui/calendar';
-import { Info, CalendarIcon } from 'lucide-react';
-import { AvailableSlot, isHoliday } from '@/services/bookingService';
+import type React from "react"
+import { useEffect } from "react"
+import { format, isToday, isSunday, addYears } from "date-fns"
+import { de } from "date-fns/locale"
+import { Calendar } from "@/components/ui/calendar"
+import type { AvailableSlot } from "@/services/bookingService"
 
 interface DateSelectorProps {
-  date: Date | undefined;
-  onDateChange: (date: Date | undefined) => void;
-  availabilityData: AvailableSlot[];
-  isLoading: boolean;
+  date: Date | undefined
+  onDateChange: (date: Date | undefined) => void
+  availabilityData: AvailableSlot[]
+  isLoading: boolean
 }
 
-const DateSelector: React.FC<DateSelectorProps> = ({ 
-  date, 
-  onDateChange,
-  availabilityData,
-  isLoading
-}) => {
+const DateSelector: React.FC<DateSelectorProps> = ({ date, onDateChange, availabilityData, isLoading }) => {
   useEffect(() => {
     // Log to verify component mounts and props
-    console.log("DateSelector rendered:", { 
-      availabilityDataLength: availabilityData.length, 
-      isLoading, 
-      selectedDate: date 
-    });
-  }, [availabilityData, isLoading, date]);
+    console.log("DateSelector rendered:", {
+      availabilityDataLength: availabilityData.length,
+      isLoading,
+      selectedDate: date,
+    })
+  }, [availabilityData, isLoading, date])
 
   // Function to check if a day is fully booked
   const isFullyBooked = (date: Date): boolean => {
-    const dateString = format(date, 'yyyy-MM-dd');
-    const slotData = availabilityData.find(slot => slot.day === dateString);
-    
-    if (!slotData) return false;
-    
-    return slotData.slots_18_00 <= 0 && slotData.slots_19_00 <= 0;
-  };
+    const dateString = format(date, "yyyy-MM-dd")
+    const slotData = availabilityData.find((slot) => slot.day === dateString)
 
-  // Get availability color for a date from real database data only
-  const getDateAvailabilityColor = (date: Date): string => {
-    const dateString = format(date, 'yyyy-MM-dd');
-    const slotData = availabilityData.find(slot => slot.day === dateString);
-    
-    if (!slotData) {
-      return ''; // No color for dates not in database
-    }
-    
-    // Only show red for fully booked dates
-    if (slotData.slots_18_00 <= 0 && slotData.slots_19_00 <= 0) {
-      return 'bg-red-200 dark:bg-red-800/30 text-red-800 dark:text-red-200';
-    }
-    
-    return ''; // Default - no special color
-  };
+    if (!slotData) return false
 
-  // Custom day renderer for the calendar
-  const renderDay = (day: Date, selectedDate: Date | undefined): JSX.Element => {
-    const dateString = format(day, 'd');
-    const isSelected = selectedDate && isEqual(day, selectedDate);
-    
-    // Add availability color classes
-    const availabilityColor = getDateAvailabilityColor(day);
-    const isTodayDate = isToday(day);
-    
-    return (
-      <div className={`h-9 w-9 rounded-full flex items-center justify-center
-        ${isSelected ? 'bg-primary text-primary-foreground ring-2 ring-primary' : availabilityColor}
-        ${isTodayDate && !isSelected ? 'ring-2 ring-blue-500 font-bold' : ''}
-        hover:bg-blue-100 dark:hover:bg-blue-800/30 transition-colors
-        pointer-events-auto cursor-pointer`}>
-        {dateString}
-      </div>
-    );
-  };
-
-  const handleSelectDate = (date: Date | undefined) => {
-    console.log("Date selected in DateSelector:", date);
-    onDateChange(date);
-  };
+    return slotData.slots_18_00 <= 0 && slotData.slots_19_00 <= 0
+  }
 
   // Calculate start date (today) and end date (2 years from now)
-  const today = new Date();
-  const twoYearsLater = addYears(today, 2);
+  const today = new Date()
+  const twoYearsLater = addYears(today, 2)
+
+  // Handle date selection
+  const handleDateChange = (newDate: Date | undefined) => {
+    console.log("Date selected in DateSelector:", newDate)
+    onDateChange(newDate)
+  }
+
+  // Custom modifiers for the calendar
+  const modifiers = {
+    fullyBooked: (day: Date) => isFullyBooked(day),
+    today: (day: Date) => isToday(day),
+  }
+
+  // Custom modifier styles
+  const modifiersStyles = {
+    fullyBooked: {
+      backgroundColor: "rgb(254 202 202)", // bg-red-200
+      color: "rgb(153 27 27)", // text-red-800
+    },
+    today: {
+      border: "2px solid rgb(59 130 246)", // ring-2 ring-blue-500
+      fontWeight: "bold",
+    },
+  }
 
   return (
     <div className="mb-6">
       <label className="block text-foreground font-medium mb-2">Datum wählen</label>
-      
+
       <div className="calendar-container relative">
         {isLoading && (
           <div className="absolute inset-0 flex items-center justify-center bg-background/40 rounded-md z-10">
             <div className="animate-spin h-6 w-6 border-2 border-blue-500 border-t-transparent rounded-full"></div>
           </div>
         )}
-        
+
         <div className="glassmorphism p-4 rounded-lg border border-blue-500/30 shadow-lg">
           <Calendar
             mode="single"
             selected={date}
-            onSelect={handleSelectDate}
+            onSelect={handleDateChange}
             locale={de}
             disabled={(date) => {
               // Disable dates before today, after 2 years later, or Sundays
-              return date < today || 
-                    date > twoYearsLater || 
-                    isSunday(date) || 
-                    isFullyBooked(date);
+              return date < today || date > twoYearsLater || isSunday(date) || isFullyBooked(date)
             }}
-            className="rounded-md w-full pointer-events-auto"
-            components={{
-              Day: ({ date: dayDate, selected }) => renderDay(dayDate, selected ? new Date(selected) : undefined)
-            }}
+            modifiers={modifiers}
+            modifiersStyles={modifiersStyles}
+            className="rounded-md w-full"
             showOutsideDays={true}
           />
         </div>
@@ -128,7 +102,7 @@ const DateSelector: React.FC<DateSelectorProps> = ({
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default DateSelector;
+export default DateSelector

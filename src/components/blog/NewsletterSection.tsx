@@ -1,14 +1,13 @@
+
 import React from "react";
 import { Input } from "@/components/ui/input";
 
 const NewsletterSection = () => {
   return (
-    <section className="py-16 px-6 md:px-12 bg-white dark:bg-[#3a4151]">
+    <section className="py-16 px-6 md:px-12 bg-secondary/50">
       <div className="max-w-7xl mx-auto">
         <div className="glassmorphism p-8 md:p-12 text-center">
-          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-            Bleiben Sie auf dem neuesten Stand mit Tech-Einblicken
-          </h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">Bleiben Sie auf dem neuesten Stand mit Tech-Einblicken</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto mb-8">
             Abonnieren Sie unseren Newsletter, um die neuesten Artikel, Tipps und Branchennachrichten direkt in Ihrem Posteingang zu erhalten.
           </p>

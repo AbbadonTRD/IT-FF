@@ -34,8 +34,9 @@ const Booking = () => {
   ];
 
   return (
-    <div className="pt-20">      {/* Hero Section */}
-      <section className="bg-[#f2f5f8] dark:bg-[#3a4151] py-16 px-6 md:px-12">
+    <div className="pt-20">
+      {/* Hero Section */}
+      <section className="bg-[hsl(var(--secondary))]/50 py-16 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 animate-fade-in">Termin buchen</h1>
@@ -45,9 +46,6 @@ const Booking = () => {
           </div>
         </div>
       </section>
-
-      {/* Section Divider after Hero */}
-      <SectionDivider position="bottom" fillClass="fill-divider-color dark:fill-divider-color-dark" />
       
       {/* Booking Process */}
       <section className="py-16 px-6 md:px-12">
@@ -79,13 +77,15 @@ const Booking = () => {
                 )}
               </div>
             ))}
-          </div>        </div>      </section>
+          </div>
+        </div>
+      </section>
       
       {/* Add Section Divider before Booking Calendar */}
-      <SectionDivider position="top" fillClass="fill-divider-color dark:fill-divider-color-dark" />
+      <SectionDivider position="top" />
       
       {/* Booking Calendar */}
-      <section className="py-16 px-6 md:px-12 bg-[#f2f5f8] dark:bg-[#3a4151]">
+      <section className="py-16 px-6 md:px-12 bg-[hsl(var(--secondary))]/50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-foreground mb-2">Service-Typ & Termin wählen</h2>
@@ -95,10 +95,11 @@ const Booking = () => {
           </div>
           
           <BookingCalendar />
-        </div>      </section>
+        </div>
+      </section>
       
       {/* Add Section Divider after Booking Calendar */}
-      <SectionDivider position="bottom" fillClass="fill-divider-color dark:fill-divider-color-dark" />
+      <SectionDivider position="bottom" />
       
       {/* FAQ Section */}
       <section className="py-16 px-6 md:px-12">
@@ -147,13 +148,14 @@ const Booking = () => {
               </div>
             ))}
           </div>
-        </div>      </section>
+        </div>
+      </section>
       
       {/* Add Section Divider before Contact Section */}
-      <SectionDivider position="top" fillClass="fill-divider-color dark:fill-divider-color-dark" />
+      <SectionDivider position="top" />
       
       {/* Direct Contact */}
-      <section className="py-16 px-6 md:px-12 bg-[#f2f5f8] dark:bg-[#3a4151]">
+      <section className="py-16 px-6 md:px-12 bg-[hsl(var(--secondary))]/50">
         <div className="max-w-7xl mx-auto">
           <div className="glassmorphism p-8 md:p-12">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
@@ -212,12 +214,10 @@ const Booking = () => {
                   </div>
                 </div>
               </div>
-            </div>          </div>
+            </div>
+          </div>
         </div>
       </section>
-      
-      {/* Section Divider at bottom of page */}
-      <SectionDivider position="bottom" fillClass="fill-divider-color dark:fill-divider-color-dark" />
     </div>
   );
 };

@@ -102,9 +102,11 @@ const BlogDetail: React.FC = () => {
         </Link>
       </div>
     );
-  }  return (
+  }
+
+  return (
     <div className="pt-32 pb-16">
-      <SectionDivider position="top" fillClass="fill-divider-color dark:fill-divider-color-dark" />
+      <SectionDivider position="top" />
       
       {/* Back button */}
       <div className="max-w-4xl mx-auto px-6 md:px-12 mb-8">
@@ -134,9 +136,11 @@ const BlogDetail: React.FC = () => {
         <ShareSection />
         
         {relatedPosts.length > 0 && (
-          <RelatedPosts posts={relatedPosts} ids={post.relatedPosts} />        )}      </article>
+          <RelatedPosts posts={relatedPosts} ids={post.relatedPosts} />
+        )}
+      </article>
       
-      <SectionDivider position="bottom" fillClass="fill-divider-color dark:fill-divider-color-dark" />
+      <SectionDivider position="bottom" />
     </div>
   );
 };

@@ -10,8 +10,9 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           {/* Logo and Description */}
           <div className="space-y-4">
-            <div className="flex items-center space-x-2">              <img 
-                src="/favicon.png" 
+            <div className="flex items-center space-x-2">
+              <img 
+                src="/lovable-uploads/0449c1c9-624d-45b2-b131-54e2cf29432c.png" 
                 alt="IT-Frauenfeld Logo" 
                 className="h-14 w-auto object-contain" 
               />

@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -70,12 +71,12 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased font-inter transition-colors duration-500;
+    @apply bg-background text-foreground antialiased font-inter transition-colors duration-500 overflow-x-hidden;
     font-feature-settings: "ss01", "ss02", "cv01", "cv02", "cv03";
   }
 
   html {
-    @apply scroll-smooth font-inter;
+    @apply scroll-smooth font-inter overflow-x-hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -85,17 +86,7 @@
   /* Improved glassmorphism for light and dark modes */
   .glassmorphism {
     @apply dark:backdrop-blur-lg dark:bg-black/40 dark:border-blue-500/10 
-           bg-white/90 backdrop-blur-md border border-blue-300/20 rounded-xl transition-colors duration-500;
-  }
-  
-  /* Remove shadow in dark mode to fix white glow */
-  .dark .glassmorphism {
-    box-shadow: none;
-  }
-  
-  /* Keep shadow in light mode */
-  :root:not(.dark) .glassmorphism {
-    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.1);
+           bg-white/90 backdrop-blur-md border border-blue-300/20 rounded-xl shadow-lg transition-colors duration-500;
   }
   
   .card-hover {
@@ -107,8 +98,17 @@
     box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
   }
   
-  /* Keep the rest of the component styles */  .btn-glow {
-    /* Removed glow effect */
+  /* Keep the rest of the component styles */
+  .btn-glow {
+    @apply relative overflow-visible;
+  }
+  
+  .btn-glow::after {
+    @apply content-[''] absolute top-0 left-[-100%] z-0 w-[200%] h-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-all duration-500;
+  }
+  
+  .btn-glow:hover::after {
+    @apply left-[100%];
   }
   
   .text-glow {
@@ -260,10 +260,14 @@ p, h1, h2, h3, h4, h5, h6, span {
   @apply break-words;
 }
 
-/* Fix for scrolling issues */
-html, body {
-  max-width: 100%;
-  overflow-x: hidden;
+/* Fix for Accordion content overflow */
+.accordion-content {
+  @apply overflow-visible;
+}
+
+/* Fix for cards and containers that might cause overflow */
+.card, section, div {
+  @apply overflow-visible;
 }
 
 button, 

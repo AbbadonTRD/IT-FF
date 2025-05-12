@@ -1,92 +1,53 @@
-
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2"
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
-
-// Email sending utility
-async function sendEmail(to: string, subject: string, htmlContent: string) {
-  // This is a placeholder. In production, you'd use a service like Resend, SendGrid, etc.
-  // For now, we'll log the email details
-  console.log(`Email would be sent to: ${to}`);
-  console.log(`Subject: ${subject}`);
-  console.log(`Content: ${htmlContent}`);
-
-  // Return success for demo purposes
-  return { success: true };
-}
+// supabase/functions/send-booking-email/index.ts
+import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
+import { Resend } from 'npm:resend';
 
 serve(async (req) => {
-  // Handle CORS preflight requests
-  if (req.method === "OPTIONS") {
-    return new Response(null, { headers: corsHeaders });
-  }
-
   try {
+    const body = await req.json();
     const {
       name,
       email,
       phone,
+      location,
+      details,
       appointment_date,
       time_slot,
       problem_type,
-      service_type,
-      location,
-      details
-    } = await req.json();
+      service_type
+    } = body;
 
-    // Prepare the admin notification email
-    const adminEmailContent = `
-      <h1>New Booking Request</h1>
-      <p><strong>Name:</strong> ${name}</p>
-      <p><strong>Email:</strong> ${email}</p>
-      <p><strong>Phone:</strong> ${phone}</p>
-      <p><strong>Date:</strong> ${appointment_date}</p>
-      <p><strong>Time:</strong> ${time_slot}</p>
-      <p><strong>Problem:</strong> ${problem_type}</p>
-      <p><strong>Service Type:</strong> ${service_type}</p>
-      <p><strong>Location:</strong> ${location || 'Remote'}</p>
-      <p><strong>Details:</strong> ${details || 'No additional details provided'}</p>
-    `;
+    const resend = new Resend(Deno.env.get('RESEND_API_KEY'));
 
-    // Prepare the customer confirmation email
-    const customerEmailContent = `
-      <h1>Your Booking Confirmation</h1>
-      <p>Dear ${name},</p>
-      <p>Thank you for booking with us. Your appointment has been scheduled for:</p>
-      <p><strong>Date:</strong> ${appointment_date}</p>
-      <p><strong>Time:</strong> ${time_slot}</p>
-      <p><strong>Problem:</strong> ${problem_type}</p>
-      <p><strong>Service Type:</strong> ${service_type === 'onsite' ? 'On-site Support' : 'Remote Support'}</p>
-      <p>We'll be in touch shortly to confirm your appointment.</p>
-      <p>Best regards,<br>IT Support Team</p>
-    `;
+    const { error } = await resend.emails.send({
+      from: 'Your Company <you@yourdomain.com>',
+      to: email,
+      subject: 'Buchungsbestätigung',
+      html: `
+        <h1>Hallo ${name},</h1>
+        <p>Vielen Dank für Ihre Buchung.</p>
+        <p><strong>Details:</strong></p>
+        <ul>
+          <li><strong>Datum:</strong> ${appointment_date}</li>
+          <li><strong>Uhrzeit:</strong> ${time_slot}</li>
+          <li><strong>Problem:</strong> ${problem_type}</li>
+          <li><strong>Service:</strong> ${service_type}</li>
+          <li><strong>Ort:</strong> ${location}</li>
+          <li><strong>Telefon:</strong> ${phone}</li>
+        </ul>
+        <p>${details}</p>
+        <p>Wir kontaktieren Sie in Kürze.</p>
+      `,
+    });
 
-    // Send email to admin
-    await sendEmail(
-      "Carvalho06cc@gmail.com", 
-      `New Booking: ${name} - ${appointment_date}`,
-      adminEmailContent
-    );
+    if (error) {
+      console.error(error);
+      return new Response(JSON.stringify({ success: false, error }), { status: 500 });
+    }
 
-    // Send confirmation email to customer
-    await sendEmail(
-      email,
-      "Your IT Support Booking Confirmation",
-      customerEmailContent
-    );
-
-    return new Response(
-      JSON.stringify({ success: true }),
-      { headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    );
-  } catch (error) {
-    return new Response(
-      JSON.stringify({ error: error.message }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    );
+    return new Response(JSON.stringify({ success: true }));
+  } catch (err) {
+    console.error(err);
+    return new Response(JSON.stringify({ success: false, error: err.message }), { status: 500 });
   }
 });
