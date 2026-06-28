@@ -42,8 +42,8 @@ const Navbar = () => {
       path: '/blog'
     },
     {
-      name: 'Referenzen',
-      path: '/references'
+      name: 'Team',
+      path: '/team'
     },
     {
       name: 'Termin buchen',

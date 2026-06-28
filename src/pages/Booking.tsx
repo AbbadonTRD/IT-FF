@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import BookingCalendar from "@/components/BookingCalendar";
+import MeetergoEmbed from "@/components/MeetergoEmbed";
 import { Clock, CheckCircle, Headphones, MoveRight, Mail, Phone, Calendar, MessageSquare } from "lucide-react";
 import { Link } from "react-router-dom";
 import SectionDivider from "@/components/SectionDivider";
@@ -36,7 +36,7 @@ const Booking = () => {
   return (
     <div className="pt-20">
       {/* Hero Section */}
-      <section className="bg-[hsl(var(--secondary))]/50 py-16 px-6 md:px-12">
+      <section className="bg-[hsl(var(--section-divider))] py-16 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 animate-fade-in">Termin buchen</h1>
@@ -46,6 +46,8 @@ const Booking = () => {
           </div>
         </div>
       </section>
+
+      <SectionDivider position="bottom" />
       
       {/* Booking Process */}
       <section className="py-16 px-6 md:px-12">
@@ -85,7 +87,7 @@ const Booking = () => {
       <SectionDivider position="top" />
       
       {/* Booking Calendar */}
-      <section className="py-16 px-6 md:px-12 bg-[hsl(var(--secondary))]/50">
+      <section className="py-16 px-6 md:px-12 bg-[hsl(var(--section-divider))]">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-foreground mb-2">Service-Typ & Termin wählen</h2>
@@ -94,7 +96,7 @@ const Booking = () => {
             </p>
           </div>
           
-          <BookingCalendar />
+          <MeetergoEmbed />
         </div>
       </section>
       
@@ -155,7 +157,7 @@ const Booking = () => {
       <SectionDivider position="top" />
       
       {/* Direct Contact */}
-      <section className="py-16 px-6 md:px-12 bg-[hsl(var(--secondary))]/50">
+      <section className="py-16 px-6 md:px-12 bg-[hsl(var(--section-divider))]">
         <div className="max-w-7xl mx-auto">
           <div className="glassmorphism p-8 md:p-12">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12">

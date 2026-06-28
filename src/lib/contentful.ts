@@ -15,8 +15,6 @@ export const contentfulClient = createClient({
 
 // Content type IDs
 export const CONTENT_TYPE_BLOG_POST = 'blogPost';
-export const CONTENT_TYPE_TESTIMONIAL = 'testimonial';
-export const CONTENT_TYPE_CASE_STUDY = 'caseStudy';
 
 // GraphQL client for more complex queries
 export const executeGraphQLQuery = async (query: string, variables = {}) => {

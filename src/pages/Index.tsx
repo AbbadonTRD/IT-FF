@@ -71,7 +71,7 @@ const Index = () => {
       <SectionDivider position="top" />
       
       {/* Service Types Section - Using the variable color instead of hardcoded color */}
-      <section className="py-20 px-6 md:px-12 bg-[hsl(var(--secondary))]">
+      <section className="py-20 px-6 md:px-12 bg-[hsl(var(--section-divider))]">
         <div className="max-w-7xl mx-auto">
           <FadeIn>
             <div className="text-center mb-12">

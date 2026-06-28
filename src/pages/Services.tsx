@@ -93,7 +93,7 @@ const Services = () => {
   return (
     <div className="pt-20">
       {/* Hero Section */}
-      <section className="bg-[hsl(var(--secondary))]/50 py-20 px-6 md:px-12 relative overflow-hidden">
+      <section className="bg-[hsl(var(--section-divider))] py-20 px-6 md:px-12 relative overflow-hidden">
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute w-96 h-96 bg-blue-500/10 rounded-full blur-3xl top-1/2 right-0 transform translate-x-1/2 -translate-y-1/2"></div>
         </div>
@@ -179,7 +179,7 @@ const Services = () => {
       <SectionDivider position="top" />
       
       {/* Additional Services */}
-      <section className="py-20 px-6 md:px-12 bg-[hsl(var(--secondary))]">
+      <section className="py-20 px-6 md:px-12 bg-[hsl(var(--section-divider))]">
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="text-center mb-16 p-6">
             <h2 className="text-3xl font-bold text-foreground mb-2">Zusätzliche Dienstleistungen</h2>
@@ -230,10 +230,10 @@ const Services = () => {
                 <MoveRight className="ml-2 h-5 w-5" />
               </Link>
               <Link
-                to="/services"
+                to="/team"
                 className="bg-transparent border border-blue-600 text-blue-600 dark:text-blue-400 hover:bg-blue-500/10 font-medium py-3 px-8 rounded-lg transition-all duration-300 flex items-center justify-center"
               >
-                Dienste ansehen
+                Lernen Sie unser Team kennen
               </Link>
             </div>
           </div>

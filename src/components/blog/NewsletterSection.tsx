@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 
 const NewsletterSection = () => {
   return (
-    <section className="py-16 px-6 md:px-12 bg-secondary/50">
+    <section className="py-16 px-6 md:px-12 bg-[hsl(var(--section-divider))]">
       <div className="max-w-7xl mx-auto">
         <div className="glassmorphism p-8 md:p-12 text-center">
           <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">Bleiben Sie auf dem neuesten Stand mit Tech-Einblicken</h2>

@@ -19,7 +19,7 @@ const BlogHero = ({
   setActiveCategory 
 }: BlogHeroProps) => {
   return (
-    <section className="bg-[hsl(var(--secondary))] py-16 px-6 md:px-12">
+    <section className="bg-[hsl(var(--section-divider))] py-16 px-6 md:px-12">
       <div className="max-w-7xl mx-auto">
         <div className="max-w-3xl">
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 animate-fade-in">Blog & Einblicke</h1>
