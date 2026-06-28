@@ -11,7 +11,7 @@ import Index from "./pages/Index";
 import Services from "./pages/Services";
 import Blog from "./pages/Blog";
 import BlogDetail from "./pages/BlogDetail";
-import References from "./pages/References";
+import Team from "./pages/Team";
 import Booking from "./pages/Booking";
 import NotFound from "./pages/NotFound";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
@@ -19,6 +19,7 @@ import TermsOfUse from "./pages/TermsOfUse";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import CookieConsent from "./components/CookieConsent";
+import SectionDivider from "./components/SectionDivider";
 
 const queryClient = new QueryClient();
 
@@ -33,7 +34,7 @@ function AnimatedRoutes() {
           <Route path="/services" element={<Services />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogDetail />} />
-          <Route path="/references" element={<References />} />
+          <Route path="/team" element={<Team />} />
           <Route path="/booking" element={<Booking />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/terms" element={<TermsOfUse />} />
@@ -55,6 +56,7 @@ const App = () => (
           <main className="min-h-screen">
             <AnimatedRoutes />
           </main>
+          <SectionDivider position="top" />
           <Footer />
           <CookieConsent />
         </BrowserRouter>

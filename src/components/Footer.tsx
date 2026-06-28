@@ -5,7 +5,7 @@ import { Mail, Phone, MapPin, Instagram, Facebook, Linkedin } from 'lucide-react
 
 const Footer = () => {
   return (
-    <footer className="bg-card border-t border-border">
+    <footer className="bg-[hsl(var(--section-divider))]">
       <div className="max-w-7xl mx-auto px-6 md:px-12 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           {/* Logo and Description */}
@@ -87,11 +87,11 @@ const Footer = () => {
                 </NavLink>
               </li>
               <li>
-                <NavLink 
-                  to="/references" 
+                <NavLink
+                  to="/team"
                   className="text-muted-foreground hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                 >
-                  Referenzen
+                  Team
                 </NavLink>
               </li>
               <li>
