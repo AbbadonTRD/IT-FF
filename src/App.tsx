@@ -45,6 +45,19 @@ function AnimatedRoutes() {
   );
 }
 
+function FooterDivider() {
+  const { pathname } = useLocation();
+  const seamlessFooterRoutes = ["/booking", "/blog"];
+  const useSeamlessFooter = seamlessFooterRoutes.includes(pathname);
+
+  return (
+    <SectionDivider
+      position="top"
+      className={useSeamlessFooter ? "bg-[hsl(var(--section-divider))]" : "bg-background"}
+    />
+  );
+}
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <ThemeProvider>
@@ -56,7 +69,7 @@ const App = () => (
           <main className="min-h-screen">
             <AnimatedRoutes />
           </main>
-          <SectionDivider position="top" />
+          <FooterDivider />
           <Footer />
           <CookieConsent />
         </BrowserRouter>

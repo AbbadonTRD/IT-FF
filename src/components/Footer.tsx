@@ -12,7 +12,7 @@ const Footer = () => {
           <div className="space-y-4">
             <div className="flex items-center space-x-2">
               <img 
-                src="/lovable-uploads/0449c1c9-624d-45b2-b131-54e2cf29432c.png" 
+                src="/brand/it-frauenfeld-logo.png" 
                 alt="IT-Frauenfeld Logo" 
                 className="h-14 w-auto object-contain" 
               />

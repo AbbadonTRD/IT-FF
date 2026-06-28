@@ -2,7 +2,7 @@
 (function() {
   const preloadFavicon = async () => {
     try {
-      const faviconUrl = '/lovable-uploads/e40e5a4c-cc0f-46ee-9e87-0c3e7802726f.png';
+      const faviconUrl = '/brand/favicon-transparent-16x16.png';
       const response = await fetch(faviconUrl);
       if (response.ok) {
         const blob = await response.blob();
