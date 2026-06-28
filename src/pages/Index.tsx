@@ -128,9 +128,6 @@ const Index = () => {
         <div className="max-w-7xl mx-auto relative z-10">
           <FadeIn>
             <div className="text-center relative">
-              {/* Background blur effect positioned inside the content div */}
-              <div className="absolute w-96 h-96 bg-blue-500/10 rounded-full blur-3xl top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 -z-10"></div>
-              
               <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 relative z-10">Benötigen Sie IT-Hilfe?</h2>
               <p className="text-muted-foreground max-w-2xl mx-auto mb-8 relative z-10">
                 Lassen Sie unser Team, Ihre Technologieprobleme schnell und effizient lösen. Kontaktieren Sie uns noch heute.

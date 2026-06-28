@@ -94,10 +94,6 @@ const Services = () => {
     <div className="pt-20">
       {/* Hero Section */}
       <section className="bg-[hsl(var(--section-divider))] py-20 px-6 md:px-12 relative overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute w-96 h-96 bg-blue-500/10 rounded-full blur-3xl top-1/2 right-0 transform translate-x-1/2 -translate-y-1/2"></div>
-        </div>
-        
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 animate-fade-in">Unsere Dienstleistungen</h1>
@@ -211,10 +207,6 @@ const Services = () => {
       
       {/* CTA Section */}
       <section className="py-20 px-6 md:px-12 relative overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute w-96 h-96 bg-blue-500/10 rounded-full blur-3xl top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
-        </div>
-        
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="glassmorphism p-8 md:p-12 text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Benötigen Sie technische Hilfe?</h2>

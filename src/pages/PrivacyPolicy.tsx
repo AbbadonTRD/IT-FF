@@ -10,6 +10,7 @@ import {
   AccordionItem, 
   AccordionTrigger 
 } from "@/components/ui/accordion";
+import SectionDivider from "@/components/SectionDivider";
 
 const PrivacyPolicy = () => {
   useEffect(() => {
@@ -18,7 +19,7 @@ const PrivacyPolicy = () => {
 
   return (
     <div className="pt-20">
-      <section className="bg-[hsl(var(--secondary))] py-16 px-6 md:px-12">
+      <section className="bg-[hsl(var(--section-divider))] transition-none py-16 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl">
             <div className="flex items-center gap-3 mb-4">
@@ -31,6 +32,8 @@ const PrivacyPolicy = () => {
           </div>
         </div>
       </section>
+
+      <SectionDivider position="bottom" />
 
       <section className="py-12 px-6 md:px-12">
         <div className="max-w-4xl mx-auto">
@@ -209,8 +212,8 @@ const PrivacyPolicy = () => {
           </Tabs>
         </div>
       </section>
-      
-      <section className="py-6 px-6 md:px-12 bg-[hsl(var(--secondary))]">
+
+      <section className="pt-0 pb-12 px-6 md:px-12">
         <div className="max-w-4xl mx-auto text-center">
           <div className="flex items-center justify-center gap-2 mb-4">
             <Book className="h-5 w-5 text-blue-600 dark:text-blue-400" />

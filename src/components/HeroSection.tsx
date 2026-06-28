@@ -1,42 +1,13 @@
 
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { MoveRight, Sparkles, Laptop, Shield } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { FadeIn, SlideIn } from './ui/animated-element';
 import { motion } from 'framer-motion';
 
 const HeroSection = () => {
-  const backgroundRef = useRef<HTMLDivElement>(null);
-  
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!backgroundRef.current) return;
-      
-      const x = e.clientX / window.innerWidth;
-      const y = e.clientY / window.innerHeight;
-      
-      backgroundRef.current.style.transform = `translate(${x * -15}px, ${y * -15}px)`;
-    };
-    
-    window.addEventListener('mousemove', handleMouseMove);
-    
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-    };
-  }, []);
-
   return (
     <div className="relative min-h-screen flex items-center justify-center overflow-hidden pt-28 md:pt-16">
-      {/* Background Elements */}
-      <div 
-        ref={backgroundRef}
-        className="absolute inset-0 z-0 transition-transform duration-500 ease-out"
-        style={{ willChange: 'transform' }}
-      >
-        <div className="absolute top-1/3 left-1/4 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-1/3 right-1/4 w-72 h-72 bg-blue-400/5 rounded-full blur-3xl"></div>
-      </div>
-      
       {/* Decorative Elements */}
       <motion.div 
         className="absolute top-1/4 left-20 hidden lg:block"
