@@ -45,16 +45,36 @@ function AnimatedRoutes() {
   );
 }
 
-function FooterDivider() {
+const seamlessFooterRoutes = ["/booking", "/blog"];
+
+function isSeamlessFooterPath(pathname: string) {
+  const normalizedPath = pathname.replace(/\/+$/, "") || "/";
+  return seamlessFooterRoutes.some((route) => {
+    return normalizedPath === route || normalizedPath.startsWith(`${route}/`);
+  });
+}
+
+function MainContent() {
   const { pathname } = useLocation();
-  const seamlessFooterRoutes = ["/booking", "/blog"];
-  const useSeamlessFooter = seamlessFooterRoutes.includes(pathname);
+  const useSeamlessFooter = isSeamlessFooterPath(pathname);
 
   return (
-    <SectionDivider
-      position="top"
-      className={useSeamlessFooter ? "bg-[hsl(var(--section-divider))]" : "bg-background"}
-    />
+    <main className={useSeamlessFooter ? "bg-[hsl(var(--section-divider))]" : "min-h-screen"}>
+      <AnimatedRoutes />
+    </main>
+  );
+}
+
+function FooterDivider() {
+  const { pathname } = useLocation();
+  const useSeamlessFooter = isSeamlessFooterPath(pathname);
+
+  if (useSeamlessFooter) {
+    return null;
+  }
+
+  return (
+    <SectionDivider position="top" className="bg-background" />
   );
 }
 
@@ -66,9 +86,7 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <Navbar />
-          <main className="min-h-screen">
-            <AnimatedRoutes />
-          </main>
+          <MainContent />
           <FooterDivider />
           <Footer />
           <CookieConsent />
