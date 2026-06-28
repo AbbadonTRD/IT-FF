@@ -102,11 +102,11 @@
   
   /* Keep the rest of the component styles */
   .btn-glow {
-    @apply relative overflow-visible;
+    @apply relative isolate overflow-hidden;
   }
   
   .btn-glow::after {
-    @apply content-[''] absolute top-0 left-[-100%] z-0 w-[200%] h-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-all duration-500;
+    @apply pointer-events-none content-[''] absolute top-0 left-[-100%] w-[200%] h-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-all duration-500;
   }
   
   .btn-glow:hover::after {
