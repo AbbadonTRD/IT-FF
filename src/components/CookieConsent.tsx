@@ -121,7 +121,7 @@ const CookieConsent = () => {
               <p className="text-sm text-muted-foreground">
                 Diese Website verwendet Cookies, um Ihr Erlebnis zu verbessern. 
                 <a 
-                  href="/privacy" 
+                  href={`${import.meta.env.BASE_URL}privacy`} 
                   className="underline text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 ml-1"
                 >
                   Mehr erfahren
@@ -230,7 +230,7 @@ const CookieConsent = () => {
                   <h3 className="font-medium mb-2">Cookie-Richtlinie</h3>
                   <p className="text-sm text-muted-foreground">
                     Für weitere Details über die von uns verwendeten Cookies und wie wir Ihre persönlichen Daten verarbeiten, 
-                    lesen Sie bitte unsere <a href="/privacy" className="text-blue-600 dark:text-blue-400 underline">Datenschutzerklärung</a>.
+                    lesen Sie bitte unsere <a href={`${import.meta.env.BASE_URL}privacy`} className="text-blue-600 dark:text-blue-400 underline">Datenschutzerklärung</a>.
                   </p>
                 </div>
               </div>

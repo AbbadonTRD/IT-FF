@@ -65,7 +65,7 @@ const Navbar = () => {
             <img 
               alt="IT-Frauenfeld Logo" 
               className="h-14 w-auto object-contain" 
-              src="/brand/it-frauenfeld-logo.png" 
+              src={`${import.meta.env.BASE_URL}brand/it-frauenfeld-logo.png`} 
             />
             <div>
               <span className="text-sm text-muted-foreground block">(IT-Frauenfeld)</span>

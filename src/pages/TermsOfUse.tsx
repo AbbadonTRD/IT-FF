@@ -101,14 +101,14 @@ const TermsOfUse = () => {
                     
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
                       <Card className="p-4 flex items-center gap-3">
-                        <img src="/teamviewer-logo.svg" alt="TeamViewer Logo" className="h-10 w-10" />
+                        <img src={`${import.meta.env.BASE_URL}teamviewer-logo.svg`} alt="TeamViewer Logo" className="h-10 w-10" />
                         <div>
                           <h4 className="text-sm font-medium">TeamViewer</h4>
                           <p className="text-xs text-muted-foreground">Sichere Fernwartung und Support</p>
                         </div>
                       </Card>
                       <Card className="p-4 flex items-center gap-3">
-                        <img src="/splashtop-logo.svg" alt="Splashtop Logo" className="h-10 w-10" />
+                        <img src={`${import.meta.env.BASE_URL}splashtop-logo.svg`} alt="Splashtop Logo" className="h-10 w-10" />
                         <div>
                           <h4 className="text-sm font-medium">Splashtop</h4>
                           <p className="text-xs text-muted-foreground">Alternative Remote-Support-Lösung</p>
