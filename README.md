@@ -1,60 +1,61 @@
-# Welcome to your Lovable project
+<a href="https://abbadontrd.github.io/IT-FF/"><img src=".github/assets/banner.webp" alt="IT-Frauenfeld, a website for a local IT support business" width="100%"></a>
 
-## Project info
+<p align="center">
+  <a href="https://abbadontrd.github.io/IT-FF/"><b>Website</b></a> &nbsp;·&nbsp;
+  <a href="#screenshots">Screenshots</a> &nbsp;·&nbsp;
+  <a href="#run-it-locally">Run it locally</a>
+</p>
 
-**URL**: https://it-frauenfeld.ch/
+<br>
 
-## How can I edit this code?
+IT-Frauenfeld was an experimental side project: a website for a small IT support business in Frauenfeld and the surrounding area. It explains the services, shows the team, runs a blog and lets people book an appointment online.
 
-There are several ways of editing your application.
+The business never launched and this repository is archived. The website is still online on GitHub Pages, so the work stays visible. A second version for private customers lives in a separate private repository.
 
+<br>
 
-Changes made via Lovable will be committed automatically to this repo.
+## Screenshots
 
-**Use your preferred IDE**
+<img src=".github/assets/screens.webp" alt="IT-Frauenfeld home page on a desktop browser and on a phone" width="100%">
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+<br>
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## What is inside
 
-Follow these steps:
+| Page | What it does |
+| --- | --- |
+| Home | Hero, the main services and a call to book help |
+| Services | Network problems, PC builds, software support and remote help |
+| Blog | Posts loaded from a headless Ghost CMS, with a detail page per post |
+| Team | The people behind the service |
+| Booking | Appointment booking through an embedded meetergo calendar |
+| Privacy, Terms | Swiss data protection notice and terms of use, plus a cookie consent banner |
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+<br>
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+## Built with
 
-# Step 3: Install the necessary dependencies.
-npm i
+<table>
+  <tr><td><sub>FRAMEWORK</sub></td><td>React 18, TypeScript, Vite</td></tr>
+  <tr><td><sub>UI</sub></td><td>Tailwind CSS, shadcn/ui</td></tr>
+  <tr><td><sub>CONTENT</sub></td><td>Ghost Content API for the blog</td></tr>
+  <tr><td><sub>BOOKING</sub></td><td>meetergo embed</td></tr>
+  <tr><td><sub>HOSTING</sub></td><td>GitHub Pages, deployed by GitHub Actions on every push to <code>main</code></td></tr>
+</table>
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+<br>
+
+## Run it locally
+
+```bash
+git clone https://github.com/AbbadonTRD/IT-FF.git
+cd IT-FF
+npm ci
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Then open `http://localhost:8080`.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+<br>
 
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with .
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-
+<sub>Designed and built by <a href="https://github.com/AbbadonTRD">Tiago Cevallos</a> in Switzerland.</sub>
