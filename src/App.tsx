@@ -45,7 +45,7 @@ function AnimatedRoutes() {
   );
 }
 
-const seamlessFooterRoutes = ["/booking", "/blog"];
+const seamlessFooterRoutes = ["/blog"];
 
 function isSeamlessFooterPath(pathname: string) {
   const normalizedPath = pathname.replace(/\/+$/, "") || "/";
