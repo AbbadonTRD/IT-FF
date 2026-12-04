@@ -278,6 +278,8 @@ const Booking = () => {
           </div>
         </div>
       </section>
+
+      <SectionDivider position="bottom" />
     </div>
   );
 };

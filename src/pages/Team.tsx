@@ -1,31 +1,11 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Mail, Phone, Linkedin, MoveRight } from "lucide-react";
+import { MoveRight, Users } from "lucide-react";
 import SectionDivider from "@/components/SectionDivider";
 
-interface TeamMember {
-  name: string;
-  role: string;
-  bio: string;
-  imageSrc: string;
-  email?: string;
-  phone?: string;
-  linkedin?: string;
-}
-
-const teamMembers: TeamMember[] = [
-  {
-    name: "T. C.",
-    role: "Mitgruender -- Webentwicklung & Marketing",
-    bio: "Erfahrung in Webentwicklung, digitalem Business und Marketing. Verbindet technisches Know-how mit modernen, massgeschneiderten Loesungen.",
-    imageSrc: "",
-  },
-  {
-    name: "M. E.",
-    role: "Mitgruender -- IT-Infrastruktur",
-    bio: "System Engineer mit Schwerpunkt IT-Infrastruktur und Virtualisierung. Sorgt fuer stabile Systeme und kompetenten technischen Support.",
-    imageSrc: "",
-  },
+const teamMembers = [
+  { label: "Mitgruender 1" },
+  { label: "Mitgruender 2" },
 ];
 
 const Team = () => {
@@ -37,7 +17,7 @@ const Team = () => {
   return (
     <div className="pt-28">
       {/* Hero Section */}
-      <section className="bg-[hsl(var(--section-divider))] transition-none py-16 px-6 md:px-12">
+      <section className="bg-[hsl(var(--section-divider))] transition-colors duration-500 py-16 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 animate-fade-in">
@@ -65,57 +45,13 @@ const Team = () => {
                 style={{ animationDelay: `${index * 100}ms` }}
               >
                 <div className="mb-6">
-                  {member.imageSrc ? (
-                    <img
-                      src={member.imageSrc}
-                      alt={member.name}
-                      className="h-40 w-40 rounded-full object-cover border-4 border-blue-500/20 shadow-lg"
-                    />
-                  ) : (
-                    <div className="h-40 w-40 rounded-full border-4 border-blue-500/20 shadow-lg bg-blue-600/20 flex items-center justify-center text-4xl font-bold text-blue-600 dark:text-blue-400">
-                      {member.name.charAt(0)}
-                    </div>
-                  )}
+                  <div className="h-40 w-40 rounded-full border-4 border-blue-500/20 shadow-lg bg-blue-600/20 flex items-center justify-center">
+                    <Users className="h-16 w-16 text-blue-600 dark:text-blue-400" />
+                  </div>
                 </div>
                 <h2 className="text-2xl font-bold text-foreground mb-1">
-                  {member.name}
+                  {member.label}
                 </h2>
-                <p className="text-blue-600 dark:text-blue-400 font-medium mb-4">
-                  {member.role}
-                </p>
-                <p className="text-muted-foreground mb-6">{member.bio}</p>
-
-                <div className="flex items-center gap-4 mt-auto">
-                  {member.email && (
-                    <a
-                      href={`mailto:${member.email}`}
-                      className="text-muted-foreground hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                      aria-label={`E-Mail an ${member.name}`}
-                    >
-                      <Mail size={20} />
-                    </a>
-                  )}
-                  {member.phone && (
-                    <a
-                      href={`tel:${member.phone.replace(/\s+/g, "")}`}
-                      className="text-muted-foreground hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                      aria-label={`${member.name} anrufen`}
-                    >
-                      <Phone size={20} />
-                    </a>
-                  )}
-                  {member.linkedin && (
-                    <a
-                      href={member.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                      aria-label={`${member.name} auf LinkedIn`}
-                    >
-                      <Linkedin size={20} />
-                    </a>
-                  )}
-                </div>
               </div>
             ))}
           </div>
