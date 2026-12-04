@@ -15,23 +15,16 @@ interface TeamMember {
 
 const teamMembers: TeamMember[] = [
   {
-    name: "Tiago Cevallos de Carvalho",
-    role: "Gründer lt&m · Developer Digital Business",
-    bio: "Tiago ist Gründer von lt&m (Leading Technologies – Media) und bringt Erfahrung in Webentwicklung, digitalem Business und Marketing mit. Seine Ausbildung zum Developer Digital Business absolviert er bei Swisscom, wo er in agilen Teams, im Bereich Cybersecurity, Transformationsprojekten und im Projektmanagement tätig ist. Für IT-Frauenfeld verbindet er technisches Know-how mit modernen, massgeschneiderten Lösungen.",
-    imageSrc: "/team/tiago-cevallos.png",
-    email: "support@it-frauenfeld.ch",
-    phone: "+41 52 720 56 70",
-    linkedin:
-      "https://www.linkedin.com/in/tiago-cevallos-de-carvalho-13783a271/",
+    name: "T. C.",
+    role: "Mitgruender -- Webentwicklung & Marketing",
+    bio: "Erfahrung in Webentwicklung, digitalem Business und Marketing. Verbindet technisches Know-how mit modernen, massgeschneiderten Loesungen.",
+    imageSrc: "",
   },
   {
-    name: "Mohamed El-Saidi",
-    role: "Gründer IT-Frauenfeld · System Engineer",
-    bio: "Mohamed ist System Engineer bei der neobix AG und hat seine Ausbildung zum Betriebsinformatiker EFZ bei der Baudmer Group in Frauenfeld abgeschlossen. Sein Schwerpunkt liegt auf IT-Infrastruktur und Virtualisierung (VMware vSphere und ESXi). Bei IT-Frauenfeld sorgt er für stabile Systeme und kompetenten technischen Support.",
-    imageSrc: "/team/mohamed-el-saidi.png",
-    email: "support@it-frauenfeld.ch",
-    phone: "+41 52 720 56 70",
-    linkedin: "https://www.linkedin.com/in/mohamed-el-saidi/",
+    name: "M. E.",
+    role: "Mitgruender -- IT-Infrastruktur",
+    bio: "System Engineer mit Schwerpunkt IT-Infrastruktur und Virtualisierung. Sorgt fuer stabile Systeme und kompetenten technischen Support.",
+    imageSrc: "",
   },
 ];
 
@@ -42,7 +35,7 @@ const Team = () => {
   }, []);
 
   return (
-    <div className="pt-20">
+    <div className="pt-28">
       {/* Hero Section */}
       <section className="bg-[hsl(var(--section-divider))] transition-none py-16 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
@@ -72,11 +65,17 @@ const Team = () => {
                 style={{ animationDelay: `${index * 100}ms` }}
               >
                 <div className="mb-6">
-                  <img
-                    src={member.imageSrc}
-                    alt={member.name}
-                    className="h-40 w-40 rounded-full object-cover border-4 border-blue-500/20 shadow-lg"
-                  />
+                  {member.imageSrc ? (
+                    <img
+                      src={member.imageSrc}
+                      alt={member.name}
+                      className="h-40 w-40 rounded-full object-cover border-4 border-blue-500/20 shadow-lg"
+                    />
+                  ) : (
+                    <div className="h-40 w-40 rounded-full border-4 border-blue-500/20 shadow-lg bg-blue-600/20 flex items-center justify-center text-4xl font-bold text-blue-600 dark:text-blue-400">
+                      {member.name.charAt(0)}
+                    </div>
+                  )}
                 </div>
                 <h2 className="text-2xl font-bold text-foreground mb-1">
                   {member.name}

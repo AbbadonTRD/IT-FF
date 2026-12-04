@@ -30,7 +30,7 @@ const SectionDivider = ({
         >
           <path
             d="M0,0 C150,90 350,0 500,50 C650,100 700,10 900,50 C1050,80 1150,20 1200,0 V120 H0 Z"
-            className="fill-[hsl(var(--section-divider))] transition-none"
+            className="fill-[hsl(var(--section-divider))] transition-colors duration-500"
           />
         </svg>
       ) : (
@@ -42,7 +42,7 @@ const SectionDivider = ({
         >
           <path
             d="M0,120 C150,30 350,120 500,70 C650,20 700,110 900,70 C1050,40 1150,100 1200,120 V0 H0 Z"
-            className="fill-[hsl(var(--section-divider))] transition-none"
+            className="fill-[hsl(var(--section-divider))] transition-colors duration-500"
           />
         </svg>
       )}

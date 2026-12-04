@@ -79,7 +79,7 @@ const Blog = () => {
   }, [blogPosts, searchTerm, activeCategory]);
 
   return (
-    <div className="pt-20">
+    <div className="pt-28">
       {/* Hero Section with Search and Filters */}
       <BlogHero 
         searchTerm={searchTerm}

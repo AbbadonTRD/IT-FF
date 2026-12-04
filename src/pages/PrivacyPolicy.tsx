@@ -18,7 +18,7 @@ const PrivacyPolicy = () => {
   }, []);
 
   return (
-    <div className="pt-20">
+    <div className="pt-28">
       <section className="bg-[hsl(var(--section-divider))] transition-none py-16 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl">

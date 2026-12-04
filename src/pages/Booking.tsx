@@ -47,7 +47,7 @@ const Booking = () => {
   ];
 
   return (
-    <div className="pt-20">
+    <div className="pt-28">
       {/* Hero Section */}
       <section className="bg-[hsl(var(--section-divider))] py-16 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">

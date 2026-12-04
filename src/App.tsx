@@ -85,6 +85,9 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter basename={import.meta.env.BASE_URL}>
+          <div className="fixed top-0 left-0 right-0 z-[60] bg-amber-500 text-black text-center py-2 px-4 text-sm font-medium">
+            Archived -- This project is no longer active and the site is kept as a portfolio piece.
+          </div>
           <Navbar />
           <MainContent />
           <FooterDivider />

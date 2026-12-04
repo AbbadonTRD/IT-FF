@@ -56,7 +56,7 @@ const Navbar = () => {
   };
 
   return (
-    <nav className={cn('fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6 md:px-12', 
+    <nav className={cn('fixed top-[36px] left-0 right-0 z-50 transition-all duration-300 py-4 px-6 md:px-12', 
       'bg-background shadow-md' // Always use solid background with shadow
     )}>
       <div className="max-w-7xl mx-auto flex items-center justify-between">

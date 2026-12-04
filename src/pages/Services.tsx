@@ -91,7 +91,7 @@ const Services = () => {
   ];
 
   return (
-    <div className="pt-20">
+    <div className="pt-28">
       {/* Hero Section */}
       <section className="bg-[hsl(var(--section-divider))] py-20 px-6 md:px-12 relative overflow-hidden">
         <div className="max-w-7xl mx-auto relative z-10">
