@@ -93,7 +93,7 @@ const Services = () => {
   return (
     <div className="pt-28">
       {/* Hero Section */}
-      <section className="bg-[hsl(var(--section-divider))] transition-colors duration-500 py-20 px-6 md:px-12 relative overflow-hidden">
+      <section className="bg-[hsl(var(--section-divider))] py-20 px-6 md:px-12 relative overflow-hidden">
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 animate-fade-in">Unsere Dienstleistungen</h1>
@@ -175,7 +175,7 @@ const Services = () => {
       <SectionDivider position="top" />
       
       {/* Additional Services */}
-      <section className="py-20 px-6 md:px-12 bg-[hsl(var(--section-divider))] transition-colors duration-500">
+      <section className="py-20 px-6 md:px-12 bg-[hsl(var(--section-divider))]">
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="text-center mb-16 p-6">
             <h2 className="text-3xl font-bold text-foreground mb-2">Zusätzliche Dienstleistungen</h2>

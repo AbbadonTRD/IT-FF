@@ -69,11 +69,11 @@
   }
 
   * {
-    @apply border-border transition-colors duration-500;
+    @apply border-border;
   }
 
   body {
-    @apply bg-background text-foreground antialiased font-inter transition-colors duration-500 overflow-x-hidden;
+    @apply bg-background text-foreground antialiased font-inter overflow-x-hidden;
     font-feature-settings: "ss01", "ss02", "cv01", "cv02", "cv03";
   }
 
@@ -87,8 +87,8 @@
 @layer components {
   /* Improved glassmorphism for light and dark modes */
   .glassmorphism {
-    @apply dark:backdrop-blur-lg dark:bg-black/40 dark:border-blue-500/10 
-           bg-white/90 backdrop-blur-md border border-blue-300/20 rounded-xl shadow-lg transition-colors duration-500;
+    @apply dark:backdrop-blur-lg dark:bg-black/40 dark:border-blue-500/10
+           bg-white/90 backdrop-blur-md border border-blue-300/20 rounded-xl shadow-lg;
   }
   
   .card-hover {
@@ -326,22 +326,22 @@ button,
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-gray-100 dark:bg-gray-900 transition-colors duration-500;
+  @apply bg-gray-100 dark:bg-gray-900;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-blue-700 rounded-full transition-colors duration-500;
+  @apply bg-blue-700 rounded-full;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-blue-500 transition-colors duration-500;
+  @apply bg-blue-500;
 }
 
 /* Theme transition improvements */
 .dark-toggle {
-  @apply transition-all duration-500 ease-in-out;
+  @apply transition-none;
 }
 
 .theme-transition {
-  @apply transition-colors duration-500 ease-in-out;
+  @apply transition-none;
 }
